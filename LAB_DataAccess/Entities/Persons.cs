@@ -14,7 +14,7 @@ namespace LAB_DataAccess.Entities
         public byte Gender { get; set; }
         public DateTime Birth { get; set; }
 
-        public required ICollection<ApplicationUser> User { get; set; }
+        public required ApplicationUser User { get; set; }
 
     }
 }
