@@ -1,17 +1,14 @@
-﻿
-using LAB_DataAccess.Data;
-
-namespace LAB_DataAccess.Entities
+﻿namespace LAB_DataAccess.Entities
 {
     public class OrdersAnalacyces
     {
         public int OrderID { get; set; }
 
         public int PatientID { get; set; }
-        public Patients? Patients { get; set; }
+        public Patients? Patient { get; set; }
 
-        public ushort DoctorID { get; set; }
-        public Doctors? Doctors { get; set; }
+        public ushort ? DoctorID { get; set; }
+        public Doctors? Doctor { get; set; }
 
         public DateTime CreateAt { get; set; }
 
@@ -19,6 +16,9 @@ namespace LAB_DataAccess.Entities
         public ApplicationUser? User { get; set; }
 
         public string? Notes { get; set; }
+
+        public Appointments? Appointments { get; set; }
+        public ICollection<SubOrderAnalycesPatients>? SubOrderAnalycesPatients { get; set; }
 
     }
 }

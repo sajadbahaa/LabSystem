@@ -1,7 +1,4 @@
-﻿
-using LAB_DataAccess.Data;
-
-namespace LAB_DataAccess.Entities
+﻿namespace LAB_DataAccess.Entities
 {
     public class DaliyNotes
     {

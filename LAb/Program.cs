@@ -1,4 +1,5 @@
 using LAB_DataAccess.Data;
+using LAB_DataAccess.Entities;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;

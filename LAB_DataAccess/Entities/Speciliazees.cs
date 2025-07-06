@@ -11,6 +11,6 @@ namespace LAB_DataAccess.Entities
         public ushort SpeciliazeID { get; set; }
         public string? Name { get; set; }
        
-        public virtual ICollection<Doctors>? Doctors { get; set; }
+        public virtual ICollection<Doctors>? Doctors { get; set; } = new List<Doctors>();
     }
 }

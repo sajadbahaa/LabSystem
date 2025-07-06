@@ -1,14 +1,11 @@
-﻿
-using LAB_DataAccess.Data;
-
-namespace LAB_DataAccess.Entities
+﻿namespace LAB_DataAccess.Entities
 {
     public class Patients
     {
         public int PatientID { get; set; }
 
         public int PersonID { get; set; }
-        public Persons? Persons { get; set; }
+        public People? Persons { get; set; }
 
         public byte BloodTypeID { get; set; }
         public BloodTypes? BloodTypes { get; set; }
@@ -18,5 +15,8 @@ namespace LAB_DataAccess.Entities
 
         public string? UserID { get; set; }
         public ApplicationUser? User { get; set; }
+
+        public ICollection<OrdersAnalacyces> ?ordersAnalacyces { get; set; }
+   
     }
 }

@@ -9,13 +9,13 @@ namespace LAB_DataAccess.Data
         public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
             : base(options) {}
         
-        public DbSet<Persons> Labs { get; set; }
+        public DbSet<People> Labs { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
 
-            modelBuilder.Entity<Persons>()
+            modelBuilder.Entity<People>()
                 .HasOne(p => p.User)
                 .WithOne(u => u.Person)
                 .HasForeignKey<ApplicationUser>(u => u.PersonId);
