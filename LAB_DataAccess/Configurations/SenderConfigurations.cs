@@ -1,0 +1,15 @@
+﻿using LAB_DataAccess.Entities;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+
+namespace LAB_DataAccess.Configurations
+{
+    internal class SenderConfigurations : IEntityTypeConfiguration<Senders>
+    {
+
+        public void Configure(EntityTypeBuilder<Senders> builder)
+        {
+            builder.HasKey(k => k.SenderID);
+        }
+    }
+}
