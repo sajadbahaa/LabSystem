@@ -6,7 +6,7 @@ namespace LAB_DataAccess.Entities
         public byte BloodTypeID { get; set; }
         public string? BloodTypeName { get; set; }
     
-        public ICollection<People>? People { get; set; } = new List<People>();
+        public ICollection<Patients>? Patients { get; set; } = [];
 
     }
 }

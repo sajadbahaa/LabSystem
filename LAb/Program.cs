@@ -1,9 +1,13 @@
+﻿using FluentValidation;
+using FluentValidation.AspNetCore;
+using LAB_Buisness.Interfaces;
+using LAB_Buisness.Mappers;
+using LAB_Buisness.Repository;
+using LAB_Buisness.Services;
 using LAB_DataAccess.Data;
 using LAB_DataAccess.Entities;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.DependencyInjection;
-
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -13,13 +17,18 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
-
-
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("ConnectString")));
 
 builder.Services.AddIdentity<ApplicationUser, IdentityRole>()
     .AddEntityFrameworkStores<ApplicationDbContext>().AddDefaultTokenProviders();
+
+builder.Services.AddApplicationServices();
+
+// إضافة خدمات المساعدة للفالديشن
+builder.Services.AddFluentValidationAutoValidation();
+builder.Services.AddFluentValidationClientsideAdapters();
+builder.Services.AddValidatorsFromAssemblies([typeof(Program).Assembly]);
 
 var app = builder.Build();
 

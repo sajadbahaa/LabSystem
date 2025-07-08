@@ -1,11 +1,6 @@
 ﻿using LAB_DataAccess.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace LAB_DataAccess.Configurations
 {
@@ -13,14 +8,12 @@ namespace LAB_DataAccess.Configurations
     {
         public void Configure(EntityTypeBuilder<BloodTypes> builder)
         {
-
             builder.HasKey(k => k.BloodTypeID);
 
-            builder.HasMany(p => p.People)
-                   .WithOne(b => b.BloodType)
+            builder.HasMany(b => b.Patients)
+                   .WithOne(p => p.BloodTypes)    // Navigation Property صح
                    .HasForeignKey(p => p.BloodTypeID);
         }
-
-
     }
+
 }

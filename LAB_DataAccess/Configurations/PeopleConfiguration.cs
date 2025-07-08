@@ -16,13 +16,9 @@ namespace LAB_DataAccess.Configurations
     {
         public void Configure(EntityTypeBuilder<People> builder)
         {
-
-
-            builder.HasKey(k => k.PersonID);
-
-            builder.HasOne(d => d.BloodType)
-                .WithMany(p => p.People)
-                .HasForeignKey(d => d.BloodTypeID);
+            builder.HasKey(e => e.PersonID);
+            builder.HasOne(p => p.User)
+        .WithOne(u => u.Person);
 
         }
     }
