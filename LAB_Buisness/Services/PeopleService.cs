@@ -1,5 +1,5 @@
 ﻿using AutoMapper;
-using LAB_Buisness.DTOs;
+using LAB_Buisness.DTOs.People;
 using LAB_Buisness.Interfaces;
 
 namespace LAB_Buisness.Services
@@ -14,10 +14,10 @@ namespace LAB_Buisness.Services
             _mapper = mapper;
         }
 
-        public async Task<IEnumerable<PeopleDto>> GetAllAsync()
+        public async Task<IEnumerable<PeopleFindDto>> GetAllAsync()
         {
             var people = await _unitOfWork.People.GetAllAsync();
-            return _mapper.Map<IEnumerable<PeopleDto>>(people);
+            return _mapper.Map<IEnumerable<PeopleFindDto>>(people);
         }
     }
 }

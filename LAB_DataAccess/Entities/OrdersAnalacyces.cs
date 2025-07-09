@@ -18,7 +18,8 @@
         public string? Notes { get; set; }
 
         public Appointments? Appointments { get; set; }
+        
         public ICollection<SubOrderAnalycesPatients>? SubOrderAnalycesPatients { get; set; }
-
+        
     }
 }

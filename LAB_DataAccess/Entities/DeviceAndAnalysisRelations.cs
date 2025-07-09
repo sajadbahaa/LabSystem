@@ -8,7 +8,7 @@ namespace LAB_DataAccess.Entities
         public int AnalysisID { get; set; }
         public Analyces? Analysis { get; set; }
 
-        public ushort DeviceID { get; set; }
+        public ushort DeviceID { get; set; }        
         public Devices? Device { get; set; }
     }
 }

@@ -1,5 +1,5 @@
 ﻿using AutoMapper;
-using LAB_Buisness.DTOs;
+using LAB_Buisness.DTOs.People;
 using LAB_DataAccess.Entities;
 
 namespace LAB_Buisness.Mappers
@@ -8,7 +8,7 @@ namespace LAB_Buisness.Mappers
     {
         public MappingProfile()
         {
-            CreateMap<People, PeopleDto>().ReverseMap();
+            CreateMap<People, PeopleFindDto>().ReverseMap();
             // بقية الـ Mappings
         }
     }

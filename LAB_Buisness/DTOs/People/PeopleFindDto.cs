@@ -1,9 +1,8 @@
-﻿
-using LAB_DataAccess.Entities;
+﻿using LAB_DataAccess.Entities;
 
-namespace LAB_Buisness.DTOs
+namespace LAB_Buisness.DTOs.People
 {
-    public class PeopleDto
+    public class PeopleFindDto
     {
         public int PersonID { get; set; }
         public string? Name { get; set; }

@@ -1,14 +1,14 @@
 ﻿
 using FluentValidation;
-using LAB_Buisness.DTOs;
+using LAB_Buisness.DTOs.People;
 
 namespace LAB_Buisness.Validators
 {
-    public class PeopleDtoValidator : AbstractValidator<PeopleDto>
+    public class PeopleDtoValidator : AbstractValidator<PeopleFindDto>
     {
         public PeopleDtoValidator()
         {
-            RuleFor(x => x.Name)
+            RuleFor(x => x.PersonName)
              .NotEmpty().WithMessage("الاسم الكامل مطلوب")
              .MaximumLength(50).WithMessage("الاسم لا يجب أن يتجاوز 50 حرف");
 
