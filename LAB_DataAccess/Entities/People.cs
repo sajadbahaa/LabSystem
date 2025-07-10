@@ -11,7 +11,7 @@ namespace LAB_DataAccess.Entities
         public string? Phone { get; set; }
         public string? Address { get; set; }
         public byte Gender { get; set; }
-        public DateTime Birth { get; set; }
+        public byte Age { get; set; }
         public Patients ? Patient { get; set; }
         public Doctors ? Doctor{ get; set; } 
         public required ApplicationUser User { get; set; }

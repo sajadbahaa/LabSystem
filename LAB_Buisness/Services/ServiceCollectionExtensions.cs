@@ -1,8 +1,8 @@
-﻿
+﻿using FluentValidation;
 using LAB_Buisness.Interfaces;
-using LAB_Buisness.Mappers;
 using LAB_Buisness.Repository;
 using Microsoft.Extensions.DependencyInjection;
+using System.Reflection;
 
 namespace LAB_Buisness.Services
 {
@@ -10,19 +10,25 @@ namespace LAB_Buisness.Services
     {
         public static IServiceCollection AddApplicationServices(this IServiceCollection services)
         {
+            // تسجيل خدمات الطبقات المختلفة
 
-            // Services
-
+          
             // services.AddScoped<IAuthService, AuthService>();
             // services.AddScoped<ITokenService, TokenService>();
-            services.AddTransient<IUnitOfWork, UnitOfWork>();
-            services.AddScoped<PeopleService>();
 
-            // AutoMapper
+            services.AddScoped<IUnitOfWork, UnitOfWork>();
+
+            services.AddScoped<PeopleService>();
+            services.AddScoped<PatientService>();
+
+            // تسجيل AutoMapper - تسجيل كل الـ Profiles في الـ Assemblies المحملة
             services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
-            //services.AddAutoMapper(typeof(MappingProfile));
+           
+            // تسجيل جميع الفاليديتورز من الـ Assembly الحالي
+            services.AddValidatorsFromAssemblies([Assembly.GetExecutingAssembly()]);
 
             return services;
         }
     }
+
 }

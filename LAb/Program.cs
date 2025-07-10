@@ -30,6 +30,7 @@ builder.Services.AddFluentValidationAutoValidation();
 builder.Services.AddFluentValidationClientsideAdapters();
 builder.Services.AddValidatorsFromAssemblies([typeof(Program).Assembly]);
 
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

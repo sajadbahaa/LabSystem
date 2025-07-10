@@ -1,5 +1,5 @@
-﻿using LAB_Buisness.Services;
-using Microsoft.AspNetCore.Http;
+﻿using LAB_Buisness.DTOs;
+using LAB_Buisness.Services;
 using Microsoft.AspNetCore.Mvc;
 
 namespace LAb.Controllers
@@ -8,16 +8,54 @@ namespace LAb.Controllers
     [ApiController]
     public class PeopleController : ControllerBase
     {
-        private readonly PeopleService _people;
-        public PeopleController(PeopleService people)
+        private readonly PeopleService _peopleService;
+       
+        public PeopleController(PeopleService peopleService)
         {
-            _people = people;
+            _peopleService = peopleService;
         }
 
-        [HttpGet("GetAllAsync")]
-        public async Task<IActionResult> GetAllAsync()
+        [HttpGet("GetAll")]
+        public async Task<ActionResult<IEnumerable<PeopleDto>>> GetAll()
         {
-           return Ok(await _people.GetAllAsync());
+            var people = await _peopleService.GetAllAsync();
+            return Ok(people);
+        }
+
+        [HttpGet("GetById/{Id}")]
+        public async Task<IActionResult> GetByID(int Id)
+        {
+            var people = await _peopleService.GetByIdAsync(Id);
+            if (people == null) 
+                return NotFound("People Not Found!");
+            return Ok(people);
+        }
+
+        [HttpPatch("AddOne")]
+        public async Task<IActionResult> AddNewOne([FromBody] PeopleDto dto)
+        {
+            return Ok(await _peopleService.AddAsync(dto));
+        }
+
+        [HttpDelete("Delete/{Id}")]
+        public async Task<IActionResult> Delete(int Id)
+        {
+            bool result = await _peopleService.DeleteAsync(Id);
+            if (!result)
+                return NotFound("People Not Found!");
+
+            return Ok("People deleted Successfully.");
+        }
+
+        [HttpPut("Update")]
+        public async Task<IActionResult> Update([FromBody] PeopleDto dto)
+        {
+            bool result = await _peopleService.UpdateAsync(dto);
+
+            if (!result)
+                return BadRequest("People is Not Updated!");
+
+            return Ok("People Updated Successfully.");
         }
     }
 }
