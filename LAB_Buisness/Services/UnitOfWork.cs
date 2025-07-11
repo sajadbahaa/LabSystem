@@ -9,7 +9,7 @@ namespace LAB_Buisness.Repository
     {
         private readonly ApplicationDbContext _context;
 
-        private IGenericRepository<People, int>? _people;
+        private IGenericRepository<Peoples, int>? _people;
         private IGenericRepository<Analyces, int>? _analyces;
         private IGenericRepository<AnalycesPatients, int>? _analycesPatients;
         private IGenericRepository<Appointments, int>? _appointments;
@@ -32,8 +32,8 @@ namespace LAB_Buisness.Repository
             _context = context;
         }
 
-        public IGenericRepository<People, int> People =>
-            _people ??= new GenericRepository<People, int>(_context);
+        public IGenericRepository<Peoples, int> People =>
+            _people ??= new GenericRepository<Peoples, int>(_context);
 
         public IGenericRepository<AnalycesPatients, int> AnalycesPatients =>
             _analycesPatients ??= new GenericRepository<AnalycesPatients, int>(_context);

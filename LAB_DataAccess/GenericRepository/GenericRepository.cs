@@ -176,5 +176,11 @@ namespace LAB_DataAccess.GenericRepository
             _context.Entry(entity).State = EntityState.Modified;
             return await Task.FromResult(entity);
         }
+
+        public async Task<TEntity?> FirstOrDefaultAsync(Expression<Func<TEntity, bool>> predicate)
+        {
+            return await _dbSet.FirstOrDefaultAsync(predicate);
+        }
+
     }
 }

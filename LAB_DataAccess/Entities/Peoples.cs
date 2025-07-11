@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace LAB_DataAccess.Entities
 {
-    public class People
+    public class Peoples
     {
         
         public int PersonID { get; set; }

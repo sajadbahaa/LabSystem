@@ -34,7 +34,8 @@ namespace LAb.Controllers
         [HttpPatch("AddOne")]
         public async Task<IActionResult> AddNewOne([FromBody] PeopleDto dto)
         {
-            return Ok(await _peopleService.AddAsync(dto));
+           int id = await _peopleService.AddAsync(dto);
+            return Ok(id);
         }
 
         [HttpDelete("Delete/{Id}")]
@@ -42,7 +43,7 @@ namespace LAb.Controllers
         {
             bool result = await _peopleService.DeleteAsync(Id);
             if (!result)
-                return NotFound("People Not Found!");
+                return NotFound("People is Not Deleted!");
 
             return Ok("People deleted Successfully.");
         }

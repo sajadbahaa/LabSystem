@@ -1,4 +1,5 @@
-﻿using LAB_Buisness.Services;
+﻿using LAB_Buisness.DTOs;
+using LAB_Buisness.Services;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
@@ -26,10 +27,18 @@ namespace LAb.Controllers
         public async Task<IActionResult> GetById(int Id)
         {
             var patinet = await _patientService.GetByIdAsync(Id);
-            if(patinet == null)
+            if (patinet == null)
                 return BadRequest("Patinet Not Found!");
 
             return Ok(patinet);
+        }
+        [HttpPost("AddNewOne")]
+        public async Task<IActionResult> AddNewOne([FromBody] PatientDto dto)
+        {
+            if (dto == null)
+                return BadRequest("Patient data is null");
+            var addedPatient = await _patientService.AddOneAsync(dto);
+            return Ok(new { PatientID = addedPatient });
         }
     }
 }

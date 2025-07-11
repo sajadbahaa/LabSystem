@@ -38,16 +38,15 @@ namespace LAB_Buisness.Services
         }
 
         // إضافة شخص جديد
-        public async Task<PeopleDto> AddAsync(PeopleDto dto)
+        public async Task<int> AddAsync(PeopleDto dto)
         {
             // تحويل DTO إلى كيان
-            var entity = _mapper.Map<People>(dto);
+            var entity = _mapper.Map<Peoples>(dto);
 
             await _unitOfWork.People.AddAsync(entity);
             await _unitOfWork.CommitAsync();
 
-            // إعادة تحويل الكيان إلى DTO بعد الإضافة (مع معرف جديد مثلاً)
-            return _mapper.Map<PeopleDto>(entity);
+            return entity.PersonID;
         }
 
         // تحديث بيانات شخص

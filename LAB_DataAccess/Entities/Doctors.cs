@@ -5,7 +5,7 @@
         public ushort DoctorID { get; set; }
 
         public int PersonID { get; set; }
-        public People? Persons { get; set; }
+        public Peoples? Persons { get; set; }
 
         public DateTime CreateAt { get; set; }
 

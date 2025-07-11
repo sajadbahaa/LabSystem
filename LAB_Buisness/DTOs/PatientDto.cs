@@ -5,19 +5,14 @@ namespace LAB_Buisness.DTOs
     public class PatientDto
     {
         public int PatientID { get; set; }
-
-        // ربط مع شخص (Person)
-        public string? PersonName { get; set; }
+        public string? Name { get; set; }
         public byte Gender { get; set; }
         public byte Age { get; set; }
-
         public string? BloodTypeName { get; set; }
-
         public string? PatientCode { get; set; }
-        public DateTime CreatedAt { get; set; } 
-
-        // تفاصيل الطلبات الخاصة بالمريض (اختياري)
-        public List<OrdersAnalacyces>? OrdersAnalacyces { get; set; }
+        public DateTime CreatedAt { get; set; }
+        public string? Phone { get; set; }
+        public string? Address { get; set; }
+       
     }
-
 }

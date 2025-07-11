@@ -8,7 +8,7 @@ namespace LAB_Buisness.Interfaces
     /// </summary>
     public interface IUnitOfWork :  IAsyncDisposable
     {
-        IGenericRepository<People, int> People { get; }
+        IGenericRepository<Peoples, int> People { get; }
         IGenericRepository<Analyces, int> Analyces { get; }
         IGenericRepository<AnalycesPatients, int> AnalycesPatients { get; }
         IGenericRepository<Appointments, int> Appointments { get; }

@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using LAB_Buisness.DTOs;
 using LAB_DataAccess.Entities;
+using System.Reflection;
 
 namespace LAB_Buisness.Mappers
 {
@@ -8,11 +9,16 @@ namespace LAB_Buisness.Mappers
     {
         public MappingProfile()
         {
-            CreateMap<People, PeopleDto>().ReverseMap();
-            CreateMap<PatientDto, Patients>().ReverseMap().ForMember(
-                dest => dest.PersonName,
-                opt => opt.MapFrom(src => src.Persons != null ? src.Persons.Name : null)
-            );
+            CreateMap<Peoples, PeopleDto>().ReverseMap();
+            CreateMap<Patients, PatientDto>().ReverseMap();
+            CreateMap<PatientDto, Peoples>().ReverseMap();
+            CreateMap<PatientDto, Patients>().ReverseMap()
+                .ForMember(dest => dest.Name, opt => opt.MapFrom(src => src.Persons != null ? src.Persons.Name : string.Empty))
+                .ForMember(dest => dest.Age, opt => opt.MapFrom(src => src.Persons != null ? src.Persons.Age : default(byte)))
+                .ForMember(dest => dest.Address, opt => opt.MapFrom(src => src.Persons != null ? src.Persons.Address : string.Empty))
+                .ForMember(dest => dest.Gender, opt => opt.MapFrom(src => src.Persons != null ? src.Persons.Gender : default(byte)))
+                .ForMember(dest => dest.Phone, opt => opt.MapFrom(src => src.Persons != null ? src.Persons.Phone : string.Empty))
+                .ForMember(dest => dest.BloodTypeName, opt => opt.MapFrom(src => src.BloodTypes != null ? src.BloodTypes.BloodTypeName : string.Empty));
         }
     }
 }
