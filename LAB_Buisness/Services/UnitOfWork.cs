@@ -47,7 +47,7 @@ namespace LAB_Buisness.Repository
         public IGenericRepository<DaliyNotes, int> DaliyNotes =>
             _daliyNotes ??= new GenericRepository<DaliyNotes, int>(_context);
 
-        public IGenericRepository<Categories, ushort> DepartmentAnalayses =>
+        public IGenericRepository<Categories, ushort> Categories =>
             _departmentAnalayses ??= new GenericRepository<Categories, ushort>(_context);
 
         public IGenericRepository<DeviceAndAnalysisRelations, ushort> DeviceAndAnalysisRelations =>
