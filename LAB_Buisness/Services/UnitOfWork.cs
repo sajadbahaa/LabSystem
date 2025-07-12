@@ -18,7 +18,7 @@ namespace LAB_Buisness.Repository
         private IGenericRepository<DepartmentAnalayses, ushort>? _departmentAnalayses;
         private IGenericRepository<DeviceAndAnalysisRelations, ushort>? _deviceAndAnalysisRelations;
         private IGenericRepository<Devices, ushort>? _devices;
-        private IGenericRepository<Doctors, ushort>? _doctors;
+        private IGenericRepository<Doctors, short>? _doctors;
         private IGenericRepository<OrdersAnalacyces, int>? _ordersAnalacyces;
         private IGenericRepository<Patients, int>? _patients;
         private IGenericRepository<Results, int>? _results;
@@ -56,8 +56,8 @@ namespace LAB_Buisness.Repository
         public IGenericRepository<Devices, ushort> Devices =>
             _devices ??= new GenericRepository<Devices, ushort>(_context);
 
-        public IGenericRepository<Doctors, ushort> Doctors =>
-            _doctors ??= new GenericRepository<Doctors, ushort>(_context);
+        public IGenericRepository<Doctors, short> Doctors =>
+            _doctors ??= new GenericRepository<Doctors, short>(_context);
 
         public IGenericRepository<OrdersAnalacyces, int> OrdersAnalacyces =>
             _ordersAnalacyces ??= new GenericRepository<OrdersAnalacyces, int>(_context);
@@ -100,6 +100,6 @@ namespace LAB_Buisness.Repository
         {
             _context?.Dispose();
         }
-
+        
     }
 }

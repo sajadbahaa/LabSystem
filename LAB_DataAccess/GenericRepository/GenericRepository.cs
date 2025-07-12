@@ -1,5 +1,6 @@
 ﻿using LAB_DataAccess.Data;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 using System.Linq.Expressions;
 
 namespace LAB_DataAccess.GenericRepository
@@ -157,6 +158,14 @@ namespace LAB_DataAccess.GenericRepository
         {
             return asNoTracking ? await _dbSet.AsNoTracking().ToListAsync() 
                 : await _dbSet.ToListAsync();
+        }
+
+        /// <summary>
+        /// Get all entities as IQueryable.
+        /// </summary>
+        public  IQueryable<TEntity> GetAllAsQueryable(bool asNoTracking = false)
+        {
+            return asNoTracking ? _dbSet.AsNoTracking() : _dbSet;
         }
 
         /// <summary>

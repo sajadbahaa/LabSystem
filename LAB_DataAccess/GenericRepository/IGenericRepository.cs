@@ -1,4 +1,5 @@
 ﻿
+using Microsoft.Extensions.Configuration;
 using System.Linq.Expressions;
 
 namespace LAB_DataAccess.GenericRepository
@@ -69,6 +70,7 @@ namespace LAB_DataAccess.GenericRepository
         /// Count entities matching condition.
         /// </summary>
         Task<int> CountAsync(Expression<Func<TEntity, bool>>? predicate = null);
+        IQueryable<TEntity> GetAllAsQueryable(bool asNoTracking = false);
     }
 
 }

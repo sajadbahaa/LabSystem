@@ -32,6 +32,7 @@ namespace LAb.Controllers
 
             return Ok(patinet);
         }
+
         [HttpPost("AddPatient")]
         public async Task<IActionResult> AddNewOne([FromBody] PatientDto dto)
         {
@@ -40,23 +41,35 @@ namespace LAb.Controllers
             var addedPatient = await _patientService.AddOneAsync(dto);
             return Ok(new { PatientID = addedPatient });
         }
-        [HttpPut("UpdatePatientBy/{id}")]
+
+        [HttpPut("UpdatePatient")]
         public async Task<IActionResult> Update([FromBody] PatientDto dto)
         {
             if (dto == null)
                 return BadRequest("Patient data is null");
-            var isUpdated = await _patientService.UpdateAsync(dto);
+
+            bool isUpdated = await _patientService.UpdateAsync(dto);
+
             if (!isUpdated)
                 return NotFound("Patient not found");
+
             return Ok("Patient updated successfully");
         }
         [HttpDelete("DeletePatient/{id}")]
         public async Task<IActionResult> Delete(int id)
         {
-            var isDeleted = await _patientService.DeleteAsync(id);
+            bool isDeleted = await _patientService.DeleteAsync(id);
             if (!isDeleted)
                 return NotFound("Patient not found");
+
             return Ok("Patient deleted successfully");
+        }
+
+        [HttpGet("GetCount")]
+        public async Task<IActionResult> GetCount()
+        {
+            int count = await _patientService.GetCountAsync();
+            return Ok(new { Count = count });
         }
     }
 }

@@ -26,6 +26,9 @@ namespace LAB_Buisness.Mappers
                 .ForMember(dest => dest.Address, opt => opt.MapFrom(src => src.Persons != null ? src.Persons.Address : string.Empty))
                 .ForMember(dest => dest.Gender, opt => opt.MapFrom(src => src.Persons != null ? src.Persons.Gender : default(byte)))
                 .ForMember(dest => dest.Phone, opt => opt.MapFrom(src => src.Persons != null ? src.Persons.Phone : string.Empty));
+
+            CreateMap<Analyces, AnalycesDto>().ReverseMap();
+        
         }
     }
 }

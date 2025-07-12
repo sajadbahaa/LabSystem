@@ -2,6 +2,8 @@
 using LAB_Buisness.DTOs;
 using LAB_Buisness.Interfaces;
 using LAB_DataAccess.Entities;
+using Microsoft.EntityFrameworkCore;
+using AutoMapper.QueryableExtensions;
 
 namespace LAB_Buisness.Services
 {
@@ -18,61 +20,49 @@ namespace LAB_Buisness.Services
 
         public async Task<IEnumerable<PatientDto>> GetAllAsync()
         {
-            var paientList = await _unitOfWork.Patients.FindAllAsync(x => true, includes: ["Persons", "BloodTypes"]);
-            return _mapper.Map<IEnumerable<PatientDto>>(paientList);
+            var query = _unitOfWork.Patients.GetAllAsQueryable(true);
+            return await query.ProjectTo<PatientDto>(_mapper.ConfigurationProvider).ToListAsync();
         }
 
-        public async Task<PatientDto?> GetByIdAsync(int Id)
+        public async Task<PatientDto?> GetByIdAsync(int id)
         {
-            var patient = await _unitOfWork.Patients.
-                FindAsync(x => x.PatientID == Id, includes: ["Persons", "BloodTypes"], true);
-            if (patient == null)
-                return null;
-            return _mapper.Map<PatientDto>(patient);
+            var query = _unitOfWork.Patients.GetAllAsQueryable(true);
+
+            var dto =await query.Where(x => x.PatientID == id)
+                .ProjectTo<PatientDto>(_mapper.ConfigurationProvider)
+                .FirstOrDefaultAsync();
+
+            return  dto;
         }
 
         public async Task<int> AddOneAsync(PatientDto dto)
         {
             var people = _mapper.Map<Peoples>(dto);
             await _unitOfWork.People.AddAsync(people);
-            await _unitOfWork.CommitAsync();
 
             var patient = _mapper.Map<Patients>(dto);
-               patient.BloodTypeID = dto.BloodTypeID;
-            
-            patient.PersonID = people.PersonID; 
+            patient.PersonID = people.PersonID;
             await _unitOfWork.Patients.AddAsync(patient);
+
             await _unitOfWork.CommitAsync();
 
             return patient.PatientID;
-        }
 
+        }
 
         public async Task<bool> UpdateAsync(PatientDto dto)
         {
-            // جلب بيانات المريض مع الشخص المرتبط به
             var existingPatient = await _unitOfWork.Patients
-                .FindAsync(p => p.PatientID == dto.PatientID, includes: new[] { "Persons" });
-            
+                .FindAsync(p => p.PatientID == dto.PatientID, includes: ["Persons"]);
+
             if (existingPatient == null)
                 return false;
 
-            // تحديث بيانات الشخص
+            _mapper.Map(dto, existingPatient);
+
             if (existingPatient.Persons != null)
-            {
-                existingPatient.Persons.Name = dto.Name;
-                existingPatient.Persons.Age = dto.Age;
-                existingPatient.Persons.Gender = dto.Gender;
-                existingPatient.Persons.Phone = dto.Phone;
-                existingPatient.Persons.Address = dto.Address;
-            }
-
-            // تحديث بيانات المريض
-            existingPatient.PatientCode = dto.PatientCode;
-            existingPatient.BloodTypeID = dto.BloodTypeID;
-            existingPatient.CreatedAt = dto.CreatedAt;
-
-            // حفظ كل التغييرات مرة واحدة
+                _mapper.Map(dto, existingPatient.Persons);
+            await _unitOfWork.Patients.UpdateAsync(existingPatient);
             await _unitOfWork.CommitAsync();
 
             return true;
@@ -101,7 +91,9 @@ namespace LAB_Buisness.Services
             return true;
         }
 
-
-
+        public async Task<int> GetCountAsync()
+        {
+            return await _unitOfWork.Patients.CountAsync();
+        }
     }
 }
