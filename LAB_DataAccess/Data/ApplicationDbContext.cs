@@ -18,7 +18,7 @@ namespace LAB_DataAccess.Data
         public DbSet<Doctors> Doctors { get; set; }
         public DbSet<OrdersAnalacyces> OrdersAnalacyces { get; set; }
         public DbSet<DaliyNotes> DaliyNotes { get; set; }
-        public DbSet<DepartmentAnalayses> DepartmentAnalayses { get; set; }
+        public DbSet<Categories> Categories { get; set; }
         public DbSet<AnalycesPatients> AnalycesPatients { get; set; }
         public DbSet<Appointments> Appointments { get; set; }
         public DbSet<SubOrderAnalycesPatients> SubOrderAnalyzesPatients { get; set; }
