@@ -38,20 +38,69 @@ namespace LAB_Buisness.Services
             await _unitOfWork.CommitAsync();
 
             var patient = _mapper.Map<Patients>(dto);
-
-            var bloodType = await _unitOfWork.BloodTypes.FindAsync(
-                                                x => x.BloodTypeName == dto.BloodTypeName);
-            if (bloodType != null)
-            {
-                patient.BloodTypeID = bloodType.BloodTypeID;
-            }
-
+               patient.BloodTypeID = dto.BloodTypeID;
+            
             patient.PersonID = people.PersonID; 
             await _unitOfWork.Patients.AddAsync(patient);
             await _unitOfWork.CommitAsync();
 
             return patient.PatientID;
         }
+
+
+        public async Task<bool> UpdateAsync(PatientDto dto)
+        {
+            // جلب بيانات المريض مع الشخص المرتبط به
+            var existingPatient = await _unitOfWork.Patients
+                .FindAsync(p => p.PatientID == dto.PatientID, includes: new[] { "Persons" });
+            
+            if (existingPatient == null)
+                return false;
+
+            // تحديث بيانات الشخص
+            if (existingPatient.Persons != null)
+            {
+                existingPatient.Persons.Name = dto.Name;
+                existingPatient.Persons.Age = dto.Age;
+                existingPatient.Persons.Gender = dto.Gender;
+                existingPatient.Persons.Phone = dto.Phone;
+                existingPatient.Persons.Address = dto.Address;
+            }
+
+            // تحديث بيانات المريض
+            existingPatient.PatientCode = dto.PatientCode;
+            existingPatient.BloodTypeID = dto.BloodTypeID;
+            existingPatient.CreatedAt = dto.CreatedAt;
+
+            // حفظ كل التغييرات مرة واحدة
+            await _unitOfWork.CommitAsync();
+
+            return true;
+        }
+
+        public async Task<bool> DeleteAsync(int id)
+        {
+            if (id <= 0)
+                return false;
+
+            var patient = await _unitOfWork.Patients.GetByIdAsync(id);
+            if (patient == null)
+                return false;
+
+            // حذف المريض أولًا
+            await _unitOfWork.Patients.DeleteAsync(id);
+
+            // حذف الشخص المرتبط إذا موجود
+            if (patient.Persons != null)
+            {
+                await _unitOfWork.People.DeleteAsync(patient.Persons.PersonID);
+            }
+
+            await _unitOfWork.CommitAsync();
+
+            return true;
+        }
+
 
 
     }
