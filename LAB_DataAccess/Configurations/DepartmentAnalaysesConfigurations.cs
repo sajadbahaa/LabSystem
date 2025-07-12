@@ -9,15 +9,15 @@ using System.Threading.Tasks;
 
 namespace LAB_DataAccess.Configurations
 {
-    internal class DepartmentAnalaysesConfigurations : IEntityTypeConfiguration<DepartmentAnalayses>
+    internal class DepartmentAnalaysesConfigurations : IEntityTypeConfiguration<Categories>
     {
-        public void Configure(EntityTypeBuilder<DepartmentAnalayses> builder)
+        public void Configure(EntityTypeBuilder<Categories> builder)
         {
             builder.ToTable("Categories");
-            builder.Property(c => c.Department_AnalysisID).HasColumnName("CategoryID");
-            builder.Property(c => c.Department_AnalysisName).HasColumnName("CategoryName");
+            builder.Property(c => c.CategoryID).HasColumnType("SmallInt");
+            builder.Property(c => c.CategoryName).HasColumnName("CategoryName");
 
-            builder.HasKey(k => k.Department_AnalysisID);
+            builder.HasKey(k => k.CategoryID);
 
 
         }

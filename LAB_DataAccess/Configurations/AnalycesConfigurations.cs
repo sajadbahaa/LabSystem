@@ -16,10 +16,10 @@ namespace LAB_DataAccess.Configurations
         {
             builder.HasKey(a => a.AnalyssisID);
 
-            builder.Property(builder => builder.DepartmentAnaylzeID).HasColumnName("CategoryID");
-            builder.HasOne(a => a.DepartmentAnalyse)
-                   .WithMany(c => c.Analyses)
-                   .HasForeignKey(a => a.DepartmentAnaylzeID);
+            builder.Property(builder => builder.CategoryID).HasColumnName("CategoryID");
+            builder.HasOne(a => a.Categories)
+                   .WithMany(c => c.Analyces)
+                   .HasForeignKey(a => a.CategoryID);
 
             builder.HasOne(a => a.SubOrderAnalycesPatient)
                     .WithOne(a => a.Analyce)
