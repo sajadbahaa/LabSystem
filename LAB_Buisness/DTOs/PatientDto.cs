@@ -8,7 +8,7 @@ namespace LAB_Buisness.DTOs
         public string? Name { get; set; }
         public byte Gender { get; set; }
         public byte Age { get; set; }
-        public string? BloodTypeName { get; set; }
+        public byte BloodTypeID { get; set; }
         public string? PatientCode { get; set; }
         public DateTime CreatedAt { get; set; }
         public string? Phone { get; set; }
