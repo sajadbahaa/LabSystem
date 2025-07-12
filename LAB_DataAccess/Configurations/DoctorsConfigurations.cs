@@ -38,13 +38,14 @@ namespace LAB_DataAccess.Configurations
             builder.HasMany(d => d.ordersAnalacyces)
                    .WithOne(o => o.Doctor)
                    .HasForeignKey(o => o.DoctorID)
-                   .IsRequired(); 
+                   .IsRequired();
 
-            // هذا يخلي المفتاح الأجنبي اختياري
 
-            //builder.HasOne(a => a.Analyces)
-            //       .WithMany(a => a.AnalycesPatient) // التغيير هنا
-            //       .HasForeignKey(a => a.AnaliyseID);
+            builder.HasOne(u=>u.User) // أو النوع المناسب للـ User
+       .WithMany()
+       .HasForeignKey(d => d.UserID)
+       .IsRequired(false);
+
         }
 
     }

@@ -7,7 +7,7 @@
         public int PatientID { get; set; }
         public Patients? Patient { get; set; }
 
-        public ushort ? DoctorID { get; set; }
+        public short ? DoctorID { get; set; }
         public Doctors? Doctor { get; set; }
 
         public DateTime CreateAt { get; set; }

@@ -2,17 +2,17 @@
 {
     public class Doctors
     {
-        public ushort DoctorID { get; set; }
+        public short DoctorID { get; set; }
 
         public int PersonID { get; set; }
         public Peoples? Persons { get; set; }
 
         public DateTime CreateAt { get; set; }
 
-        public ushort SpecialzeID { get; set; }
+        public short SpecialzeID { get; set; }
         public Speciliazees? Specialties { get; set; }
 
-        public ushort ? SenderID { get; set; }
+        public short ? SenderID { get; set; }
         public Senders? Senders { get; set; }
 
         public string? UserID { get; set; }
