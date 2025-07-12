@@ -18,7 +18,14 @@ namespace LAB_Buisness.Mappers
                 .ForMember(dest => dest.Address, opt => opt.MapFrom(src => src.Persons != null ? src.Persons.Address : string.Empty))
                 .ForMember(dest => dest.Gender, opt => opt.MapFrom(src => src.Persons != null ? src.Persons.Gender : default(byte)))
                 .ForMember(dest => dest.Phone, opt => opt.MapFrom(src => src.Persons != null ? src.Persons.Phone : string.Empty))
-                .ForMember(dest => dest.BloodTypeName, opt => opt.MapFrom(src => src.BloodTypes != null ? src.BloodTypes.BloodTypeName : string.Empty));
+                ;
+            CreateMap<DoctorsDto, Peoples>().ReverseMap();
+            CreateMap<DoctorsDto, Doctors>().ReverseMap()
+                 .ForMember(dest => dest.Name, opt => opt.MapFrom(src => src.Persons != null ? src.Persons.Name : string.Empty))
+                 .ForMember(dest => dest.Age, opt => opt.MapFrom(src => src.Persons != null ? src.Persons.Age : default(byte)))
+                .ForMember(dest => dest.Address, opt => opt.MapFrom(src => src.Persons != null ? src.Persons.Address : string.Empty))
+                .ForMember(dest => dest.Gender, opt => opt.MapFrom(src => src.Persons != null ? src.Persons.Gender : default(byte)))
+                .ForMember(dest => dest.Phone, opt => opt.MapFrom(src => src.Persons != null ? src.Persons.Phone : string.Empty));
         }
     }
 }
