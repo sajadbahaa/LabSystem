@@ -21,6 +21,7 @@ namespace LAB_Buisness.Services
             services.AddScoped<PeopleService>();
             services.AddScoped<PatientService>();
             services.AddScoped<DoctorsService>();
+            services.AddScoped<AnalycesService>();
 
             // تسجيل AutoMapper - تسجيل كل الـ Profiles في الـ Assemblies المحملة
             services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());

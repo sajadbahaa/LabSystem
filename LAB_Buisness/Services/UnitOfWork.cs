@@ -15,7 +15,7 @@ namespace LAB_Buisness.Repository
         private IGenericRepository<Appointments, int>? _appointments;
         private IGenericRepository<BloodTypes, byte>? _bloodTypes;
         private IGenericRepository<DaliyNotes, int>? _daliyNotes;
-        private IGenericRepository<DepartmentAnalayses, ushort>? _departmentAnalayses;
+        private IGenericRepository<Categories, ushort>? _departmentAnalayses;
         private IGenericRepository<DeviceAndAnalysisRelations, ushort>? _deviceAndAnalysisRelations;
         private IGenericRepository<Devices, ushort>? _devices;
         private IGenericRepository<Doctors, short>? _doctors;
@@ -47,8 +47,8 @@ namespace LAB_Buisness.Repository
         public IGenericRepository<DaliyNotes, int> DaliyNotes =>
             _daliyNotes ??= new GenericRepository<DaliyNotes, int>(_context);
 
-        public IGenericRepository<DepartmentAnalayses, ushort> DepartmentAnalayses =>
-            _departmentAnalayses ??= new GenericRepository<DepartmentAnalayses, ushort>(_context);
+        public IGenericRepository<Categories, ushort> DepartmentAnalayses =>
+            _departmentAnalayses ??= new GenericRepository<Categories, ushort>(_context);
 
         public IGenericRepository<DeviceAndAnalysisRelations, ushort> DeviceAndAnalysisRelations =>
             _deviceAndAnalysisRelations ??= new GenericRepository<DeviceAndAnalysisRelations, ushort>(_context);
