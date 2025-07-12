@@ -29,7 +29,7 @@ namespace LAB_Buisness.Validators
 
             // رقم الهاتف اختياري، إذا تم إدخاله تأكد من طوله
             RuleFor(x => x.Phone)
-                .MaximumLength(15).WithMessage("رقم الهاتف لا يجب أن يتجاوز 15 رقم.")
+                .MaximumLength(11).WithMessage("رقم الهاتف لا يجب أن يتجاوز 11 رقم.")
                 .When(x => !string.IsNullOrWhiteSpace(x.Phone));
 
             // العنوان اختياري، إذا تم إدخاله تأكد من طوله
@@ -38,9 +38,10 @@ namespace LAB_Buisness.Validators
                 .When(x => !string.IsNullOrWhiteSpace(x.Address));
 
             // نوع الدم اختياري، إذا تم إدخاله تأكد من طوله
-            RuleFor(x => x.BloodTypeName)
-                .MaximumLength(5).WithMessage("نوع الدم لا يجب أن يتجاوز 5 أحرف.")
-                .When(x => !string.IsNullOrWhiteSpace(x.BloodTypeName));
+            //    RuleFor(x => x.BloodTypeName)
+            //        .MaximumLength(5).WithMessage("نوع الدم لا يجب أن يتجاوز 5 أحرف.")
+            //        .When(x => !string.IsNullOrWhiteSpace(x.BloodTypeName));
+            //}
         }
     }
 }
