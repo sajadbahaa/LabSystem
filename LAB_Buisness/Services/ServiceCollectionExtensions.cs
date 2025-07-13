@@ -12,7 +12,6 @@ namespace LAB_Buisness.Services
         {
             // تسجيل خدمات الطبقات المختلفة
 
-          
             // services.AddScoped<IAuthService, AuthService>();
             // services.AddScoped<ITokenService, TokenService>();
 
@@ -22,10 +21,14 @@ namespace LAB_Buisness.Services
             services.AddScoped<PatientService>();
             services.AddScoped<DoctorsService>();
             services.AddScoped<AnalycesService>();
+            services.AddScoped<DaliyNoteService>();
+
+
 
             // تسجيل AutoMapper - تسجيل كل الـ Profiles في الـ Assemblies المحملة
             services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
            
+
             // تسجيل جميع الفاليديتورز من الـ Assembly الحالي
             services.AddValidatorsFromAssemblies([Assembly.GetExecutingAssembly()]);
 

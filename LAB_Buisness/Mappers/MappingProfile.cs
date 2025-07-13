@@ -28,7 +28,8 @@ namespace LAB_Buisness.Mappers
                 .ForMember(dest => dest.Phone, opt => opt.MapFrom(src => src.Persons != null ? src.Persons.Phone : string.Empty));
 
             CreateMap<Analyces, AnalycesDto>().ReverseMap();
-        
+            CreateMap<DaliyNoteDto, DaliyNotes>().ReverseMap();
+
         }
     }
 }

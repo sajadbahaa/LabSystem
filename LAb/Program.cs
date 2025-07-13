@@ -4,6 +4,7 @@ using LAB_Buisness.Interfaces;
 using LAB_Buisness.Mappers;
 using LAB_Buisness.Repository;
 using LAB_Buisness.Services;
+using LAB_Buisness.Validators;
 using LAB_DataAccess.Data;
 using LAB_DataAccess.Entities;
 using Microsoft.AspNetCore.Identity;
@@ -24,6 +25,7 @@ builder.Services.AddIdentity<ApplicationUser, IdentityRole>()
     .AddEntityFrameworkStores<ApplicationDbContext>().AddDefaultTokenProviders();
 
 builder.Services.AddApplicationServices();
+
 
 // إضافة خدمات المساعدة للفالديشن
 builder.Services.AddFluentValidationAutoValidation();
