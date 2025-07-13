@@ -9,7 +9,7 @@
 
         public DateTime CreateAt { get; set; }
 
-        public short SpecialzeID { get; set; }
+        public ushort SpecialzeID { get; set; }
         public Speciliazees? Specialties { get; set; }
 
         public short ? SenderID { get; set; }

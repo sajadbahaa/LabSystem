@@ -14,7 +14,7 @@ namespace LAB_Buisness.DTOs
         public byte Gender { get; set; }
         public byte Age { get; set; }
 
-        public short SpeciliazeID { get; set; }
+        public ushort SpeciliazeID { get; set; }
         public string? Phone { get; set; }
         public string? Address { get; set; }
 

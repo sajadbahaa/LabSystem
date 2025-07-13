@@ -36,15 +36,18 @@ namespace LAb.Controllers
         [HttpPost("AddPatient")]
         public async Task<IActionResult> AddNewOne([FromBody] PatientDto dto)
         {
-            if (dto == null)
+            int ? addedPatient = await _patientService.AddOneAsync(dto);
+            
+            if (addedPatient == null)
                 return BadRequest("Patient data is null");
-            var addedPatient = await _patientService.AddOneAsync(dto);
+
             return Ok(new { PatientID = addedPatient });
         }
 
         [HttpPut("UpdatePatient")]
         public async Task<IActionResult> Update([FromBody] PatientDto dto)
         {
+
             if (dto == null)
                 return BadRequest("Patient data is null");
 

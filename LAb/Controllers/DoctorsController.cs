@@ -9,7 +9,7 @@ namespace LAb.Controllers
     [ApiController]
     public class DoctorsController : ControllerBase
     {
-        private readonly DoctorsService _doctorsService;
+        private readonly DoctorsService  _doctorsService;
 
         public DoctorsController(DoctorsService patientService)
         {

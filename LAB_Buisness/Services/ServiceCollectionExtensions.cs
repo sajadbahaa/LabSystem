@@ -1,6 +1,7 @@
 ﻿using FluentValidation;
 using LAB_Buisness.Interfaces;
 using LAB_Buisness.Repository;
+using LAB_DataAccess.Entities;
 using Microsoft.Extensions.DependencyInjection;
 using System.Reflection;
 
@@ -21,6 +22,9 @@ namespace LAB_Buisness.Services
             services.AddScoped<PatientService>();
             services.AddScoped<DoctorsService>();
             services.AddScoped<AnalycesService>();
+            services.AddScoped<ResultsService>();
+            services.AddScoped<SpeciliazeesService>();
+            services.AddScoped<CategoriesService>();
             services.AddScoped<DaliyNoteService>();
 
 

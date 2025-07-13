@@ -2,6 +2,7 @@
 using LAB_DataAccess.Data;
 using LAB_DataAccess.Entities;
 using LAB_DataAccess.GenericRepository;
+using Microsoft.EntityFrameworkCore.Storage;
 
 namespace LAB_Buisness.Repository
 {
@@ -100,6 +101,10 @@ namespace LAB_Buisness.Repository
         {
             _context?.Dispose();
         }
-        
+
+        public async Task<IDbContextTransaction> BeginTransactionAsync()
+        {
+            return await _context.Database.BeginTransactionAsync();
+        }
     }
 }
