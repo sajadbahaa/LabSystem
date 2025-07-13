@@ -1,5 +1,6 @@
 ﻿using LAB_DataAccess.Entities;
 using LAB_DataAccess.GenericRepository;
+using Microsoft.EntityFrameworkCore.Storage;
 
 namespace LAB_Buisness.Interfaces
 {
@@ -8,12 +9,13 @@ namespace LAB_Buisness.Interfaces
     /// </summary>
     public interface IUnitOfWork :  IAsyncDisposable
     {
+        Task<IDbContextTransaction> BeginTransactionAsync();
         IGenericRepository<Peoples, int> People { get; }
         IGenericRepository<Analyces, int> Analyces { get; }
         IGenericRepository<AnalycesPatients, int> AnalycesPatients { get; }
         IGenericRepository<Appointments, int> Appointments { get; }
         IGenericRepository<BloodTypes, byte> BloodTypes { get; }
-        IGenericRepository<DaliyNotes, int> DaliyNotes { get; }
+        IGenericRepository<DaliyNotes, int> DaliyNotes { get;}
         IGenericRepository<Categories, ushort> Categories { get; }
         IGenericRepository<DeviceAndAnalysisRelations, ushort> DeviceAndAnalysisRelations { get; }
         IGenericRepository<Devices, ushort> Devices { get; }
