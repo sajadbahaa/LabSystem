@@ -36,8 +36,12 @@ namespace LAB_Buisness.Services
             return dto;
         }
 
-        public async Task<int> AddAsync(AnalycesDto dto)
+        public async Task<int?> AddAsync(AnalycesDto dto)
         {
+            bool IsNameRepeated = await ExistAsync(dto.AnylysisName);
+
+            if (IsNameRepeated) return null;
+
             var entity = _mapper.Map<Analyces>(dto);
             await _unitOfWork.Analyces.AddAsync(entity);
             await _unitOfWork.CommitAsync();
@@ -47,6 +51,11 @@ namespace LAB_Buisness.Services
         public async Task<bool> UpdateAsync(AnalycesDto dto)
         {
             // التحقق من أن ID التحليل موجود
+            bool IsNameRepeated = await ExistAsync(dto.AnylysisName);
+
+            if (IsNameRepeated) return false;
+
+
             var existingAnalyzes = await _unitOfWork.Analyces.GetByIdAsync(dto.AnalyssisID);
             if (existingAnalyzes is null)
                 return false;
@@ -58,6 +67,11 @@ namespace LAB_Buisness.Services
             return result > 0;
         }
 
+        private async Task<bool> ExistAsync(string name)
+        {
+            var exist = await _unitOfWork.Analyces.FindAsync(x => x.AnylysisName == name);
+            return exist != null ? true : false;
+        }
         public async Task<bool> DeleteAsync(int id)
         {
             var existingAnalyzes = await _unitOfWork.Analyces.GetByIdAsync(id);
