@@ -13,7 +13,9 @@ namespace LAB_DataAccess.Configurations
     {
         public void Configure(EntityTypeBuilder<Speciliazees> builder)
         {
+            builder.ToTable("Speciliazees");
             builder.HasKey(k => k.SpeciliazeID);
+            builder.Property(s => s.SpeciliazeID).HasColumnType("SmallInt");
         }
 
     }
