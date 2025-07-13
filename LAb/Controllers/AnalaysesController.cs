@@ -37,12 +37,12 @@ namespace LAb.Controllers
         public async Task<IActionResult> AddNewOne([FromBody] AnalycesDto dto)
         {
             
-            int addedAnalyse = await _analyseService.AddAsync(dto);
+            int ? NewID = await _analyseService.AddAsync(dto);
 
-            if (addedAnalyse <= 0)
-                return BadRequest("Failed to add Analayse");
+            if (NewID ==null)
+                return BadRequest("Failed to add Analayse / Aanlyse Name Repeated");
 
-            return Ok(new { AnalyseID = addedAnalyse });
+            return Ok(new { AnalyseID = NewID });
         }
 
         [HttpPut("Update")]
@@ -51,7 +51,7 @@ namespace LAb.Controllers
           bool isUpdated = await _analyseService.UpdateAsync(dto);
 
             if (!isUpdated)
-                return NotFound("Analyse not found");
+                return NotFound("Analyse not found / Aanlyse Name Repeated");
 
             return Ok("Analyse updated successfully");
         }
