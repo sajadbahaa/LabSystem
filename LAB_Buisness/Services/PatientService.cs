@@ -28,11 +28,11 @@ namespace LAB_Buisness.Services
         {
             var query = _unitOfWork.Patients.GetAllAsQueryable(true);
 
-            var dto =await query.Where(x => x.PatientID == id)
+            var dto = await query.Where(x => x.PatientID == id)
                 .ProjectTo<PatientDto>(_mapper.ConfigurationProvider)
                 .FirstOrDefaultAsync();
 
-            return  dto;
+            return dto;
         }
 
         //public async Task<int> AddOneAsync(PatientDto dto)
@@ -83,11 +83,10 @@ namespace LAB_Buisness.Services
             }
         }
 
-
         public async Task<bool> UpdateAsync(PatientDto dto)
         {
             using var transaction = await _unitOfWork.BeginTransactionAsync();
-                try
+            try
             {
                 var existingPatient = await _unitOfWork.Patients
              .FindAsync(p => p.PatientID == dto.PatientID, includes: ["Persons"]);
@@ -110,7 +109,7 @@ namespace LAB_Buisness.Services
             {
                 return false;
             }
-                 }
+        }
 
         public async Task<bool> DeleteAsync(int id)
         {

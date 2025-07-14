@@ -36,6 +36,9 @@ builder.Services.AddValidatorsFromAssemblies([typeof(Program).Assembly]);
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
+app.UseMiddleware<ExceptionMiddleware>();
+
+// Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();

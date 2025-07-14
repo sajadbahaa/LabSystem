@@ -19,22 +19,17 @@ namespace LAB_Buisness.Services
 
         public SpeciliazeesService(IUnitOfWork unitOfWork, IMapper mapper)
         {
-            _unitOfWork = unitOfWork ?? throw new ArgumentNullException(nameof(unitOfWork));
-            _mapper = mapper ?? throw new ArgumentNullException(nameof(mapper));
+            _unitOfWork = unitOfWork;
+            _mapper = mapper ;
         }
 
         public async Task<IEnumerable<SpeciliazeesDtos>> GetAllAsync()
         {
-
-            var SpeciliazeEntities = await _unitOfWork.Speciliazees.GetAllAsync();
-
-            // تحويل الكيانات إلى DTOs باستخدام AutoMapper
-            var speciliazeesDtos = _mapper.Map<IEnumerable<SpeciliazeesDtos>>(SpeciliazeEntities);
-
-            return speciliazeesDtos;
+            var SpeciliazeEntities = await _unitOfWork.Speciliazees.GetAllAsync(true);
+            
+           return _mapper.Map<IEnumerable<SpeciliazeesDtos>>(SpeciliazeEntities);
         }
 
-        // مثال: جلب شخص واحد بواسطة المعرف
         public async Task<SpeciliazeesDtos?> GetByIdAsync(ushort id)
         {
             var SpeciliazeEntity = await _unitOfWork.Speciliazees.GetByIdAsync(id);
@@ -47,10 +42,6 @@ namespace LAB_Buisness.Services
         // إضافة شخص جديد
         public async Task<ushort?> AddAsync(SpeciliazeesDtos dto)
         {
-            var categoryExists = await ExistAsync(dto.Name);
-            if (categoryExists)
-                return null;
-            // تحويل DTO إلى كيان
             var entity = _mapper.Map<Speciliazees>(dto);
 
             await _unitOfWork.Speciliazees.AddAsync(entity);
@@ -60,23 +51,17 @@ namespace LAB_Buisness.Services
         }
 
         private async Task<bool> ExistAsync(string name)
-         {
-            var exist = await _unitOfWork.Speciliazees.FindAsync(x => x.Name == name);
-            return exist!=null? true:  false;
+        {
+            var exist = await _unitOfWork.Speciliazees.FindAsync(x => x.Name == name, asNoTracking: true);
+            return exist != null;
         }
 
-        // تحديث بيانات شخص
         public async Task<bool> UpdateAsync(SpeciliazeesDtos dto)
         {
-            var categoryExists = await ExistAsync(dto.Name);
-            if (categoryExists)
-                return false;
-
             var existingEntity = await _unitOfWork.Speciliazees.GetByIdAsync(dto.SpeciliazeID);
             if (existingEntity == null)
                 return false;
 
-            // تحديث الحقول من dto إلى الكيان الموجود
             _mapper.Map(dto, existingEntity);
 
             await _unitOfWork.Speciliazees.UpdateAsync(existingEntity);
@@ -96,7 +81,7 @@ namespace LAB_Buisness.Services
                 return false;
 
 
-                await _unitOfWork.Speciliazees.DeleteAsync(id);
+            await _unitOfWork.Speciliazees.DeleteAsync(id);
             await _unitOfWork.CommitAsync();
 
             return true;
