@@ -3,9 +3,9 @@ using LAB_Buisness.DTOs;
 
 namespace LAB_Buisness.Validators
 {
-    public class PeopleDtoValidator : AbstractValidator<PeopleDto>
+    public class UpdatePeopleDtoValidator : AbstractValidator<UpdatePeopleDto>
     {
-        public PeopleDtoValidator()
+        public UpdatePeopleDtoValidator()
         {
             RuleFor(x => x.Name)
            .NotEmpty().WithMessage("الاسم الكامل مطلوب")
@@ -21,13 +21,14 @@ namespace LAB_Buisness.Validators
                 .WithMessage("العمر يجب أن يكون بين 0 و 120");
 
             RuleFor(x => x.Gender)
-                .NotEmpty().WithMessage("الجنس مطلوب")
                 .Must(g => g == 0 || g == 1)
                 .WithMessage("القيمة يجب أن تكون 0=ذكر أو 1=أنثى فقط");
 
             RuleFor(x => x.Address)
                 .MaximumLength(50).WithMessage("العنوان لا يجب أن يتجاوز 50 حرف")
                 .When(x => !string.IsNullOrEmpty(x.Address));
+        
+        
         }
     }
 }
