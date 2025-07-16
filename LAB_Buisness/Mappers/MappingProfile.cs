@@ -89,10 +89,6 @@ namespace LAB_Buisness.Mappers
 
 
 
-
-            CreateMap<Categories, CategoriesDtos>().ReverseMap();
-
-
             ///Speciliazees
 
             CreateMap<Speciliazees, FindSpeciliazeesDtos>();
@@ -102,11 +98,53 @@ namespace LAB_Buisness.Mappers
             CreateMap<UpdateSpeciliazeesDtos, Speciliazees >();
 
 
-            CreateMap<Senders, SenderDto>().ReverseMap();
-            CreateMap<DaliyNoteDto, DaliyNotes>().ReverseMap();
-            CreateMap<AppointmentDto, Appointments>().ReverseMap();
+            //Categories
+
+            CreateMap<Categories, FindCategoriesDtos>();
+
+            CreateMap<AddCategoriesDtos, Categories >()
+                .ForMember(dest=>dest.Analyces
+                ,opt=>opt.Ignore());
+            
+            CreateMap<UpdateCategoriesDto, Categories>()
+               .ForMember(dest => dest.Analyces
+               , opt => opt.Ignore());
+
+
+
+            // DaliyNotes
+            CreateMap<DaliyNotes, FindDaliyNoteDto >();
+            CreateMap<AddDaliyNoteDto, DaliyNotes>().
+     ForMember(dest => dest.User, opt => opt.Ignore())
+     ;
+            CreateMap<UpdateDaliyNoteDto, DaliyNotes>().
+     ForMember(dest => dest.User, opt => opt.Ignore())
+     ;
+            // Appoitments
+
+            CreateMap<Appointments,FindAppointmentDto > ();
+            CreateMap<AddAppointmentDto, Appointments>()
+                .ForMember
+                (dest=>dest.Order,opt=>opt.Ignore());
+            CreateMap<UpdateAppointmentDto, Appointments>()
+                .ForMember
+                (dest => dest.Order, opt => opt.Ignore()); ;
+
+
+
+            // Senders
+
+            CreateMap<Senders, FindSenderDto>();
+            CreateMap<AddSenderDto, Senders>()
+                .ForMember(dest=>dest.Doctor,opt
+                =>opt.Ignore());
+
+            CreateMap<UpdateSenderDto, Senders>()
+                .ForMember(dest => dest.Doctor, opt
+                => opt.Ignore());
+
+
             CreateMap<DevicesDto, Devices>().ReverseMap();
-                
         }
     }
 }
