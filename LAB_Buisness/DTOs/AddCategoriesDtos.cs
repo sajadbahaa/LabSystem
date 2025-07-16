@@ -1,9 +1,8 @@
 ﻿
 namespace LAB_Buisness.DTOs
 {
-    public class CategoriesDtos
+    public class AddCategoriesDtos
     {
-        public ushort CategoryID { get; set; }
         public string? CategoryName { get; set; }
     }
 }
