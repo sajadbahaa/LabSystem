@@ -22,33 +22,31 @@ namespace LAB_Buisness.Services
             _mapper = mapper ?? throw new ArgumentNullException(nameof(mapper));
         }
 
-        public async Task<IEnumerable<CategoriesDtos>> GetAllAsync()
+        public async Task<IEnumerable<FindCategoriesDtos>> GetAllAsync()
         {
 
             var CategoriesEntities = await _unitOfWork.Categories.GetAllAsync();
 
             // تحويل الكيانات إلى DTOs باستخدام AutoMapper
-            var categoriesDtos = _mapper.Map<IEnumerable<CategoriesDtos>>(CategoriesEntities);
+            var categoriesDtos = _mapper.Map<IEnumerable<FindCategoriesDtos>>(CategoriesEntities);
 
             return categoriesDtos;
         }
 
-        public async Task<CategoriesDtos?> GetByIdAsync(ushort id)
+        public async Task<FindCategoriesDtos?> GetByIdAsync(ushort id)
         {
             var CategoryEntity = await _unitOfWork.Categories.GetByIdAsync(id);
             if (CategoryEntity == null)
                 return null;
 
-            return _mapper.Map<CategoriesDtos>(CategoryEntity);
+            return _mapper.Map<FindCategoriesDtos>(CategoryEntity);
         }
 
-        public async Task<ushort ?> AddAsync(CategoriesDtos dto)
+        public async Task<ushort ?> AddAsync(AddCategoriesDtos dto)
         {
             // تحويل DTO إلى كيان
 
-            var categoryExists  = await ExistAsync(dto.CategoryName);
-            if (categoryExists )
-                return null;
+
 
             var entity = _mapper.Map<Categories>(dto);
 
@@ -58,14 +56,14 @@ namespace LAB_Buisness.Services
             return entity.CategoryID;
         }
 
-        public async Task<bool> UpdateAsync(CategoriesDtos dto)
+        public async Task<bool> UpdateAsync(UpdateCategoriesDto dto,ushort CategoryID)
         {
 
             var categoryExists = await ExistAsync(dto.CategoryName);
             if (categoryExists)
                 return false;
 
-            var existingEntity = await _unitOfWork.Categories.GetByIdAsync(dto.CategoryID);
+            var existingEntity = await _unitOfWork.Categories.GetByIdAsync(CategoryID);
             if (existingEntity == null)
                 return false;
 

@@ -16,22 +16,22 @@ namespace LAB_Buisness.Services
             _unitOfWork = unitOfWork;
             _mapper = mapper ;
         }
-        public async Task<IEnumerable<DaliyNoteDto>> GetAllAsync()
+        public async Task<IEnumerable<FindDaliyNoteDto>> GetAllAsync()
         {
             var qu = _unitOfWork.DaliyNotes.GetAllAsQueryable();
             return await qu
-                .ProjectTo<DaliyNoteDto>(_mapper.ConfigurationProvider)
+                .ProjectTo<FindDaliyNoteDto>(_mapper.ConfigurationProvider)
                 .ToListAsync();
         }
-        public async Task<DaliyNoteDto?> GetByIdAsync(int id)
+        public async Task<FindDaliyNoteDto?> GetByIdAsync(int id)
         {
             var qu = _unitOfWork.DaliyNotes.GetAllAsQueryable();
             return await qu
                 .Where(x => x.DaliyNoteID == id)
-                .ProjectTo<DaliyNoteDto>(_mapper.ConfigurationProvider)
+                .ProjectTo<FindDaliyNoteDto>(_mapper.ConfigurationProvider)
                 .FirstOrDefaultAsync();
         }
-        public async Task<int> AddOneAsync(DaliyNoteDto dto)
+        public async Task<int> AddOneAsync(AddDaliyNoteDto dto)
         {
             var daliyNote = _mapper.Map<DaliyNotes>(dto);
             await _unitOfWork.DaliyNotes.AddAsync(daliyNote);
@@ -39,10 +39,10 @@ namespace LAB_Buisness.Services
             return daliyNote.DaliyNoteID;
         }
 
-        public async Task<bool> UpdateAsync(DaliyNoteDto dto)
+        public async Task<bool> UpdateAsync(UpdateDaliyNoteDto dto,int DaliyNoteID)
         {
             var existingDaliyNote = await _unitOfWork.DaliyNotes
-                .FindAsync(d => d.DaliyNoteID == dto.DaliyNoteID);
+                .FindAsync(d => d.DaliyNoteID == DaliyNoteID);
 
             if (existingDaliyNote == null)
                 return false;
