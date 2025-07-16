@@ -38,7 +38,7 @@ namespace LAb.Controllers
         }
 
         [HttpPost("Add")]
-        public async Task<IActionResult> Add([FromBody] AppointmentDto appointmentDto)
+        public async Task<IActionResult> Add([FromBody] AddAppointmentDto appointmentDto)
         {
             var result = await _appointmentService.AddAsync(appointmentDto);
             if (result > 0)
@@ -48,21 +48,17 @@ namespace LAb.Controllers
             return BadRequest("Failed to add appointment.");
         }
 
-        [HttpPut("Update")]
-        public async Task<IActionResult> Update([FromBody] AppointmentDto appointmentDto)
+        [HttpPut("Update/{id}")]
+        public async Task<IActionResult> Update([FromBody] UpdateAppointmentDto appointmentDto,int id)
         {
-            if (appointmentDto == null || appointmentDto.AppoitmentID <= 0)
-            {
-                return BadRequest("Invalid appointment data.");
-            }
-
-            bool result = await _appointmentService.UpdateAsync(appointmentDto);
+            
+            bool result = await _appointmentService.UpdateAsync(appointmentDto,id);
 
             if (result)
             {
                 return Ok("Appointment updated successfully.");
             }
-            return NotFound($"Appointment with ID {appointmentDto.AppoitmentID} not found.");
+            return NotFound($"Appointment with ID {id} not found.");
         }
 
         [HttpDelete("Delete{id}")]

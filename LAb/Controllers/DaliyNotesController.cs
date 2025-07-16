@@ -43,7 +43,7 @@ namespace LAb.Controllers
         [HttpPost("Add")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> Add([FromBody] DaliyNoteDto dto)
+        public async Task<IActionResult> Add([FromBody] AddDaliyNoteDto dto)
         {
             int id = await _daliyNoteService.AddOneAsync(dto);
             return Ok(new { DaliyNoteID = id });
@@ -52,14 +52,14 @@ namespace LAb.Controllers
         [HttpPut("Update")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> Update([FromBody] DaliyNoteDto dto)
+        public async Task<IActionResult> Update([FromBody] UpdateDaliyNoteDto dto,int id)
         {
             if (dto == null)
             {
                 return BadRequest("Daily note data is null");
             }
 
-            bool isUpdated = await _daliyNoteService.UpdateAsync(dto);
+            bool isUpdated = await _daliyNoteService.UpdateAsync(dto,id);
             if (!isUpdated)
             {
                 return NotFound("Daily note not found");

@@ -38,16 +38,16 @@ namespace LAb.Controllers
         }
 
         [HttpPost("Add")]
-        public async Task<IActionResult> AddNew([FromBody] SenderDto dto)
+        public async Task<IActionResult> AddNew([FromBody] AddSenderDto dto)
         {
             int addSender = await _senderService.AddAsync(dto);
             return Ok(new { Id = addSender});
         }
 
-        [HttpPut("Update")]
-        public async Task<IActionResult> UpdateSender([FromBody] SenderDto sender)
+        [HttpPut("Update/{id}")]
+        public async Task<IActionResult> UpdateSender([FromBody] UpdateSenderDto sender,short id)
         {
-            bool updatedSender = await _senderService.UpdateAsync(sender);
+            bool updatedSender = await _senderService.UpdateAsync(sender,id);
             if (updatedSender == false)
             {
                 return NotFound("Sender is not update");
