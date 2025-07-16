@@ -52,22 +52,56 @@ namespace LAB_Buisness.Mappers
    .ForMember(dest => dest.SpecialzeID, opt =>
         opt.MapFrom((src, dest) => src.SpecialzeID != dest.SpecialzeID ? src.SpecialzeID : dest.SpecialzeID));
 
-
-
-
-            // .ForMember(dest => dest.Name, opt => opt.MapFrom(src => src.Persons != null ? src.Persons.Name : string.Empty))
-            // .ForMember(dest => dest.Age, opt => opt.MapFrom(src => src.Persons != null ? src.Persons.Age : default(byte)))
-            //.ForMember(dest => dest.Address, opt => opt.MapFrom(src => src.Persons != null ? src.Persons.Address : string.Empty))
-            //.ForMember(dest => dest.Gender, opt => opt.MapFrom(src => src.Persons != null ? src.Persons.Gender : default(byte)))
-            //.ForMember(dest => dest.Phone, opt => opt.MapFrom(src => src.Persons != null ? src.Persons.Phone : string.Empty));
+           
 
 
 
 
-            CreateMap<Analyces, AnalycesDto>().ReverseMap();
-            CreateMap<Results, ResultsDtos>().ReverseMap();
+
+            // Anaylacyes . 
+
+            CreateMap<Analyces, FindAnalycesDto>().
+                ForMember(dest=>dest.CategoryName,opt=>opt.MapFrom(src=>src.Categories.CategoryName));
+            CreateMap<AddAnalycesDto, Analyces>()
+            .ForMember(dest => dest.Categories, opt => opt.Ignore());;
+
+
+            CreateMap<UpdateAnalycesDto, Analyces>();
+
+
+
+
+// Results
+
+            CreateMap<Results, FindResultsDtos>().ReverseMap();
+
+
+            CreateMap<AddResultsDtos, Results>()
+    .ForMember
+    (dest => dest.subOrdesrAnalycesResult,
+    opt => opt.Ignore());
+
+
+            CreateMap<UpdateResultsDtos,Results > ()
+                .ForMember
+                (dest=>dest.subOrdesrAnalycesResult,
+                opt=>opt.Ignore());
+
+
+
+
             CreateMap<Categories, CategoriesDtos>().ReverseMap();
-            CreateMap<Speciliazees, SpeciliazeesDtos>().ReverseMap();
+
+
+            ///Speciliazees
+
+            CreateMap<Speciliazees, FindSpeciliazeesDtos>();
+
+            CreateMap<AddSpeciliazeesDtos, Speciliazees>();
+
+            CreateMap<UpdateSpeciliazeesDtos, Speciliazees >();
+
+
             CreateMap<Senders, SenderDto>().ReverseMap();
             CreateMap<DaliyNoteDto, DaliyNotes>().ReverseMap();
             CreateMap<AppointmentDto, Appointments>().ReverseMap();
