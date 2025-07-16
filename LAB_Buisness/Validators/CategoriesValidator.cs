@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace LAB_Buisness.Validators
 {
-    public  class CategoriesValidator : AbstractValidator<CategoriesDtos>
+    public  class CategoriesValidator : AbstractValidator<FindCategoriesDtos>
     {
         public CategoriesValidator() 
         {

@@ -4,13 +4,13 @@ using LAB_Buisness.DTOs;
 
 namespace LAB_Buisness.Validators
 {
-    public class AppointmentDtoValidator : AbstractValidator<AppointmentDto>
+    public class AppointmentDtoValidator : AbstractValidator<FindAppointmentDto>
     {
         public AppointmentDtoValidator()
         {
-            RuleFor(x => x.OrderID)
-                .NotEmpty().WithMessage("رقم الاوردو مطلوب.")
-                .GreaterThan(0).WithMessage("Order ID must be greater than 0.");
+            //RuleFor(x => x.OrderID)
+            //    .NotEmpty().WithMessage("رقم الاوردو مطلوب.")
+            //    .GreaterThan(0).WithMessage("Order ID must be greater than 0.");
 
             RuleFor(x => x.StartTime)
                 .NotEmpty().WithMessage("وقت البداية مطلوب.")
