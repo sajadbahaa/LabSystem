@@ -34,7 +34,7 @@ namespace LAb.Controllers
         }
 
         [HttpPost("AddOne")]
-        public async Task<IActionResult> AddNewOne([FromBody] ResultsDtos dto)
+        public async Task<IActionResult> AddNewOne([FromBody] AddResultsDtos dto)
         {
 
             int NewID = await _resultService.AddAsync(dto);
@@ -45,10 +45,10 @@ namespace LAb.Controllers
             return Ok(new { ResultID = NewID });
         }
 
-        [HttpPut("Update")]
-        public async Task<IActionResult> Update([FromBody] ResultsDtos dto)
+        [HttpPut("Update/{id}")]
+        public async Task<IActionResult> Update([FromBody] UpdateResultsDtos dto,int id)
         {
-            bool isUpdated = await _resultService.UpdateAsync(dto);
+            bool isUpdated = await _resultService.UpdateAsync(dto,id);
 
             if (!isUpdated)
                 return NotFound("result not found");

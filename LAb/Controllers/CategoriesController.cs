@@ -39,7 +39,7 @@ namespace LAb.Controllers
                 ushort ? addedCategory = await _categoriesService.AddAsync(dto);
 
                 if (addedCategory ==null)
-                    return BadRequest("Failled Add Category Because Can not add Category Twice");
+                    return BadRequest("Failled Add Category ");
 
                 return Ok(new { CategoryID = addedCategory });
   
@@ -51,7 +51,7 @@ namespace LAb.Controllers
                 bool isUpdated = await _categoriesService.UpdateAsync(dto);
 
                 if (!isUpdated)
-                    return NotFound("Can not repeat update Category Already Exist");
+                    return NotFound("Failled Update Category");
 
                 return Ok("Category updated successfully");
 

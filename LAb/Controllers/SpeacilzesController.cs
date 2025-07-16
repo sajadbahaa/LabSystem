@@ -34,7 +34,7 @@ namespace LAb.Controllers
         }
 
         [HttpPost("AddOne")]
-        public async Task<IActionResult> AddNewOne([FromBody] SpeciliazeesDtos  dto)
+        public async Task<IActionResult> AddNewOne([FromBody] AddSpeciliazeesDtos  dto)
         {
             ushort? addSpecialze = await _speciliazeesService.AddAsync(dto);
 
@@ -45,13 +45,13 @@ namespace LAb.Controllers
 
         }
 
-        [HttpPut("Update")]
-        public async Task<IActionResult> Update([FromBody] SpeciliazeesDtos dto)
+        [HttpPut("Update/{id}")]
+        public async Task<IActionResult> Update([FromBody] UpdateSpeciliazeesDtos dto,ushort id)
         {
-            bool isUpdated = await _speciliazeesService.UpdateAsync(dto);
+            bool isUpdated = await _speciliazeesService.UpdateAsync(dto,id);
 
             if (!isUpdated)
-                return NotFound("Can not repeat update Specilze Already Exist / Id Not Found " );
+                return NotFound("Id Not Found " );
 
             return Ok("Specilze updated successfully");
 

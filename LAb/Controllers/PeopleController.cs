@@ -16,7 +16,7 @@ namespace LAb.Controllers
         }
 
         [HttpGet("GetAll")]
-        public async Task<ActionResult<IEnumerable<PeopleDto>>> GetAll()
+        public async Task<ActionResult<IEnumerable<FindPeopleDto>>> GetAll()
         {
             var people = await _peopleService.GetAllAsync();
             return Ok(people);
@@ -32,10 +32,10 @@ namespace LAb.Controllers
         }
 
         [HttpPatch("AddOne")]
-        public async Task<IActionResult> AddNewOne([FromBody] PeopleDto dto)
+        public async Task<IActionResult> AddNewOne([FromBody] AddPeopleDto dto)
         {
            int id = await _peopleService.AddAsync(dto);
-            return Ok(id);
+            return Ok(new {PersonID = id });
         }
 
         [HttpDelete("Delete/{Id}")]
@@ -48,10 +48,10 @@ namespace LAb.Controllers
             return Ok("People deleted Successfully.");
         }
 
-        [HttpPut("Update")]
-        public async Task<IActionResult> Update([FromBody] PeopleDto dto)
+        [HttpPut("Update/{id}")]
+        public async Task<IActionResult> Update([FromBody] UpdatePeopleDto dto,int id)
         {
-            bool result = await _peopleService.UpdateAsync(dto);
+            bool result = await _peopleService.UpdateAsync(dto,id);
 
             if (!result)
                 return BadRequest("People is Not Updated!");

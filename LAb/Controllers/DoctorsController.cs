@@ -34,7 +34,7 @@ namespace LAb.Controllers
         }
 
         [HttpPost("AddOne")]
-        public async Task<IActionResult> AddNewOne([FromBody] DoctorsDto dto)
+        public async Task<IActionResult> AddNewOne([FromBody] AddDoctorDto dto)
         {
             
             int addedDoctor = await _doctorsService.AddOneAsync(dto);
@@ -45,13 +45,13 @@ namespace LAb.Controllers
             return Ok(new { DoctorID = addedDoctor });
         }
 
-        [HttpPut("Update")]
-        public async Task<IActionResult> Update([FromBody] DoctorsDto dto)
+        [HttpPut("Update/{id}")]
+        public async Task<IActionResult> Update([FromBody] UpdateDoctorDto dto,short id)
         {
             if (dto == null)
                 return BadRequest("Doctor data is null");
 
-            bool isUpdated = await _doctorsService.UpdateAsync(dto);
+            bool isUpdated = await _doctorsService.UpdateAsync(dto,id);
 
             if (!isUpdated)
                 return NotFound("Doctor not found");
