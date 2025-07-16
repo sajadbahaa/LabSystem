@@ -2,9 +2,8 @@
 
 namespace LAB_Buisness.DTOs
 {
-    public class AnalycesDto
+    public class AddAnalycesDto
     {
-        public int AnalyssisID { get; set; }
         public ushort CategoryID { get; set; }
         public string? AnylysisName { get; set; }
         public string? Range { get; set; }
