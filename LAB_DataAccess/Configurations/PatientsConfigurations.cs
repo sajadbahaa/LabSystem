@@ -15,14 +15,9 @@ namespace LAB_DataAccess.Configurations
         {
             builder.HasKey(k => k.PatientID);
 
-            builder.HasOne(d => d.Persons)
-                .WithOne(p => p.Patient)
-                .HasForeignKey<Patients>(d => d.PersonID)
-                .IsRequired(); // mandatory relationship
-
 
             // علاقة One-to-Many مع Orders
-            builder.HasMany(d => d.ordersAnalacyces)
+            builder.HasMany(d => d.OrdersAnalacyces)
                    .WithOne(o => o.Patient)
                    .HasForeignKey(o => o.PatientID)
                    .IsRequired(); // لو D

@@ -1,6 +1,8 @@
 ﻿using FluentValidation;
 using FluentValidation.AspNetCore;
+using LAb.Middleware;
 using LAB_Buisness.Interfaces;
+using LAB_Buisness.Interfaces.Auth;
 using LAB_Buisness.Mappers;
 using LAB_Buisness.Repository;
 using LAB_Buisness.Services;
@@ -24,6 +26,8 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 builder.Services.AddIdentity<ApplicationUser, IdentityRole>()
     .AddEntityFrameworkStores<ApplicationDbContext>().AddDefaultTokenProviders();
 
+builder.Services.Configure<JwtSetting>(builder.Configuration.GetSection("Jwt"));
+
 builder.Services.AddApplicationServices();
 
 
@@ -37,6 +41,8 @@ var app = builder.Build();
 
 // Configure the HTTP request pipeline.
 app.UseMiddleware<ExceptionMiddleware>();
+// تسجيل Middleware لقياس وقت الطلبات
+app.UseMiddleware<RequestTimingMiddleware>();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())

@@ -15,12 +15,6 @@ namespace LAB_DataAccess.Configurations
         public void Configure(EntityTypeBuilder<DaliyNotes> builder)
         {
             builder.HasKey(k => k.DaliyNoteID);
-
-            //builder.HasOne(a => a.Analyces)
-            //       .WithMany(a => a.AnalycesPatient) // التغيير هنا
-            //       .HasForeignKey(a => a.AnaliyseID);
         }
-
-        
     }
 }

@@ -27,18 +27,15 @@ namespace LAb.Controllers
         public async Task<IActionResult> GetById(int Id)
         {
             var patinet = await _patientService.GetByIdAsync(Id);
-            if (patinet == null)
-                return BadRequest("Patinet Not Found!");
-
             return Ok(patinet);
         }
 
         [HttpPost("AddPatient")]
         public async Task<IActionResult> AddNewOne([FromBody] PatientDto dto)
         {
-            int ? addedPatient = await _patientService.AddOneAsync(dto);
-            
-            if (addedPatient == null)
+            int? addedPatient = await _patientService.AddOneAsync(dto);
+
+            if (!addedPatient.HasValue)
                 return BadRequest("Patient data is null");
 
             return Ok(new { PatientID = addedPatient });
@@ -48,23 +45,14 @@ namespace LAb.Controllers
         public async Task<IActionResult> Update([FromBody] PatientDto dto)
         {
 
-            if (dto == null)
-                return BadRequest("Patient data is null");
-
             bool isUpdated = await _patientService.UpdateAsync(dto);
-
-            if (!isUpdated)
-                return NotFound("Patient not found");
-
             return Ok("Patient updated successfully");
         }
         [HttpDelete("DeletePatient/{id}")]
         public async Task<IActionResult> Delete(int id)
         {
             bool isDeleted = await _patientService.DeleteAsync(id);
-            if (!isDeleted)
-                return NotFound("Patient not found");
-
+           
             return Ok("Patient deleted successfully");
         }
 

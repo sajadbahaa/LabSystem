@@ -1,5 +1,4 @@
-﻿using LAb.Middleware;
-using System.Net;
+﻿using System.Net;
 using System.Text.Json;
 using static LAB_Buisness.Exceptions.CustomExceptions;
 
@@ -43,7 +42,7 @@ public class ExceptionMiddleware
             };
             context.Response.StatusCode = statusCode;
 
-            var errorResponse = new ErrorResponse
+            var errorResponse = new LAB_Buisness.Exceptions.ErrorResponse
             {
                 StatusCode = statusCode,
                 Message = (statusCode == 500 && !_env.IsDevelopment())

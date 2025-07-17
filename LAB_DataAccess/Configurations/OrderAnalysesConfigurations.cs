@@ -17,12 +17,10 @@ namespace LAB_DataAccess.Configurations
             builder.HasKey(k => k.OrderID);
 
             builder.HasOne(s => s.Patient)
-                   .WithMany(r => r.ordersAnalacyces)
+                   .WithMany(r => r.OrdersAnalacyces)
                    .HasForeignKey(s => s.PatientID);
 
-            builder.HasOne(o => o.User)
-       .WithMany(u => u.ordersAnalacyce)
-       .HasForeignKey(o => o.UserID);
+           
 
             builder.HasOne(o => o.Doctor)
                      .WithMany(d => d.ordersAnalacyces)

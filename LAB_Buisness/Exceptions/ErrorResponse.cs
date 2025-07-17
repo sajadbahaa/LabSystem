@@ -1,4 +1,4 @@
-﻿namespace LAb.Middleware
+﻿namespace LAB_Buisness.Exceptions
 {
     public class ErrorResponse
     {

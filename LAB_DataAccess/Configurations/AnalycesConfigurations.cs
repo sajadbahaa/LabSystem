@@ -28,6 +28,10 @@ namespace LAB_DataAccess.Configurations
             builder.HasMany(a => a.DeviceAndAnalysisRelations)
                    .WithOne(d => d.Analysis)
                    .HasForeignKey(d => d.AnalysisID);
+
+            builder.Property(x => x.Price)
+                .HasColumnType("smallmoney");
+
         }
 
 

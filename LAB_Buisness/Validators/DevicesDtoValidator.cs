@@ -1,9 +1,9 @@
 ﻿using FluentValidation;
-using LAB_Buisness.DTOs;
+using LAB_DataAccess.Entities;
 
 namespace LAB_Buisness.Validators
 {
-    public class DevicesDtoValidator : AbstractValidator<DevicesDto>
+    public class DevicesDtoValidator : AbstractValidator<Devices>
     {
         public DevicesDtoValidator()
         {

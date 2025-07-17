@@ -9,7 +9,7 @@ namespace LAb.Controllers
     [ApiController]
     public class DoctorsController : ControllerBase
     {
-        private readonly DoctorsService  _doctorsService;
+        private readonly DoctorsService _doctorsService;
 
         public DoctorsController(DoctorsService patientService)
         {
@@ -20,41 +20,27 @@ namespace LAb.Controllers
         public async Task<IActionResult> GetAll()
         {
             var doctors = await _doctorsService.GetAllAsync();
-            return  doctors.Count()>0 ? Ok(doctors) : NotFound("No doctors found");
+            return Ok(doctors);
         }
 
         [HttpGet("GetById/{Id}")]
         public async Task<IActionResult> GetById(int Id)
         {
             var doctor = await _doctorsService.GetByIdAsync(Id);
-            if (doctor == null)
-                return BadRequest("Doctor Not Found!");
-
             return Ok(doctor);
         }
 
         [HttpPost("AddOne")]
         public async Task<IActionResult> AddNewOne([FromBody] DoctorsDto dto)
         {
-            
             int addedDoctor = await _doctorsService.AddOneAsync(dto);
-
-            if (addedDoctor <= 0)
-                return BadRequest("Failed to add doctor");
-
             return Ok(new { DoctorID = addedDoctor });
         }
 
         [HttpPut("Update")]
         public async Task<IActionResult> Update([FromBody] DoctorsDto dto)
         {
-            if (dto == null)
-                return BadRequest("Doctor data is null");
-
             bool isUpdated = await _doctorsService.UpdateAsync(dto);
-
-            if (!isUpdated)
-                return NotFound("Doctor not found");
 
             return Ok("Doctor updated successfully");
         }
@@ -63,9 +49,6 @@ namespace LAb.Controllers
         public async Task<IActionResult> Delete(short id)
         {
             bool isDeleted = await _doctorsService.DeleteAsync(id);
-
-            if (!isDeleted)
-                return NotFound("Doctor not found");
 
             return Ok("Doctor deleted successfully");
         }

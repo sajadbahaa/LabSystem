@@ -46,7 +46,7 @@ namespace LAB_Buisness.Services
         {
             // تحويل DTO إلى كيان
 
-            var categoryExists  = await ExistAsync(dto.CategoryName);
+            var categoryExists  = await ExistAsync(dto.CategoryName!);
             if (categoryExists )
                 return null;
 
@@ -61,7 +61,7 @@ namespace LAB_Buisness.Services
         public async Task<bool> UpdateAsync(CategoriesDtos dto)
         {
 
-            var categoryExists = await ExistAsync(dto.CategoryName);
+            var categoryExists = await ExistAsync(dto.CategoryName!);
             if (categoryExists)
                 return false;
 

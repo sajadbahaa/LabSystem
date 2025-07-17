@@ -1,11 +1,14 @@
 ﻿using AutoMapper;
+using AutoMapper.QueryableExtensions;
 using LAB_Buisness.DTOs;
 using LAB_Buisness.Interfaces;
 using LAB_DataAccess.Entities;
+using Microsoft.EntityFrameworkCore;
+using static LAB_Buisness.Exceptions.CustomExceptions;
 
 namespace LAB_Buisness.Services
 {
-    public  class DoctorsService
+    public class DoctorsService
     {
 
         private readonly IUnitOfWork _unitOfWork;
@@ -19,82 +22,127 @@ namespace LAB_Buisness.Services
 
         public async Task<IEnumerable<DoctorsDto>> GetAllAsync()
         {
-            var DoctorList = await _unitOfWork.Doctors.
-                FindAllAsync(x => true, includes: ["Persons", "Specialties"],asNoTracking: true);
-            return _mapper.Map<IEnumerable<DoctorsDto>>(DoctorList);
+            return await _unitOfWork.Doctors.GetAllAsQueryable()
+                .ProjectTo<DoctorsDto>(_mapper.ConfigurationProvider)
+                .ToListAsync();
         }
 
         public async Task<DoctorsDto?> GetByIdAsync(int Id)
         {
-            var Doctor = await _unitOfWork.Doctors.
-                FindAsync(x => x.DoctorID == Id, includes: ["Persons", "Specialties"], true);
-            if (Doctor == null)
-                return null;
-            return _mapper.Map<DoctorsDto>(Doctor);
+            return await _unitOfWork.Doctors.GetAllAsQueryable(true).Where(x => x.DoctorID == Id)
+                                .ProjectTo<DoctorsDto>(_mapper.ConfigurationProvider)
+                                .FirstOrDefaultAsync();
         }
 
         public async Task<short> AddOneAsync(DoctorsDto dto)
         {
-             var people = _mapper.Map<Peoples>(dto);
-            await _unitOfWork.People.AddAsync(people);
+
+            //await using var tx = await _unitOfWork.BeginTransactionAsync();
+            //try
+            //{
+            //    var senderId = await GetOrCreateSenderIdAsync(dto.SenderName);
+
+            //    var doctor = _mapper.Map<Doctors>(dto);
+            //    doctor.SenderID = senderId;
+
+            //    await _unitOfWork.Doctors.AddAsync(doctor);
+            //    await _unitOfWork.CommitAsync();
+
+            //    await tx.CommitAsync();
+            //    return doctor.DoctorID;
+            //}
+            //catch
+            //{
+            //    await tx.RollbackAsync();
+            //    throw;
+            //}
+            //bool IsNameRepeated = await ExistAsync(dto.Name!);
+            //if (IsNameRepeated) throw new BadRequestException("الاسم موجود مسبقا");
+
+            var de = _mapper.Map<Doctors>(dto);
+            await _unitOfWork.Doctors.AddAsync(de);
             await _unitOfWork.CommitAsync();
+            return de.DoctorID;
+        }
 
-            var Doctor = _mapper.Map<Doctors>(dto);
-            Doctor.SpecialzeID = dto.SpeciliazeID;
-
-            Doctor.PersonID = people.PersonID;
-            
-
-            Doctor.UserID = !string.IsNullOrEmpty(dto.UserID) ? dto.UserID : null;
-            Doctor.SenderID = dto.SenderID > 0 ? dto.SenderID : null;
-            Doctor.SpecialzeID = dto.SpeciliazeID;
-
-            await _unitOfWork.Doctors.AddAsync(Doctor);
-            await _unitOfWork.CommitAsync();
-
-            return Doctor.DoctorID;
+        public async Task<DoctorsDto?> GetByNameAsync(string name)
+        {
+            return await _unitOfWork.Doctors.GetAllAsQueryable()
+                .Where(d => d.Name == name)
+                .ProjectTo<DoctorsDto>(_mapper.ConfigurationProvider)
+                .FirstOrDefaultAsync();
         }
 
         public async Task<bool> UpdateAsync(DoctorsDto dto)
         {
-            var existingDoctor = await _unitOfWork.Doctors
-                .FindAsync(d => d.DoctorID == dto.DoctorID, includes: ["Persons"]);
+            await using var transaction = await _unitOfWork.BeginTransactionAsync();
 
-            if (existingDoctor == null)
-                return false;
+            try
+            {
+                var existingDoctor = await _unitOfWork.Doctors.GetByIdAsync(dto.DoctorID)
+                    ?? throw new NotFoundException("الطبيب غير موجود");
 
-            _mapper.Map(dto, existingDoctor);
+                short? senderId = null;
 
-            if (existingDoctor.Persons != null)
-                _mapper.Map(dto, existingDoctor.Persons);
+                if (!string.IsNullOrWhiteSpace(dto.SenderName))
+                {
+                    senderId = await _unitOfWork.Senders
+                        .GetAllAsQueryable()
+                        .Where(s => s.SenderName == dto.SenderName)
+                        .Select(s => (short?)s.SenderID)
+                        .FirstOrDefaultAsync();
 
-            var result = await _unitOfWork.CommitAsync();
+                    if (senderId == null)
+                    {
+                        var  newsender = _mapper.Map<Senders>(dto);
+                        await _unitOfWork.Senders.AddAsync(newsender);
+                        await _unitOfWork.CommitAsync(); 
+                        senderId = newsender.SenderID;
+                    }
+                }
 
-            return result > 0;
+                _mapper.Map(dto, existingDoctor);
+                existingDoctor.SenderID = senderId;
+
+                await _unitOfWork.Doctors.UpdateAsync(existingDoctor);
+                await _unitOfWork.CommitAsync();
+
+                await transaction.CommitAsync();
+                return true;
+            }
+            catch
+            {
+                await transaction.RollbackAsync();
+                throw;
+            }
         }
+        public  async Task<short?> GetOrCreateSenderIdAsync( string? senderName)
+        {
+            if (string.IsNullOrWhiteSpace(senderName))
+                return null;
 
+            var existingId = await _unitOfWork.Senders.GetAllAsQueryable()
+                .Where(s => s.SenderName == senderName)
+                .Select(s => (short?)s.SenderID)
+                .FirstOrDefaultAsync();
+
+            if (existingId != null)
+                return existingId;
+
+            var newSender = new Senders { SenderName = senderName };
+            await _unitOfWork.Senders.AddAsync(newSender);
+            await _unitOfWork.CommitAsync();
+            return newSender.SenderID;
+        }
         public async Task<bool> DeleteAsync(short id)
         {
-            if (id <= 0)
-                return false;
-
             var doctor = await _unitOfWork.Doctors.GetByIdAsync(id);
 
             if (doctor == null)
-                return false;
+                throw new NotFoundException("الطبيب غير موجود");
 
-            //await _unitOfWork.Doctors.DeleteAsync(id);
-
-            // حذف الشخص المرتبط إذا موجود
-            if (doctor.Persons != null)
-            {
-                await _unitOfWork.People.DeleteAsync(doctor.Persons.PersonID);
-            }
-
-            await _unitOfWork.CommitAsync();
-
-            return true;
+            await _unitOfWork.Doctors.DeleteAsync(doctor.DoctorID);
+            return  await _unitOfWork.CommitAsync() > 0;
         }
-
     }
 }

@@ -6,10 +6,11 @@ namespace LAB_DataAccess.Configurations
 {
     internal class SenderConfigurations : IEntityTypeConfiguration<Senders>
     {
-
         public void Configure(EntityTypeBuilder<Senders> builder)
         {
             builder.HasKey(k => k.SenderID);
+            builder.Property(s => s.SenderName).HasMaxLength(100).IsRequired();
         }
+
     }
 }

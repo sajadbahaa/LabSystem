@@ -5,6 +5,7 @@ using LAB_Buisness.DTOs;
 using LAB_Buisness.Interfaces;
 using LAB_DataAccess.Entities;
 using Microsoft.EntityFrameworkCore;
+using static LAB_Buisness.Exceptions.CustomExceptions;
 
 namespace LAB_Buisness.Services
 {
@@ -20,27 +21,25 @@ namespace LAB_Buisness.Services
 
         public async Task<IEnumerable<AnalycesDto>> GetAllAsync()
         {
-            var analyces = _unitOfWork.Analyces.GetAllAsQueryable(true);
-            return await analyces.ProjectTo<AnalycesDto>(_mapper.ConfigurationProvider).ToListAsync();
+            return await _unitOfWork.Analyces.GetAllAsQueryable(true)
+              .ProjectTo<AnalycesDto>(_mapper.ConfigurationProvider).ToListAsync();
 
         }
 
         public async Task<AnalycesDto?> GetByIdAsync(int id)
         {
-            var analyces = _unitOfWork.Analyces.GetAllAsQueryable(true);
-            
-            var dto = await analyces
+              return await _unitOfWork.Analyces.GetAllAsQueryable(true)
                 .Where(x => x.AnalyssisID == id)
                 .ProjectTo<AnalycesDto>(_mapper.ConfigurationProvider)
                 .FirstOrDefaultAsync();
-            return dto;
+            
         }
 
         public async Task<int?> AddAsync(AnalycesDto dto)
         {
-            bool IsNameRepeated = await ExistAsync(dto.AnylysisName);
+            bool IsNameRepeated = await ExistAsync(dto.AnylysisName!);
 
-            if (IsNameRepeated) return null;
+            if (IsNameRepeated) throw new BadRequestException("الاسم موجود مسبقا");
 
             var entity = _mapper.Map<Analyces>(dto);
             await _unitOfWork.Analyces.AddAsync(entity);
@@ -51,7 +50,7 @@ namespace LAB_Buisness.Services
         public async Task<bool> UpdateAsync(AnalycesDto dto)
         {
             // التحقق من أن ID التحليل موجود
-            bool IsNameRepeated = await ExistAsync(dto.AnylysisName);
+            bool IsNameRepeated = await ExistAsync(dto.AnylysisName!);
 
             if (IsNameRepeated) return false;
 
@@ -70,7 +69,7 @@ namespace LAB_Buisness.Services
         private async Task<bool> ExistAsync(string name)
         {
             var exist = await _unitOfWork.Analyces.FindAsync(x => x.AnylysisName == name);
-            return exist != null ? true : false;
+            return exist != null;
         }
         public async Task<bool> DeleteAsync(int id)
         {

@@ -11,9 +11,6 @@ namespace LAB_DataAccess.Data
 
         public DbSet<Senders> Senders { get; set; }
         public DbSet<Analyces> Analyces { get; set; }
-        public DbSet<Speciliazees> Speciliazees { get; set; }
-        public DbSet<Peoples> Peoples { get; set; }
-        public DbSet<BloodTypes> BloodTypes { get; set; }
         public DbSet<Patients> Patients { get; set; }
         public DbSet<Doctors> Doctors { get; set; }
         public DbSet<OrdersAnalacyces> OrdersAnalacyces { get; set; }
@@ -26,7 +23,7 @@ namespace LAB_DataAccess.Data
         public DbSet<Results> Results { get; set; }
         public DbSet<DeviceAndAnalysisRelations> DeviceAndAnalysisRelations { get; set; }
         public DbSet<Devices> Devices { get; set; }
-        
+      
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

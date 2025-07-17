@@ -3,19 +3,16 @@
     public class Patients
     {
         public int PatientID { get; set; }
-
-        public int PersonID { get; set; }
-        public Peoples? Persons { get; set; }
-
-        public byte BloodTypeID { get; set; }
-        public BloodTypes? BloodTypes { get; set; }
-
-        public string? PatientCode { get; set; }
+        public string Name { get; set; } = string.Empty;
+        public byte Age { get; set; }
+        public byte Gender { get; set; } 
+        public string PatientCode { get; set; } = string.Empty;
         public DateTime CreatedAt { get; set; }
+        public string? Notes { get; set; } = string.Empty;
 
-        public string? UserID { get; set; }
+        public string UserId { get; set; } = string.Empty;
         public ApplicationUser? User { get; set; }
 
-        public ICollection<OrdersAnalacyces> ?ordersAnalacyces { get; set; }
+        public ICollection<OrdersAnalacyces> ?OrdersAnalacyces { get; set; }
     }
 }

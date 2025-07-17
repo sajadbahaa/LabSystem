@@ -10,7 +10,7 @@ namespace LAB_DataAccess.Configurations
         {
             builder.HasKey(k => k.DeviceID);
 
-            //builder.HasOne(a => a.Analyces)
+            //builder.HasOne(a => a.An)
             //       .WithMany(a => a.AnalycesPatient) // التغيير هنا
             //       .HasForeignKey(a => a.AnaliyseID);
             builder.HasMany(d => d.DeviceAndAnalysisRelations)

@@ -10,11 +10,10 @@ namespace LAB_Buisness.Repository
     {
         private readonly ApplicationDbContext _context;
 
-        private IGenericRepository<Peoples, int>? _people;
+        
         private IGenericRepository<Analyces, int>? _analyces;
         private IGenericRepository<AnalycesPatients, int>? _analycesPatients;
         private IGenericRepository<Appointments, int>? _appointments;
-        private IGenericRepository<BloodTypes, byte>? _bloodTypes;
         private IGenericRepository<DaliyNotes, int>? _daliyNotes;
         private IGenericRepository<Categories, ushort>? _departmentAnalayses;
         private IGenericRepository<DeviceAndAnalysisRelations, ushort>? _deviceAndAnalysisRelations;
@@ -24,7 +23,6 @@ namespace LAB_Buisness.Repository
         private IGenericRepository<Patients, int>? _patients;
         private IGenericRepository<Results, int>? _results;
         private IGenericRepository<Senders, short>? _senders;
-        private IGenericRepository<Speciliazees, ushort>? _speciliazees;
         private IGenericRepository<SubOrderAnalycesPatients, int>? _subOrderAnalycesPatients;
         private IGenericRepository<SubOrdesrAnalycesResults, int>? _subOrdesrAnalycesResults;
 
@@ -33,18 +31,14 @@ namespace LAB_Buisness.Repository
             _context = context;
         }
 
-        public IGenericRepository<Peoples, int> People =>
-            _people ??= new GenericRepository<Peoples, int>(_context);
-
+      
         public IGenericRepository<AnalycesPatients, int> AnalycesPatients =>
             _analycesPatients ??= new GenericRepository<AnalycesPatients, int>(_context);
 
         public IGenericRepository<Appointments, int> Appointments =>
             _appointments ??= new GenericRepository<Appointments, int>(_context);
 
-        public IGenericRepository<BloodTypes, byte> BloodTypes =>
-            _bloodTypes ??= new GenericRepository<BloodTypes, byte>(_context);
-
+      
         public IGenericRepository<DaliyNotes, int> DaliyNotes =>
             _daliyNotes ??= new GenericRepository<DaliyNotes, int>(_context);
 
@@ -71,9 +65,6 @@ namespace LAB_Buisness.Repository
 
         public IGenericRepository<Senders, short> Senders =>
             _senders ??= new GenericRepository<Senders, short>(_context);
-
-        public IGenericRepository<Speciliazees, ushort> Speciliazees =>
-            _speciliazees ??= new GenericRepository<Speciliazees, ushort>(_context);
 
         public IGenericRepository<SubOrderAnalycesPatients, int> SubOrderAnalycesPatients =>
             _subOrderAnalycesPatients ??= new GenericRepository<SubOrderAnalycesPatients, int>(_context);
