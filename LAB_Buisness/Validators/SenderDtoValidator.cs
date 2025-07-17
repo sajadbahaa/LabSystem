@@ -3,7 +3,7 @@ using LAB_Buisness.DTOs;
 
 namespace LAB_Buisness.Validators
 {
-    public class SenderDtoValidator : AbstractValidator<SenderDto>
+    public class SenderDtoValidator : AbstractValidator<FindSenderDto>
     {
         public SenderDtoValidator()
         {

@@ -18,33 +18,37 @@ namespace LAB_Buisness.Services
             _mapper = mapper;
         }
 
-        public async Task<IEnumerable<AppointmentDto>> GetAllAsync()
+        public async Task<IEnumerable<FindAppointmentDto>> GetAllAsync()
         {
             var query = _unitOfWork.Appointments.GetAllAsQueryable(true);
-            return await query.ProjectTo<AppointmentDto>(_mapper.ConfigurationProvider)
+            return await query.ProjectTo<FindAppointmentDto>(_mapper.ConfigurationProvider)
                         .ToListAsync();
         }
 
-        public async Task<AppointmentDto?> GetByIdAsync(int id)
+        public async Task<FindAppointmentDto?> GetByIdAsync(int id)
         {
             var appointment = _unitOfWork.Appointments.GetAllAsQueryable(true);
             return await appointment.Where(x => x.AppoitmentID == id)
-                .ProjectTo<AppointmentDto>(_mapper.ConfigurationProvider)
+                .ProjectTo<FindAppointmentDto>(_mapper.ConfigurationProvider)
                 .FirstOrDefaultAsync();
         }
 
-        public async Task<int> AddAsync(AppointmentDto appointmentDto)
+        public async Task<int> AddAsync(AddAppointmentDto appointmentDto)
         {
             var appointment = _mapper.Map<Appointments>(appointmentDto);
             await _unitOfWork.Appointments.AddAsync(appointment);
-            var result = await _unitOfWork.CommitAsync();
-            return result;
+            await _unitOfWork.CommitAsync();
+            return appointment.AppoitmentID;
         }
 
-        public async Task<bool> UpdateAsync(AppointmentDto appointmentDto)
+        public async Task<bool> UpdateAsync(UpdateAppointmentDto dto,int AppointmentID )
         {
-            var appointment = _mapper.Map<Appointments>(appointmentDto);
-            await _unitOfWork.Appointments.UpdateAsync(appointment);
+            var existAppointment = await _unitOfWork.Appointments.FindAsync(i => i.AppoitmentID == AppointmentID);
+            if (existAppointment == null)
+                return false;
+            _mapper.Map(dto, existAppointment);
+            
+            await _unitOfWork.Appointments.UpdateAsync(existAppointment);
             int result = await _unitOfWork.CommitAsync();
             return result > 0;
         }

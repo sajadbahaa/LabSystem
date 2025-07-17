@@ -34,24 +34,24 @@ namespace LAb.Controllers
         }
 
         [HttpPost("AddOne")]
-        public async Task<IActionResult> AddNewOne([FromBody] CategoriesDtos dto)
+        public async Task<IActionResult> AddNewOne([FromBody] AddCategoriesDtos dto)
         {
                 ushort ? addedCategory = await _categoriesService.AddAsync(dto);
 
                 if (addedCategory ==null)
-                    return BadRequest("Failled Add Category Because Can not add Category Twice");
+                    return BadRequest("Failled Add Category ");
 
                 return Ok(new { CategoryID = addedCategory });
   
         }
 
-        [HttpPut("Update")]
-        public async Task<IActionResult> Update([FromBody] CategoriesDtos dto)
+        [HttpPut("Update/{id}")]
+        public async Task<IActionResult> Update([FromBody] UpdateCategoriesDto dto,ushort id)
         {
-                bool isUpdated = await _categoriesService.UpdateAsync(dto);
+                bool isUpdated = await _categoriesService.UpdateAsync(dto,id);
 
                 if (!isUpdated)
-                    return NotFound("Can not repeat update Category Already Exist");
+                    return NotFound("Failled Update Category");
 
                 return Ok("Category updated successfully");
 
