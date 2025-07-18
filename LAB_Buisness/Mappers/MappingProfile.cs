@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using LAB_Buisness.Auth.Model;
 using LAB_Buisness.DTOs;
 using LAB_DataAccess.Entities;
 
@@ -21,8 +22,9 @@ namespace LAB_Buisness.Mappers
             CreateMap<SenderDto, Senders>().ReverseMap();
             //CreateMap<DaliyNoteDto, DaliyNotes>().ReverseMap();
             //CreateMap<AppointmentDto, Appointments>().ReverseMap();    
-
-
+            CreateMap<ApplicationUser, TokenRequestModel>().ReverseMap()
+                .ForMember(dest => dest.PasswordHash, opt => opt.MapFrom(src => src.Password));
+            CreateMap<ApplicationUser, RegisterModel>().ReverseMap();
             CreateMap<People, FindPeopleDto>();
             CreateMap<AddPeopleDto, People>();
             CreateMap<UpdatePeopleDto, People>();

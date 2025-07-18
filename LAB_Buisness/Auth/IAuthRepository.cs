@@ -1,10 +1,11 @@
-﻿
-namespace LAB_Buisness.Interfaces.Auth
+﻿using LAB_Buisness.Auth.Model;
+
+namespace LAB_Buisness.Auth
 {
     public interface IAuthRepository
     {
-        Task<bool> Register(string username, string password);
-        Task<string> Login(string username, string password);
+        Task<AuthModel> RegisterAsync(RegisterModel model);
+        Task<AuthModel> LoginAsync(TokenRequestModel model);
         Task<bool> UserExists(string username);
         Task<bool> ChangePassword(string username, string oldPassword, string newPassword);
         Task<bool> ResetPassword(string username, string newPassword);

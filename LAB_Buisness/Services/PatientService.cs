@@ -30,24 +30,12 @@ namespace LAB_Buisness.Services
 
         public async Task<FindPatientDto?> GetByIdAsync(int id)
         {
-            try
-            {
-                var patient = await _unitOfWork.Patients
-                    .GetAllAsQueryable(true)
-                    .Where(x => x.PatientID == id)
-                    .ProjectTo<FindPatientDto>(_mapper.ConfigurationProvider)
-                    .SingleOrDefaultAsync();
 
-                return patient;
-            }
-            catch (InvalidOperationException ex)
-            {
-                // log error if needed
-                // handle duplicate key situation if data is corrupted
-                return null;
-            }
-
-
+            return await _unitOfWork.Patients
+                .GetAllAsQueryable(true)
+                .Where(x => x.PatientID == id)
+                .ProjectTo<FindPatientDto>(_mapper.ConfigurationProvider)
+                .SingleOrDefaultAsync();
         }
 
         public async Task<int> AddOneAsync(AddPatientDto dto)
