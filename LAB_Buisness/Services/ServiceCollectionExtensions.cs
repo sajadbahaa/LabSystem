@@ -20,8 +20,9 @@ namespace LAB_Buisness.Services
             services.AddScoped<DoctorsService>();
             services.AddScoped<AnalycesService>();
             services.AddScoped<ResultsService>();
+            services.AddScoped<PeopleService>();
            
-            services.AddScoped<CategoriesService>();
+            //services.AddScoped<CategoriesService>();
             services.AddScoped<DaliyNoteService>();
             services.AddScoped<AppointmentService>();
 

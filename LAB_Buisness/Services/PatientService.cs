@@ -19,52 +19,104 @@ namespace LAB_Buisness.Services
             _mapper = mapper;
         }
 
-        public async Task<IEnumerable<PatientDto>> GetAllAsync()
+        public async Task<IEnumerable<FindPatientDto>> GetAllAsync()
         {
-            return await _unitOfWork.Patients.GetAllAsQueryable(true)
-                .Include(u => u.User)
-            .ProjectTo<PatientDto>(_mapper.ConfigurationProvider).ToListAsync();
+            return await 
+                _unitOfWork.Patients.GetAllAsQueryable(true)
+            .Include(u => u.User)
+            .ProjectTo<FindPatientDto>(_mapper.ConfigurationProvider)
+            .ToListAsync();
         }
 
-        public async Task<PatientDto?> GetByIdAsync(int id)
+        public async Task<FindPatientDto?> GetByIdAsync(int id)
         {
-           return await _unitOfWork.Patients.GetAllAsQueryable(true)
-                .Include(u => u.User)
-                .ProjectTo<PatientDto>(_mapper.ConfigurationProvider)
-                .FirstOrDefaultAsync(p => p.PatientID == id);
+            try
+            {
+                var patient = await _unitOfWork.Patients
+                    .GetAllAsQueryable(true)
+                    .Where(x => x.PatientID == id)
+                    .ProjectTo<FindPatientDto>(_mapper.ConfigurationProvider)
+                    .SingleOrDefaultAsync();
+
+                return patient;
+            }
+            catch (InvalidOperationException ex)
+            {
+                // log error if needed
+                // handle duplicate key situation if data is corrupted
+                return null;
+            }
+
+
         }
 
-        public async Task<int> AddOneAsync(PatientDto dto)
+        public async Task<int> AddOneAsync(AddPatientDto dto)
         {
-            var patient = _mapper.Map<Patients>(dto);
-            await _unitOfWork.Patients.AddAsync(patient);
-            await _unitOfWork.CommitAsync();
-            return patient.PatientID;
+            await using var transaction = await _unitOfWork.BeginTransactionAsync();
+
+            try
+            {
+                // 1. إضافة الشخص أولاً
+                var person = _mapper.Map<People>(dto.AddPeople);
+                await _unitOfWork.People.AddAsync(person);
+
+                // نحتاج نحفظ التغييرات عشان يتم توليد الـ PersonID
+                await _unitOfWork.CommitAsync();
+
+                // 2. إضافة المريض وربطه بالـ PersonID اللي تولد
+                var patient = _mapper.Map<Patients>(dto);
+                patient.PersonID = person.PersonID;
+
+                await _unitOfWork.Patients.AddAsync(patient);
+
+                // 3. نحفظ التغييرات مرة ثانية
+                await _unitOfWork.CommitAsync();
+                await transaction.CommitAsync();
+
+                return patient.PatientID;
+            }
+            catch (Exception)
+            {
+                await transaction.RollbackAsync();
+                return 0;
+            }
         }
+                
 
-        public async Task<bool> UpdateAsync(PatientDto dto)
+        public async Task<bool> UpdateAsync(UpdatePatientDto dto , int Id)
         {
-            var existingPatient = await _unitOfWork.Patients.GetByIdAsync(dto.PatientID)
-                ?? throw new NotFoundException("المريض غير موجود");
+            var existingPatient = await _unitOfWork.Patients
+                .GetByIdAsync(Id);
 
-            _mapper.Map(dto, existingPatient); 
+            if (existingPatient == null) return false;
 
+            _mapper.Map(dto, existingPatient);
+
+            await _unitOfWork.Patients.UpdateAsync(existingPatient);
+            
             var result = await _unitOfWork.CommitAsync();
 
             return result > 0;
         }
 
+        public async Task<bool> UpdateAsync(UpdatePatientPersonDto dto, int Id)
+        {
+            var existingPatient = await _unitOfWork.Patients.GetByIdAsync(Id);
+            if (existingPatient == null) return false;
+
+            _mapper.Map(dto.UpdatePeople,existingPatient.Person);
+
+            await _unitOfWork.People.UpdateAsync(existingPatient.Person);
+
+            return await (_unitOfWork.CommitAsync()) >0;
+                    }
+
+
         public async Task<bool> DeleteAsync(int id)
         {
-            if (id <= 0)
-                return false;
-
-            var patient = await _unitOfWork.Patients.GetByIdAsync(id)
-                ?? throw new NotFoundException("المريض غير موجود");
+            if (id <= 0) return false;
             await _unitOfWork.Patients.DeleteAsync(id);
-
-            int result = await _unitOfWork.CommitAsync();
-            return result > 0;
+            return await  ( _unitOfWork.CommitAsync()) > 0;
         }
 
         public async Task<int> GetCountAsync()

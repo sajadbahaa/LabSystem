@@ -25,6 +25,7 @@ namespace LAB_Buisness.Repository
         private IGenericRepository<Senders, short>? _senders;
         private IGenericRepository<SubOrderAnalycesPatients, int>? _subOrderAnalycesPatients;
         private IGenericRepository<SubOrdesrAnalycesResults, int>? _subOrdesrAnalycesResults;
+        private IGenericRepository<People, int>? _People;
 
         public UnitOfWork(ApplicationDbContext context)
         {
@@ -74,6 +75,10 @@ namespace LAB_Buisness.Repository
 
         public IGenericRepository<Analyces, int> Analyces =>
            _analyces ??= new GenericRepository<Analyces, int>(_context);
+
+        public IGenericRepository<People, int> People => 
+            _People??=new GenericRepository<People, int>(_context);
+            
 
         public async Task<int> CommitAsync()
         {
