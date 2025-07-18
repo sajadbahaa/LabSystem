@@ -39,11 +39,13 @@ namespace LAB_DataAccess.GenericRepository
         /// Delete entity by ID.
         /// </summary>
         Task<bool> DeleteAsync(TKey id);
-
+        //Task<bool> DeleteAsync(Expression<Func<TEntity, bool>> condition, TEntity id);
+        
         /// <summary>
         /// Check if entity exists.
         /// </summary>
         Task<bool> ExistsAsync(TKey id);
+        Task<bool> ExistsAsync(Expression<Func<TEntity, bool>> condition);
 
         /// <summary>
         /// Find single entity matching condition.

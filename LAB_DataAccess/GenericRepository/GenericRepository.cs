@@ -57,7 +57,7 @@ namespace LAB_DataAccess.GenericRepository
             _dbSet.Remove(entity);
             return true;
         }
-
+        
         /// <summary>
         /// Check if entity exists.
         /// </summary>
@@ -66,6 +66,12 @@ namespace LAB_DataAccess.GenericRepository
             var entity = await _dbSet.FindAsync(id);
             return entity != null;
         }
+
+        public async Task<bool> ExistsAsync(Expression<Func<TEntity, bool>> condition)
+        {
+            return await _dbSet.AnyAsync(condition);
+        }
+        
 
         /// <summary>
         /// Find single entity matching predicate.

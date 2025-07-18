@@ -19,6 +19,7 @@ namespace LAB_Buisness.Interfaces
         IGenericRepository<DeviceAndAnalysisRelations, ushort> DeviceAndAnalysisRelations { get; }
         IGenericRepository<Devices, ushort> Devices { get; }
         IGenericRepository<Doctors, short> Doctors { get; }
+        IGenericRepository<People,int>People { get; }
         IGenericRepository<OrdersAnalacyces, int> OrdersAnalacyces { get; }
         IGenericRepository<Patients, int> Patients { get; }
         IGenericRepository<Results, int> Results { get; }
