@@ -31,7 +31,7 @@ namespace LAb.Controllers
         }
 
         [HttpPost("AddPatient")]
-        public async Task<IActionResult> AddNewOne([FromBody] PatientDto dto)
+        public async Task<IActionResult> AddNewOne([FromBody] AddPatientDto dto)
         {
             int? addedPatient = await _patientService.AddOneAsync(dto);
 
@@ -41,19 +41,30 @@ namespace LAb.Controllers
             return Ok(new { PatientID = addedPatient });
         }
 
-        [HttpPut("UpdatePatient")]
-        public async Task<IActionResult> Update([FromBody] PatientDto dto)
+
+        [HttpPut("Update/Patient/Info/{id}")]
+        public async Task<IActionResult> Update([FromBody] UpdatePatientDto dto,int id)
         {
 
-            bool isUpdated = await _patientService.UpdateAsync(dto);
-            return Ok("Patient updated successfully");
+            bool isUpdated = await _patientService.UpdateAsync(dto,id);
+            return  isUpdated? Ok("Patient updated successfully"):BadRequest("Faiiled Updated Patient");
         }
+
+        [HttpPut("Update/Patient/Person/{id}")]
+        public async Task<IActionResult> Update([FromBody] UpdatePatientPersonDto dto, int id)
+        {
+
+            bool isUpdated = await _patientService.UpdateAsync(dto, id);
+            return isUpdated ? Ok("Patient updated successfully") : BadRequest("Faiiled Updated Patient");
+        }
+
+
         [HttpDelete("DeletePatient/{id}")]
         public async Task<IActionResult> Delete(int id)
         {
             bool isDeleted = await _patientService.DeleteAsync(id);
            
-            return Ok("Patient deleted successfully");
+            return isDeleted ?  Ok("Patient deleted successfully") : BadRequest("Failled Delete");
         }
 
         [HttpGet("GetCount")]

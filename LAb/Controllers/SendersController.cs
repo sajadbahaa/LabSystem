@@ -41,7 +41,7 @@
 //        public async Task<IActionResult> AddNew([FromBody] SenderDto dto)
 //        {
 //            int addSender = await _senderService.AddAsync(dto);
-//            return Ok(new { Id = addSender});
+//            return Ok(new { PersonID = addSender});
 //        }
 
 //        [HttpPut("Update")]

@@ -10,7 +10,7 @@ namespace LAb.Controllers
     public class DaliyNotesController : ControllerBase
     {
         private readonly DaliyNoteService _daliyNoteService;
-        
+
         public DaliyNotesController(DaliyNoteService daliyNoteService)
         {
             _daliyNoteService = daliyNoteService;
@@ -52,14 +52,14 @@ namespace LAb.Controllers
         [HttpPut("Update")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> Update([FromBody] UpdateDaliyNoteDto dto,int id)
+        public async Task<IActionResult> Update([FromBody] UpdateDaliyNoteDto dto, int id)
         {
             if (dto == null)
             {
                 return BadRequest("Daily note data is null");
             }
 
-            bool isUpdated = await _daliyNoteService.UpdateAsync(dto,id);
+            bool isUpdated = await _daliyNoteService.UpdateAsync(dto, id);
             if (!isUpdated)
             {
                 return NotFound("Daily note not found");
