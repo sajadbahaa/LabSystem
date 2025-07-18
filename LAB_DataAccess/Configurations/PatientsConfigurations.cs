@@ -15,6 +15,15 @@ namespace LAB_DataAccess.Configurations
         {
             builder.HasKey(k => k.PatientID);
 
+            builder.Property(x => x.Note).HasColumnType("NVARCHar")
+                .HasMaxLength(150).IsRequired(false);
+            builder.Property(x=>x.PatientCode).HasColumnType("NVARCHar")
+                .HasMaxLength(25).IsRequired(false);
+
+            builder.HasOne(x => x.Person)
+                .WithOne(x => x.Patient)
+                .HasForeignKey<Patients>(x => x.PersonID).IsRequired();
+
 
             // علاقة One-to-Many مع Orders
             builder.HasMany(d => d.OrdersAnalacyces)
