@@ -15,7 +15,7 @@ namespace LAB_Buisness.Interfaces
         IGenericRepository<AnalycesPatients, int> AnalycesPatients { get; }
         IGenericRepository<Appointments, int> Appointments { get; }
         IGenericRepository<DaliyNotes, int> DaliyNotes { get;}
-        IGenericRepository<Categories, ushort> Categories { get; }
+        IGenericRepository<Categories, short> Categories { get; }
         IGenericRepository<DeviceAndAnalysisRelations, ushort> DeviceAndAnalysisRelations { get; }
         IGenericRepository<Devices, ushort> Devices { get; }
         IGenericRepository<Doctors, short> Doctors { get; }
@@ -26,7 +26,8 @@ namespace LAB_Buisness.Interfaces
         IGenericRepository<Senders, short> Senders { get; }
         IGenericRepository<SubOrderAnalycesPatients, int> SubOrderAnalycesPatients { get; }
         IGenericRepository<SubOrdesrAnalycesResults, int> SubOrdesrAnalycesResults { get; }
-        
+        IGenericRepository<Speciliazees, short> Specilaze { get;  }
+
 
         /// <summary>
         /// Save all changes as a single transaction.

@@ -9,7 +9,23 @@ namespace LAB_DataAccess.Configurations
     {
         public void Configure(EntityTypeBuilder<Doctors> builder)
         {
+
             builder.HasKey(k => k.DoctorID);
+
+            //builder.Property(x => x.SpecialzeID).IsRequired();
+
+
+            builder.HasOne(x => x.Person).
+                WithOne(x => x.Doctor)
+                .HasForeignKey<Doctors>(x => x.PersonID)
+                .OnDelete(DeleteBehavior.Cascade);
+
+
+            builder.HasOne(x => x.speciliaze)
+                .WithMany(x => x.Doctors)
+                .HasForeignKey(x => x.SpecialzeID);
+
+
 
             builder.HasOne(d => d.Senders)
                    .WithMany(s => s.Doctors)
@@ -19,7 +35,9 @@ namespace LAB_DataAccess.Configurations
             builder.HasMany(d => d.ordersAnalacyces)
                    .WithOne(o => o.Doctor)
                    .HasForeignKey(o => o.DoctorID)
-                   .IsRequired();
+                   .IsRequired(false);
+
+            builder.ToTable("Doctors");
         }
 
 

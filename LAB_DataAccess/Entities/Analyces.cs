@@ -4,7 +4,7 @@
     {
         public int AnalyssisID { get; set; }
 
-        public ushort CategoryID { get; set; }
+        public short CategoryID { get; set; }
         public Categories Categories { get; set; } = null!;
 
         public string? AnylysisName { get; set; }
