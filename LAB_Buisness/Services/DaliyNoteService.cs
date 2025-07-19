@@ -16,56 +16,69 @@ namespace LAB_Buisness.Services
             _unitOfWork = unitOfWork;
             _mapper = mapper ;
         }
-        public async Task<IEnumerable<FindDaliyNoteDto>> GetAllAsync()
+        public async Task<IEnumerable<DaliyNoteDto>> GetAllAsync()
         {
             var qu = _unitOfWork.DaliyNotes.GetAllAsQueryable();
             return await qu
-                .ProjectTo<FindDaliyNoteDto>(_mapper.ConfigurationProvider)
+                .ProjectTo<DaliyNoteDto>(_mapper.ConfigurationProvider)
                 .ToListAsync();
         }
-        public async Task<FindDaliyNoteDto?> GetByIdAsync(int id)
+        public async Task<DaliyNoteDto?> GetByIdAsync(int id)
         {
             var qu = _unitOfWork.DaliyNotes.GetAllAsQueryable();
             return await qu
                 .Where(x => x.DaliyNoteID == id)
-                .ProjectTo<FindDaliyNoteDto>(_mapper.ConfigurationProvider)
+                .ProjectTo<DaliyNoteDto>(_mapper.ConfigurationProvider)
                 .FirstOrDefaultAsync();
         }
-        public async Task<int> AddOneAsync(AddDaliyNoteDto dto)
+        public async Task<int ?> AddOneAsync(DaliyNoteDto dto)
         {
-            var daliyNote = _mapper.Map<DaliyNotes>(dto);
-            await _unitOfWork.DaliyNotes.AddAsync(daliyNote);
-            await _unitOfWork.CommitAsync();
-            return daliyNote.DaliyNoteID;
+            try
+            {
+                var daliyNote = _mapper.Map<DaliyNotes>(dto);
+                await _unitOfWork.DaliyNotes.AddAsync(daliyNote);
+                await _unitOfWork.CommitAsync();
+                return daliyNote.DaliyNoteID;
+            }
+            catch
+            {
+                return null;
+            }
+
         }
 
-        public async Task<bool> UpdateAsync(UpdateDaliyNoteDto dto,int DaliyNoteID)
+        public async Task<bool> UpdateAsync(DaliyNoteDto dto,int Id)
         {
-            var existingDaliyNote = await _unitOfWork.DaliyNotes
-                .FindAsync(d => d.DaliyNoteID == DaliyNoteID);
+            try
+            {
+                var existingDaliyNote = await _unitOfWork.DaliyNotes
+               .FindAsync(d => d.DaliyNoteID == Id);
 
-            if (existingDaliyNote == null)
+                if (existingDaliyNote == null)
+                    return false;
+
+                _mapper.Map(dto, existingDaliyNote);
+
+                await _unitOfWork.DaliyNotes.UpdateAsync(existingDaliyNote);
+                await _unitOfWork.CommitAsync();
+
+                return true;
+
+            }
+            catch
+            {
                 return false;
-
-            _mapper.Map(dto, existingDaliyNote);
-
-           await _unitOfWork.DaliyNotes.UpdateAsync(existingDaliyNote);
-            await _unitOfWork.CommitAsync();
-
-            return true;
-        }
+            }
+                   }
         public async Task<bool> DeleteAsync(int id)
         {
-            var existingDaliyNote = await _unitOfWork.DaliyNotes
-                .FindAsync(d => d.DaliyNoteID == id);
 
-            if (existingDaliyNote == null)
+            if (id<=0)
                 return false;
 
-            await _unitOfWork.DaliyNotes.DeleteAsync(existingDaliyNote.DaliyNoteID);
-            await _unitOfWork.CommitAsync();
+            await _unitOfWork.DaliyNotes.DeleteAsync(id);
 
-            return true;
+            return await _unitOfWork.CommitAsync() > 0;
         }
     }
 

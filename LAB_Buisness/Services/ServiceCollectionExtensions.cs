@@ -21,11 +21,14 @@ namespace LAB_Buisness.Services
             services.AddScoped<AnalycesService>();
             services.AddScoped<ResultsService>();
             services.AddScoped<PeopleService>();
-           
+            services.AddScoped<SenderService>();
+            services.AddScoped<CategoriesService>();
             //services.AddScoped<CategoriesService>();
             services.AddScoped<DaliyNoteService>();
             services.AddScoped<AppointmentService>();
+            services.AddScoped<SpecilzesService>();
 
+            
             // تسجيل AutoMapper - تسجيل كل الـ Profiles في الـ Assemblies المحملة
             services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
            
