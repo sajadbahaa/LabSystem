@@ -1,4 +1,5 @@
 ﻿using FluentValidation;
+using LAB_Buisness.Auth;
 using LAB_Buisness.Interfaces;
 using LAB_Buisness.Repository;
 using Microsoft.Extensions.DependencyInjection;
@@ -12,14 +13,14 @@ namespace LAB_Buisness.Services
         {
             // تسجيل خدمات الطبقات المختلفة
 
-            // services.AddScoped<IAuthService, AuthService>();
+            services.AddScoped<IAuthRepository, AuthService>();
             // services.AddScoped<ITokenService, TokenService>();
 
             services.AddScoped<IUnitOfWork, UnitOfWork>();
             services.AddScoped<PatientService>();
             services.AddScoped<DoctorsService>();
             services.AddScoped<AnalycesService>();
-            services.AddScoped<ResultsService>();
+            //services.AddScoped<ResultsService>();
             services.AddScoped<PeopleService>();
             services.AddScoped<SenderService>();
             services.AddScoped<CategoriesService>();

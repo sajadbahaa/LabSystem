@@ -1,12 +1,8 @@
 ﻿using FluentValidation;
 using FluentValidation.AspNetCore;
 using LAb.Middleware;
-using LAB_Buisness.Interfaces;
-using LAB_Buisness.Interfaces.Auth;
-using LAB_Buisness.Mappers;
-using LAB_Buisness.Repository;
+using LAB_Buisness.Auth.Model;
 using LAB_Buisness.Services;
-using LAB_Buisness.Validators;
 using LAB_DataAccess.Data;
 using LAB_DataAccess.Entities;
 using Microsoft.AspNetCore.Identity;
@@ -30,14 +26,20 @@ builder.Services.Configure<JwtSetting>(builder.Configuration.GetSection("Jwt"));
 
 builder.Services.AddApplicationServices();
 
-
 // إضافة خدمات المساعدة للفالديشن
 builder.Services.AddFluentValidationAutoValidation();
 builder.Services.AddFluentValidationClientsideAdapters();
 builder.Services.AddValidatorsFromAssemblies([typeof(Program).Assembly]);
 
-
+builder.Services.AddCustomRateLimiting();
+builder.Services.AddJwtAuthentication(builder.Configuration);
 var app = builder.Build();
+
+using (var scope = app.Services.CreateScope())
+{
+    var services = scope.ServiceProvider;
+    await ApplicationDbContextSeed.SeedRolesAsync(services);
+}
 
 // Configure the HTTP request pipeline.
 app.UseMiddleware<ExceptionMiddleware>();
@@ -52,7 +54,9 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.UseRateLimiter();
 
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
