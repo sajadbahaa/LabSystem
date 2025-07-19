@@ -20,14 +20,15 @@ namespace LAb.Controllers
         public async Task<IActionResult> GetAll()
         {
             var patinet = await _patientService.GetAllAsync();
-            return Ok(patinet);
+
+            return patinet.Count()>0? Ok(patinet):BadRequest("Not Found");
         }
 
         [HttpGet("GetById/{Id}")]
         public async Task<IActionResult> GetById(int Id)
         {
             var patinet = await _patientService.GetByIdAsync(Id);
-            return Ok(patinet);
+            return patinet==null?BadRequest("Not Found"): Ok(patinet);
         }
 
         [HttpPost("AddPatient")]

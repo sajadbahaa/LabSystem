@@ -1,5 +1,6 @@
 ﻿using LAB_Buisness.DTOs;
 using LAB_Buisness.Services;
+using LAB_DataAccess.Entities;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
@@ -20,29 +21,31 @@ namespace LAb.Controllers
         public async Task<IActionResult> GetAll()
         {
             var doctors = await _doctorsService.GetAllAsync();
-            return Ok(doctors);
+            return doctors.Count()>0? Ok(doctors):BadRequest("Not Found");
         }
 
         [HttpGet("GetById/{Id}")]
         public async Task<IActionResult> GetById(int Id)
         {
             var doctor = await _doctorsService.GetByIdAsync(Id);
-            return Ok(doctor);
+            return doctor!=null ? Ok(doctor) : BadRequest("Not Found");
         }
 
         [HttpPost("AddOne")]
-        public async Task<IActionResult> AddNewOne([FromBody] DoctorsDto dto)
+        public async Task<IActionResult> AddNewOne([FromBody] AddDoctorsDto dto)
         {
+            if (dto == null) return BadRequest("Failled Adding");
+
             int addedDoctor = await _doctorsService.AddOneAsync(dto);
-            return Ok(new { DoctorID = addedDoctor });
+            return addedDoctor==0?BadRequest("Failled Adding"):  Ok(new { DoctorID = addedDoctor });
         }
 
-        [HttpPut("Update")]
-        public async Task<IActionResult> Update([FromBody] DoctorsDto dto)
+        [HttpPut("Update/{id}")]
+        public async Task<IActionResult> Update([FromBody] UpdateDoctorsDto dto,short id)
         {
-            bool isUpdated = await _doctorsService.UpdateAsync(dto);
+            bool isUpdated = await _doctorsService.UpdateAsync(dto,id);
 
-            return Ok("Doctor updated successfully");
+            return isUpdated? Ok("Doctor updated successfully"):BadRequest("Failled Update");
         }
 
         [HttpDelete("Delete/{id}")]
@@ -50,7 +53,7 @@ namespace LAb.Controllers
         {
             bool isDeleted = await _doctorsService.DeleteAsync(id);
 
-            return Ok("Doctor deleted successfully");
+            return isDeleted? Ok("Doctor deleted successfully"):BadRequest("Failled Delete");
         }
     }
 }
