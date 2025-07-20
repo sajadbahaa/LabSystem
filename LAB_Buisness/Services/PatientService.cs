@@ -4,6 +4,7 @@ using LAB_Buisness.DTOs;
 using LAB_Buisness.Interfaces;
 using LAB_DataAccess.Entities;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
 using static LAB_Buisness.Exceptions.CustomExceptions;
 
 namespace LAB_Buisness.Services
@@ -12,11 +13,12 @@ namespace LAB_Buisness.Services
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
-
-        public PatientService(IUnitOfWork unitOfWork, IMapper mapper)
+        private readonly ILogger<PatientService> _logger;
+        public PatientService(IUnitOfWork unitOfWork, IMapper mapper, ILogger<PatientService> logger)
         {
             _unitOfWork = unitOfWork;
             _mapper = mapper;
+            _logger = logger;
         }
 
         public async Task<IEnumerable<FindPatientDto>> GetAllAsync()
@@ -32,22 +34,18 @@ namespace LAB_Buisness.Services
         {
             try
             {
-                var patient = await _unitOfWork.Patients
-                    .GetAllAsQueryable(true).Include(x=>x.Person)
+                  return await _unitOfWork.Patients
+                    .GetAllAsQueryable(true).Include(x => x.Person)
                     .Where(x => x.PatientID == id)
                     .ProjectTo<FindPatientDto>(_mapper.ConfigurationProvider)
                     .SingleOrDefaultAsync();
-
-                return patient;
+                 
             }
             catch (InvalidOperationException ex)
             {
-                // log error if needed
-                // handle duplicate key situation if data is corrupted
+                _logger.LogError("An Invalid Patient in GetByIdAsync: {Message}", ex.Message);
                 return null;
             }
-
-
         }
 
         public async Task<int> AddOneAsync(AddPatientDto dto)

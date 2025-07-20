@@ -18,8 +18,8 @@
 
         public ICollection<OrdersAnalacyces>? ordersAnalacyces { get; set; }
         
-        public Speciliazees speciliaze { get; set; }
-        public People Person { get; set; }
+        public Speciliazees? speciliaze { get; set; }
+        public People? Person { get; set; }
 
     }
 }

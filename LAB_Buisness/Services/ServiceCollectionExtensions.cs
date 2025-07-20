@@ -13,17 +13,16 @@ namespace LAB_Buisness.Services
             // تسجيل خدمات الطبقات المختلفة
 
             services.AddScoped<IAuthRepository, AuthService>();
-            // services.AddScoped<ITokenService, TokenService>();
 
             services.AddScoped<IUnitOfWork, UnitOfWork>();
             services.AddScoped<PatientService>();
             services.AddScoped<DoctorsService>();
             services.AddScoped<AnalycesService>();
-            //services.AddScoped<ResultsService>();
+            services.AddScoped<ResultsService>();
             services.AddScoped<PeopleService>();
             services.AddScoped<SenderService>();
             services.AddScoped<CategoriesService>();
-            //services.AddScoped<CategoriesService>();
+            services.AddScoped<CategoriesService>();
             services.AddScoped<DaliyNoteService>();
             services.AddScoped<AppointmentService>();
             services.AddScoped<SpecilzesService>();

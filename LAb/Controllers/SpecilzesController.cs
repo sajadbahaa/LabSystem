@@ -20,7 +20,7 @@ namespace LAb.Controllers
         public async Task<IActionResult> GetAll()
         {
             var specialze = await _specilzeesService.GetAllAsync();
-            return specialze.Count() > 0 ? Ok(specialze) : NotFound("No Categores found");
+            return Ok(specialze);
         }
 
         [HttpGet("GetById/{id}")]

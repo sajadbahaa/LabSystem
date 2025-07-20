@@ -4,7 +4,7 @@ using LAB_Buisness.DTOs;
 using LAB_Buisness.Interfaces;
 using LAB_DataAccess.Entities;
 using Microsoft.EntityFrameworkCore;
-using static LAB_Buisness.Exceptions.CustomExceptions;
+using Microsoft.Extensions.Logging;
 
 namespace LAB_Buisness.Services
 {
@@ -13,11 +13,12 @@ namespace LAB_Buisness.Services
 
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
-
-        public DoctorsService(IUnitOfWork unitOfWork, IMapper mapper)
+        private readonly ILogger<DoctorsService> _logger;
+        public DoctorsService(IUnitOfWork unitOfWork, IMapper mapper, ILogger<DoctorsService> logger)
         {
             _unitOfWork = unitOfWork;
             _mapper = mapper;
+            _logger = logger;
         }
 
         public async Task<IEnumerable<FindDoctorsDto>> GetAllAsync()
@@ -37,16 +38,13 @@ namespace LAB_Buisness.Services
         public async Task<short> AddOneAsync(AddDoctorsDto dto)
         {
 
-            using var transaction = await _unitOfWork.BeginTransactionAsync();
+            await using var transaction = await _unitOfWork.BeginTransactionAsync();
 
             try
             {
-                // أضف كائن People يدويًا
-                
                 var doctor = _mapper.Map<Doctors>(dto);
 
-
-                await _unitOfWork.People.AddAsync(doctor.Person);
+                await _unitOfWork.People.AddAsync(doctor.Person!);
                 var result = await _unitOfWork.CommitAsync();
 
                 if (result == 0)
@@ -55,7 +53,7 @@ namespace LAB_Buisness.Services
                     return 0;
                 }
 
-                doctor.PersonID = doctor.Person.PersonID;
+                doctor.PersonID = doctor.Person!.PersonID;
                 
                 await _unitOfWork.Doctors.AddAsync(doctor);
                 result = await _unitOfWork.CommitAsync();
@@ -72,10 +70,9 @@ namespace LAB_Buisness.Services
             catch(Exception ex)
             {
                 await transaction.RollbackAsync();
-                Console.WriteLine(ex.InnerException?.Message ?? ex.Message);
+                _logger.LogError("An error occurred while adding a doctor: {Message}", ex.Message);
                 return 0;
             }
-
         }
 
         //public async Task<FindDoctorsDto?> GetByNameAsync(string name)
@@ -99,9 +96,9 @@ namespace LAB_Buisness.Services
 
                 if (existingDoctor == null) return false;
 
-                if (existingDoctor.Person.Name != dto.Name)
+                if (existingDoctor?.Person?.Name != dto.Name)
                 {
-                    await _unitOfWork.People.UpdateAsync(existingDoctor.Person);
+                    await _unitOfWork.People.UpdateAsync(existingDoctor!.Person!);
                     
 
                     if (await _unitOfWork.CommitAsync()==0)
@@ -123,31 +120,14 @@ namespace LAB_Buisness.Services
 
                 return   true;
             }
-            catch
+            catch(Exception ex)
             {
                 await transaction.RollbackAsync();
+                _logger.LogError("{ex.Message}", ex.Message);
                 return false;
             }
         }
 
-        //public  async Task<short?> GetOrCreateSenderIdAsync( string? senderName)
-        //{
-        //    if (string.IsNullOrWhiteSpace(senderName))
-        //        return null;
-
-        //    var existingId = await _unitOfWork.Senders.GetAllAsQueryable()
-        //        .Where(s => s.Name == senderName)
-        //        .Select(s => (short?)s.SenderID)
-        //        .FirstOrDefaultAsync();
-
-        //    if (existingId != null)
-        //        return existingId;
-
-        //    var newSender = new Senders { Name = senderName };
-        //    await _unitOfWork.Senders.AddAsync(newSender);
-        //    await _unitOfWork.CommitAsync();
-        //    return newSender.SenderID;
-        //}
         public async Task<bool> DeleteAsync(short id)
         {
             

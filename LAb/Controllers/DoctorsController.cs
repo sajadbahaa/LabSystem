@@ -1,6 +1,5 @@
 ﻿using LAB_Buisness.DTOs;
 using LAB_Buisness.Services;
-using LAB_DataAccess.Entities;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 

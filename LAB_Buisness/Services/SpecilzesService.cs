@@ -2,12 +2,6 @@
 using LAB_Buisness.DTOs;
 using LAB_Buisness.Interfaces;
 using LAB_DataAccess.Entities;
-using System;
-using System.Collections.Generic;
-using System.Formats.Asn1;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace LAB_Buisness.Services
 {
@@ -18,8 +12,8 @@ namespace LAB_Buisness.Services
 
         public SpecilzesService(IUnitOfWork unitOfWork, IMapper mapper)
         {
-            _unitOfWork = unitOfWork ?? throw new ArgumentNullException(nameof(unitOfWork));
-            _mapper = mapper ?? throw new ArgumentNullException(nameof(mapper));
+            _unitOfWork = unitOfWork;
+            _mapper = mapper;
         }
 
         public async Task<IEnumerable<SpeciliazeesDtos>> GetAllAsync()
@@ -31,75 +25,42 @@ namespace LAB_Buisness.Services
         public async Task<SpeciliazeesDtos?> GetByIdAsync(short id)
         {
             var SpecilzeEntity = await _unitOfWork.Specilaze.GetByIdAsync(id);
-            if (SpecilzeEntity == null)
-                return null;
 
-            return SpecilzeEntity == null?null: _mapper.Map<SpeciliazeesDtos>(SpecilzeEntity);
-        
+            return SpecilzeEntity == null ? null : _mapper.Map<SpeciliazeesDtos>(SpecilzeEntity);
         }
 
         public async Task<short?> AddAsync(SpeciliazeesDtos dto)
         {
-            try
-            {
-                var entity = _mapper.Map<Speciliazees>(dto);
+            var entity = _mapper.Map<Speciliazees>(dto);
 
-                await _unitOfWork.Specilaze.AddAsync(entity);
-                await _unitOfWork.CommitAsync();
+            await _unitOfWork.Specilaze.AddAsync(entity);
+            await _unitOfWork.CommitAsync();
 
-                return entity.SpeciliazeID;
-            }
-            catch
-            {
-                return null;
-            }
-
+            return entity.SpeciliazeID;
         }
 
- public async Task<bool> UpdateAsync(SpeciliazeesDtos dto,short id)
+        public async Task<bool> UpdateAsync(SpeciliazeesDtos dto, short id)
         {
-            try
-            {
-                var existingEntity = await _unitOfWork.Specilaze.GetByIdAsync(id);
+            var existingEntity = await _unitOfWork.Specilaze.GetByIdAsync(id);
 
-                if (existingEntity == null) return false;
-                _mapper.Map(dto, existingEntity);
+            if (existingEntity == null) return false;
+            _mapper.Map(dto, existingEntity);
 
-                await _unitOfWork.Specilaze.UpdateAsync(existingEntity);
-                await _unitOfWork.CommitAsync();
+            await _unitOfWork.Specilaze.UpdateAsync(existingEntity);
+            await _unitOfWork.CommitAsync();
 
-                return true;
-            }
-            catch
-            {
-                return false;
-            }
- 
-            
+            return true;
         }
 
         public async Task<bool> DeleteAsync(short id)
         {
-            try
-            {
-                bool ISpecialzeIDExist = await _unitOfWork.Specilaze.ExistsAsync(i => i.SpeciliazeID == id);
+            bool ISpecialzeIDExist = await _unitOfWork.Specilaze.ExistsAsync(i => i.SpeciliazeID == id);
 
-                if (!ISpecialzeIDExist) return false;
+            if (!ISpecialzeIDExist) return false;
 
-                bool IsSpecilazeIDExistInDoctor = await _unitOfWork.Doctors.ExistsAsync(s => s.SpecialzeID  == id);
+            await _unitOfWork.Specilaze.DeleteAsync(id);
 
-                if (IsSpecilazeIDExistInDoctor) return false;
-
-                await _unitOfWork.Specilaze.DeleteAsync(id);
-
-                return await _unitOfWork.CommitAsync() > 0;
-
-            }
-            catch
-            {
-                return false;
-            }
-
+            return await _unitOfWork.CommitAsync() > 0;
         }
 
         //public async Task<bool> ExistAsync(string name)

@@ -1,70 +1,72 @@
-﻿//using LAB_Buisness.DTOs;
-//using LAB_Buisness.Services;
-//using Microsoft.AspNetCore.Http;
-//using Microsoft.AspNetCore.Mvc;
+﻿using LAB_Buisness.DTOs;
+using LAB_Buisness.Services;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
 
-//namespace LAb.Controllers
-//{
-//    [Route("api/[controller]")]
-//    [ApiController]
-//    public class ResultsController : ControllerBase
-//    {
-//        private readonly ResultsService _resultService;
+namespace LAb.Controllers
+{
+    [Route("api/[controller]")]
+    [ApiController]
+    public class ResultsController : ControllerBase
+    {
+        private readonly ResultsService _resultService;
 
-//        public ResultsController(ResultsService resultService)
-//        {
-//            _resultService = resultService;
-//        }
+        public ResultsController(ResultsService resultService)
+        {
+            _resultService = resultService;
+        }
 
-//        [HttpGet("GetAll")]
-//        public async Task<IActionResult> GetAll()
-//        {
-//            var results = await _resultService.GetAllAsync();
-//            return results.Count() > 0 ? Ok(results) : NotFound("No results found");
-//        }
+        [HttpGet("GetAll")]
+        public async Task<IActionResult> GetAll()
+        {
+            var results = await _resultService.GetAllAsync();
+            return Ok(results);
+        }
 
-//        [HttpGet("GetById/{PersonID}")]
-//        public async Task<IActionResult> GetById(int PersonID)
-//        {
-//            var results = await _resultService.GetByIdAsync(PersonID);
-//            if (results == null)
-//                return BadRequest("results Not Found!");
+        [HttpGet("GetById/{Id}")]
+        public async Task<IActionResult> GetById(int Id)
+        {
+            var results = await _resultService.GetByIdAsync(Id);
+            if (results == null)
+                return BadRequest("results Not Found!");
 
-//            return Ok(results);
-//        }
+            return Ok(results);
+        }
 
-//        [HttpPost("AddOne")]
-//        public async Task<IActionResult> AddNewOne([FromBody] AddResultsDtos dto)
-//        {
+        [HttpPost("AddOne")]
+        public async Task<IActionResult> AddNewOne([FromBody] ResultsDto dto)
+        {
 
-//            int NewID = await _resultService.AddAsync(dto);
+            int NewID = await _resultService.AddAsync(dto);
 
-//            if (NewID <= 0)
-//                return BadRequest("Failed to add result");
+            if (NewID <= 0)
+                return BadRequest("Failed to add result");
 
-//            return Ok(new { ResultID = NewID });
-//        }
+            return Ok(new { ResultID = NewID });
+        }
 
-//        [HttpPut("Update/{id}")]
-//        public async Task<IActionResult> Update([FromBody] UpdateResultsDtos dto,int id)
-//        {
-//            bool isUpdated = await _resultService.UpdateAsync(dto,id);
+        [HttpPut("Update")]
+        public async Task<IActionResult> Update([FromBody] ResultsDto dto)
+        {
+            bool isUpdated = await _resultService.UpdateAsync(dto);
 
-//            if (!isUpdated)
-//                return NotFound("result not found");
+            return isUpdated ? Ok("Result updated successfully") : NotFound("result not found");
+        }
 
-//            return Ok("Result updated successfully");
-//        }
+        [HttpDelete("Delete/{id}")]
+        public async Task<IActionResult> Delete(short id)
+        {
+            bool isDeleted = await _resultService.DeleteAsync(id);
 
-//        [HttpDelete("Delete/{id}")]
-//        public async Task<IActionResult> Delete(short id)
-//        {
-//            bool isDeleted = await _resultService.DeleteAsync(id);
+            return isDeleted ? Ok("result deleted successfully") : BadRequest("Result Is Not Deleted");
+        }
 
-//            if (!isDeleted)
-//                return NotFound("result not found");
+        [HttpPost("AddRange")]
+        public async Task<IActionResult> AddRange([FromBody] List<ResultsDto> results)
+        {
+            var addResult = await _resultService.AddRangeAsync(results);
 
-//            return Ok("result deleted successfully");
-//        }
-//    }
-//}
+            return Ok(addResult);
+        }
+    }
+}

@@ -3,9 +3,6 @@ using LAB_Buisness.Auth.Model;
 using LAB_Buisness.DTOs;
 using LAB_Buisness.DTOs.Auth;
 using LAB_DataAccess.Entities;
-using Microsoft.AspNetCore.Identity;
-using Microsoft.EntityFrameworkCore.Update.Internal;
-using System.Reflection;
 
 namespace LAB_Buisness.Mappers
 {
@@ -16,14 +13,12 @@ namespace LAB_Buisness.Mappers
             CreateMap<ApplicationUser, UserDto>()
              .ForMember(dest => dest.Roles, opt => opt.Ignore())
              .ForMember(dest => dest.IsLocked,
-                 opt => opt.MapFrom(src => src.LockoutEnabled && src.LockoutEnd.HasValue && src.LockoutEnd.Value > DateTimeOffset.UtcNow))
+                 opt => opt.MapFrom(src => src.LockoutEnabled && src.LockoutEnd.HasValue
+                 && src.LockoutEnd.Value > DateTimeOffset.UtcNow))
              .ForMember(dest => dest.LastLoginDate, opt => opt.MapFrom(src => src.LastLoginDate));
 
             CreateMap<Analyces, AnalycesDto>()
                 .ForMember(dest => dest.CategoryName, opt => opt.MapFrom(src => src.Categories.CategoryName)).ReverseMap();
-
-            CreateMap<Results, FindResultsDtos>();
-
 
             // Category
 
@@ -77,8 +72,8 @@ namespace LAB_Buisness.Mappers
             // Doctor .
 
             CreateMap<Doctors, FindDoctorsDto>()
-            .ForMember(dest => dest.Name, opt => opt.MapFrom(src => src.Person.Name))
-            .ForMember(x=>x.SpecialzeName,opt=>opt.MapFrom(src=>src.speciliaze.Name));
+            .ForMember(dest => dest.Name, opt => opt.MapFrom(src => src.Person!.Name))
+            .ForMember(x=>x.SpecialzeName,opt=>opt.MapFrom(src=>src.speciliaze!.Name));
 
             CreateMap<AddDoctorsDto, Doctors>()
                 .ForMember(dest => dest.SenderID,
@@ -86,7 +81,7 @@ namespace LAB_Buisness.Mappers
                 .ForMember(dest => dest.Person, opt => opt.Ignore())
                 .AfterMap((dto, entity) => 
                 {
-                    entity.Person = new People { Name = dto.Name };
+                    entity.Person = new People { Name = dto.Name! };
                 })
                 // نتجاهل التعيين التلقائي
  // بنضبطه يدوي
@@ -125,6 +120,7 @@ namespace LAB_Buisness.Mappers
                 .ForMember(x=>x.DaliyNoteID,opt=>opt.Ignore())
                 .ForMember(x=>x.User,opt=>opt.Ignore());
 
+            CreateMap<Results, ResultsDto>().ReverseMap();
 
 
         }
