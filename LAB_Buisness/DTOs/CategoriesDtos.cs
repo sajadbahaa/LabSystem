@@ -1,7 +1,7 @@
 ﻿
 namespace LAB_Buisness.DTOs
 {
-    public class AddCategoriesDtos
+    public class CategoriesDtos
     {
         public string? CategoryName { get; set; }
     }

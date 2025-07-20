@@ -15,6 +15,11 @@ namespace LAB_DataAccess.Configurations
         public void Configure(EntityTypeBuilder<DaliyNotes> builder)
         {
             builder.HasKey(k => k.DaliyNoteID);
+
+            builder.HasOne(u => u.User)
+                .WithMany(d => d.DaliyNotes).
+                HasForeignKey(fk => fk.UserID).IsRequired();
+            builder.ToTable("DaliyNotes");
         }
     }
 }

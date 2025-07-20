@@ -4,6 +4,8 @@ using LAB_Buisness.DTOs;
 using LAB_Buisness.DTOs.Auth;
 using LAB_DataAccess.Entities;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore.Update.Internal;
+using System.Reflection;
 
 namespace LAB_Buisness.Mappers
 {
@@ -21,12 +23,22 @@ namespace LAB_Buisness.Mappers
                 .ForMember(dest => dest.CategoryName, opt => opt.MapFrom(src => src.Categories.CategoryName)).ReverseMap();
 
             CreateMap<Results, FindResultsDtos>();
-            //CreateMap<Categories, CategoriesDtos>().ReverseMap();
 
-            CreateMap<Doctors, DoctorsDto>()
-            .ForMember(dest => dest.SenderName, opt => opt.MapFrom(src => src.Senders != null ? src.Senders.SenderName : null)).ReverseMap();
 
-            CreateMap<SenderDto, Senders>().ReverseMap();
+            // Category
+
+            CreateMap<Categories, CategoriesDtos>().ReverseMap()
+                .ForMember(x => x.CategoryID, opt => opt.Ignore());
+
+            // Senders
+            CreateMap<Senders, SendersDto>().ReverseMap()
+                .ForMember(x => x.SenderID, opt => opt.Ignore());
+
+
+            // Specilazese.
+            CreateMap<Speciliazees, SpeciliazeesDtos>().ReverseMap()
+                .ForMember(x => x.SpeciliazeID, opt => opt.Ignore());
+
             //CreateMap<DaliyNoteDto, DaliyNotes>().ReverseMap();
             //CreateMap<AppointmentDto, Appointments>().ReverseMap();
             //
@@ -53,7 +65,8 @@ namespace LAB_Buisness.Mappers
 
             // Patients 
 
-            CreateMap<Patients, FindPatientDto>();
+            CreateMap<Patients, FindPatientDto>()
+                .ForMember(x=>x.Name,opt=>opt.MapFrom(y=>y.Person.Name));
 
             CreateMap<AddPatientDto, Patients>();
 
@@ -61,9 +74,56 @@ namespace LAB_Buisness.Mappers
 
             CreateMap<UpdatePatientPersonDto, Patients>();
 
+            // Doctor .
+
+            CreateMap<Doctors, FindDoctorsDto>()
+            .ForMember(dest => dest.Name, opt => opt.MapFrom(src => src.Person.Name))
+            .ForMember(x=>x.SpecialzeName,opt=>opt.MapFrom(src=>src.speciliaze.Name));
+
+            CreateMap<AddDoctorsDto, Doctors>()
+                .ForMember(dest => dest.SenderID,
+                    opt => opt.MapFrom(src => src.SenderID == 0 ? null : src.SenderID))
+                .ForMember(dest => dest.Person, opt => opt.Ignore())
+                .AfterMap((dto, entity) => 
+                {
+                    entity.Person = new People { Name = dto.Name };
+                })
+                // نتجاهل التعيين التلقائي
+ // بنضبطه يدوي
+   .ForMember(dest=>dest.speciliaze,opt=>opt.Ignore())
+            .ForMember(dest => dest.Senders, opt => opt.Ignore())    // تجاهل الملاحة
+            .ForMember(dest => dest.ordersAnalacyces, opt => opt.Ignore()); // تجاهل مجموعة 
+            
+
+            CreateMap<UpdateDoctorsDto, Doctors>()
+    .ForMember(dest => dest.SenderID, opt => opt.Ignore())
+    .ForMember(x=>x.ordersAnalacyces,opt=>opt.Ignore())// For nested property
+    .AfterMap((dto, entity) =>
+    {
+        if (dto.SenderID != 0 && dto.SenderID != entity.SenderID)
+            entity.SenderID = dto.SenderID;
+
+        else
+        {
+            entity.SenderID = null;
+        }
+        if (entity.Person!=null )
+        {
+            if (entity.Person.Name != dto.Name)
+                entity.Person.Name = dto.Name;
+        }
 
 
+        if (dto.speciliazeID != entity.SpecialzeID)
+            entity.SpecialzeID = dto.speciliazeID;
+    });
 
+
+            // Daily Notes : 
+
+            CreateMap<DaliyNotes, DaliyNoteDto>().ReverseMap()
+                .ForMember(x=>x.DaliyNoteID,opt=>opt.Ignore())
+                .ForMember(x=>x.User,opt=>opt.Ignore());
 
 
 

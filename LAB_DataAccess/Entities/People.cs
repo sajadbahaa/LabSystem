@@ -16,5 +16,7 @@ namespace LAB_DataAccess.Entities
 
         public Patients? Patient { get; set; }
 
+        public Doctors? Doctor { get; set;}
+
     }
 }

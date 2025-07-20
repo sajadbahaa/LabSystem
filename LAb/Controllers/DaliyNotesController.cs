@@ -20,13 +20,7 @@ namespace LAb.Controllers
         public async Task<IActionResult> GetAll()
         {
             var result = await _daliyNoteService.GetAllAsync();
-
-            if (result == null || !result.Any())
-            {
-                return NotFound("No daily notes found.");
-            }
-
-            return Ok(result);
+            return result.Count()==0? NotFound("No daily notes found."): Ok(result);
         }
 
         [HttpGet("GetById/{id}")]
@@ -43,28 +37,19 @@ namespace LAb.Controllers
         [HttpPost("Add")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> Add([FromBody] AddDaliyNoteDto dto)
+        public async Task<IActionResult> Add([FromBody] DaliyNoteDto dto)
         {
-            int id = await _daliyNoteService.AddOneAsync(dto);
-            return Ok(new { DaliyNoteID = id });
+            int ?id = await _daliyNoteService.AddOneAsync(dto);
+            return id==null?BadRequest("Failled Adding"): Ok(new { DaliyNoteID = id });
         }
 
         [HttpPut("Update")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> Update([FromBody] UpdateDaliyNoteDto dto, int id)
+        public async Task<IActionResult> Update([FromBody] DaliyNoteDto dto, int id)
         {
-            if (dto == null)
-            {
-                return BadRequest("Daily note data is null");
-            }
-
             bool isUpdated = await _daliyNoteService.UpdateAsync(dto, id);
-            if (!isUpdated)
-            {
-                return NotFound("Daily note not found");
-            }
-            return Ok("Daily note updated successfully");
+            return !isUpdated ? NotFound("Daily note not found"): Ok("Daily note updated successfully");
         }
 
         [HttpDelete("Delete/{id}")]
@@ -73,11 +58,7 @@ namespace LAb.Controllers
         public async Task<IActionResult> Delete(int id)
         {
             bool isDeleted = await _daliyNoteService.DeleteAsync(id);
-            if (!isDeleted)
-            {
-                return NotFound($"Daily note with ID {id} not found.");
-            }
-            return Ok("Daily note deleted successfully");
+            return !isDeleted ? NotFound($"Daily note with ID {id} not found.") : Ok("Daily note deleted successfully");
         }
     }
 }

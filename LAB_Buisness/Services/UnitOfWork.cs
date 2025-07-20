@@ -15,7 +15,7 @@ namespace LAB_Buisness.Repository
         private IGenericRepository<AnalycesPatients, int>? _analycesPatients;
         private IGenericRepository<Appointments, int>? _appointments;
         private IGenericRepository<DaliyNotes, int>? _daliyNotes;
-        private IGenericRepository<Categories, ushort>? _departmentAnalayses;
+        private IGenericRepository<Categories, short>? _departmentAnalayses;
         private IGenericRepository<DeviceAndAnalysisRelations, ushort>? _deviceAndAnalysisRelations;
         private IGenericRepository<Devices, ushort>? _devices;
         private IGenericRepository<Doctors, short>? _doctors;
@@ -26,6 +26,7 @@ namespace LAB_Buisness.Repository
         private IGenericRepository<SubOrderAnalycesPatients, int>? _subOrderAnalycesPatients;
         private IGenericRepository<SubOrdesrAnalycesResults, int>? _subOrdesrAnalycesResults;
         private IGenericRepository<People, int>? _People;
+        private IGenericRepository<Speciliazees, short>? _specilzes;
 
         public UnitOfWork(ApplicationDbContext context)
         {
@@ -43,8 +44,8 @@ namespace LAB_Buisness.Repository
         public IGenericRepository<DaliyNotes, int> DaliyNotes =>
             _daliyNotes ??= new GenericRepository<DaliyNotes, int>(_context);
 
-        public IGenericRepository<Categories, ushort> Categories =>
-            _departmentAnalayses ??= new GenericRepository<Categories, ushort>(_context);
+        public IGenericRepository<Categories, short> Categories =>
+            _departmentAnalayses ??= new GenericRepository<Categories, short>(_context);
 
         public IGenericRepository<DeviceAndAnalysisRelations, ushort> DeviceAndAnalysisRelations =>
             _deviceAndAnalysisRelations ??= new GenericRepository<DeviceAndAnalysisRelations, ushort>(_context);
@@ -78,7 +79,9 @@ namespace LAB_Buisness.Repository
 
         public IGenericRepository<People, int> People => 
             _People??=new GenericRepository<People, int>(_context);
-            
+
+        public IGenericRepository<Speciliazees, short> Specilaze => 
+            _specilzes??=new GenericRepository<Speciliazees,short>(_context);
 
         public async Task<int> CommitAsync()
         {

@@ -23,19 +23,31 @@ namespace LAB_Buisness.Services
         {
             return await 
                 _unitOfWork.Patients.GetAllAsQueryable(true)
-            .Include(u => u.User)
+            .Include(x=>x.Person)
             .ProjectTo<FindPatientDto>(_mapper.ConfigurationProvider)
             .ToListAsync();
         }
 
         public async Task<FindPatientDto?> GetByIdAsync(int id)
         {
+            try
+            {
+                var patient = await _unitOfWork.Patients
+                    .GetAllAsQueryable(true).Include(x=>x.Person)
+                    .Where(x => x.PatientID == id)
+                    .ProjectTo<FindPatientDto>(_mapper.ConfigurationProvider)
+                    .SingleOrDefaultAsync();
 
-            return await _unitOfWork.Patients
-                .GetAllAsQueryable(true)
-                .Where(x => x.PatientID == id)
-                .ProjectTo<FindPatientDto>(_mapper.ConfigurationProvider)
-                .SingleOrDefaultAsync();
+                return patient;
+            }
+            catch (InvalidOperationException ex)
+            {
+                // log error if needed
+                // handle duplicate key situation if data is corrupted
+                return null;
+            }
+
+
         }
 
         public async Task<int> AddOneAsync(AddPatientDto dto)
@@ -89,7 +101,9 @@ namespace LAB_Buisness.Services
 
         public async Task<bool> UpdateAsync(UpdatePatientPersonDto dto, int Id)
         {
-            var existingPatient = await _unitOfWork.Patients.GetByIdAsync(Id);
+            var existingPatient = await _unitOfWork.Patients.GetAllAsQueryable(true).
+                Include(x => x.Person).FirstOrDefaultAsync(x => x.PatientID == Id);
+
             if (existingPatient == null) return false;
 
             _mapper.Map(dto.UpdatePeople,existingPatient.Person);
@@ -102,9 +116,44 @@ namespace LAB_Buisness.Services
 
         public async Task<bool> DeleteAsync(int id)
         {
-            if (id <= 0) return false;
-            await _unitOfWork.Patients.DeleteAsync(id);
-            return await  ( _unitOfWork.CommitAsync()) > 0;
+
+            await using var transaction = await _unitOfWork.BeginTransactionAsync();
+            try
+            {
+                if (id <= 0) return false;
+
+                int personID = await _unitOfWork.Patients
+                    .GetAllAsQueryable(true)
+                    .Where(x => x.PatientID == id)
+                    .Select(x => x.PersonID)
+                    .FirstOrDefaultAsync();
+
+
+                if (personID == 0)
+                {
+                    await transaction.RollbackAsync();
+                    return false;
+                }
+
+
+                await _unitOfWork.Patients.DeleteAsync(id);
+                await _unitOfWork.CommitAsync();
+
+                await _unitOfWork.People.DeleteAsync(personID);
+                await _unitOfWork.CommitAsync();
+
+
+                await transaction.CommitAsync();
+                return true;
+
+            }
+            catch
+            {
+                await transaction.RollbackAsync();
+                return false;
+            }
+
+
         }
 
         public async Task<int> GetCountAsync()

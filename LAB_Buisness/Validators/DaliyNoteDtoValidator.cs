@@ -4,7 +4,7 @@ using LAB_Buisness.DTOs;
 
 namespace LAB_Buisness.Validators
 {
-    public class DaliyNoteDtoValidator : AbstractValidator<FindDaliyNoteDto>
+    public class DaliyNoteDtoValidator : AbstractValidator<DaliyNoteDto>
     {
         public DaliyNoteDtoValidator()
         {

@@ -9,6 +9,7 @@ namespace LAB_DataAccess.Data
         public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
             : base(options) {}
 
+        public DbSet<Speciliazees> speciliazees { get; set; }
         public DbSet<Senders> Senders { get; set; }
         public DbSet<Analyces> Analyces { get; set; }
         public DbSet<Patients> Patients { get; set; }
