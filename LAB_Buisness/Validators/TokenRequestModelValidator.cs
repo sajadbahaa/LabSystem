@@ -1,6 +1,6 @@
 ﻿
 using FluentValidation;
-using LAB_Buisness.Auth.Model;
+using LAB_Buisness.DTOs.Auth;
 
 namespace LAB_Buisness.Validators
 {

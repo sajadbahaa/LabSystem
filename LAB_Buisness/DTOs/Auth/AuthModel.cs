@@ -1,5 +1,6 @@
-﻿
-namespace LAB_Buisness.Auth.Model
+﻿using System.Text.Json.Serialization;
+
+namespace LAB_Buisness.DTOs.Auth
 {
     public class AuthModel
     {
@@ -10,6 +11,11 @@ namespace LAB_Buisness.Auth.Model
         public string Token { get; set; } = string.Empty;
         public List<string> Roles { get; set; } = [];
         public string? UserId { get; set; } = null;
-        public DateTime ExpiresOn { get; set; }
+
+        [JsonIgnore]
+        public string? RefreshToken { get; set; }
+        public DateTime RefreshTokenExpiresOn { get; set; }
+
+
     }
 }

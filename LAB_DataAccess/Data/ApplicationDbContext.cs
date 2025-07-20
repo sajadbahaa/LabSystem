@@ -23,7 +23,7 @@ namespace LAB_DataAccess.Data
         public DbSet<Results> Results { get; set; }
         public DbSet<DeviceAndAnalysisRelations> DeviceAndAnalysisRelations { get; set; }
         public DbSet<Devices> Devices { get; set; }
-      
+
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

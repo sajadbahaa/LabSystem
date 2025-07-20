@@ -1,5 +1,4 @@
 ﻿using FluentValidation;
-using LAB_Buisness.Auth;
 using LAB_Buisness.Interfaces;
 using LAB_Buisness.Repository;
 using Microsoft.Extensions.DependencyInjection;

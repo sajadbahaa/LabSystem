@@ -1,13 +1,20 @@
 ﻿using FluentValidation;
 using FluentValidation.AspNetCore;
 using LAb.Middleware;
-using LAB_Buisness.Auth.Model;
+using LAB_Buisness.DTOs.Auth;
 using LAB_Buisness.Services;
 using LAB_DataAccess.Data;
 using LAB_DataAccess.Entities;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Serilog;
+
 var builder = WebApplication.CreateBuilder(args);
+
+Log.Logger = new LoggerConfiguration()
+    .ReadFrom.Configuration(builder.Configuration)
+    .CreateLogger();
+builder.Host.UseSerilog(); 
 
 // Add services to the container.
 
@@ -15,6 +22,10 @@ builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+
+builder.Services.AddHealthChecks()
+    .AddSqlServer(builder.Configuration.GetConnectionString("ConnectString")!);
+
 
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("ConnectString")));
@@ -33,6 +44,7 @@ builder.Services.AddValidatorsFromAssemblies([typeof(Program).Assembly]);
 
 builder.Services.AddCustomRateLimiting();
 builder.Services.AddJwtAuthentication(builder.Configuration);
+
 var app = builder.Build();
 
 using (var scope = app.Services.CreateScope())
@@ -60,5 +72,6 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
+app.MapHealthChecks("/health");
 
 app.Run();

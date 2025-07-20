@@ -1,6 +1,8 @@
 ﻿using AutoMapper;
-using LAB_Buisness.Auth;
 using LAB_Buisness.Auth.Model;
+using LAB_Buisness.DTOs;
+using LAB_Buisness.DTOs.Auth;
+using LAB_Buisness.Interfaces;
 using LAB_DataAccess.Entities;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -8,64 +10,231 @@ using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
+using System.Security.Cryptography;
 using System.Text;
 
 namespace LAB_Buisness.Services
 {
     public class AuthService(UserManager<ApplicationUser> _userManager, IMapper _mapper
-        , IOptions<JwtSetting> _JwtSetting) : IAuthRepository
+        , IOptions<JwtSetting> _JwtSetting, RoleManager<IdentityRole> _roleManager) : IAuthRepository
     {
-        public Task<bool> ChangePassword(string username, string oldPassword, string newPassword)
+        public async Task<OperationResult> AddRoleAsync(RoleModel mpdel)
         {
-            throw new NotImplementedException();
+            var user = await _userManager.FindByIdAsync(mpdel.UserId);
+
+            if (user == null || !await _roleManager.RoleExistsAsync(mpdel.RoleName))
+            {
+                return new OperationResult { Success = false, Message = "User Id or Role Not Found." };
+            }
+
+            if (await _userManager.IsInRoleAsync(user, mpdel.RoleName))
+            {
+                return new OperationResult { Success = false, Message = "User already has this role." };
+            }
+
+            var result = await _userManager.AddToRoleAsync(user, mpdel.RoleName);
+
+            if (result.Succeeded)
+            {
+                return new OperationResult
+                {
+                    Success = true,
+                    Message = "Role added successfully.",
+                };
+            }
+
+            return new OperationResult
+            {
+                Success = false,
+                Message = string.Join(", ", result.Errors.Select(e => e.Description))
+            };
         }
 
-        public Task<bool> DeleteUser(string username)
+        public async Task<OperationResult> ChangePasswordAsync(ChangePasswordModel model)
         {
-            throw new NotImplementedException();
+            var user = await _userManager.FindByNameAsync(model.UserName);
+            if (user == null)
+                return new OperationResult { Success = false, Message = "المستخدم غير موجود." };
+
+            var result = await _userManager.ChangePasswordAsync(user, model.OldPassword, model.NewPassword);
+
+            if (result.Succeeded)
+                return new OperationResult { Success = true, Message = "تم تغيير كلمة المرور بنجاح." };
+
+            return new OperationResult
+            {
+                Success = false,
+                Message = string.Join(", ", result.Errors.Select(e => e.Description))
+            };
         }
 
-        public Task<string> GetUserDetails(string username)
+        public async Task<OperationResult> DeleteUserAsync(string username)
         {
-            throw new NotImplementedException();
+            var user = await _userManager.FindByNameAsync(username);
+            if (user == null)
+                return new OperationResult { Success = false, Message = "المستخدم غير موجود." };
+
+            var result = await _userManager.DeleteAsync(user);
+
+            if (result.Succeeded)
+                return new OperationResult { Success = true, Message = "تم حذف المستخدم بنجاح." };
+
+            return new OperationResult
+            {
+                Success = false,
+                Message = string.Join(", ", result.Errors.Select(e => e.Description))
+            };
+        }
+
+        public async Task<IEnumerable<UserDto>> GetAllUsersAsync()
+        {
+            var users = await _userManager.Users.ToListAsync();
+
+            var userDtos = new List<UserDto>();
+
+            foreach (var user in users)
+            {
+                var roles = await _userManager.GetRolesAsync(user);
+                var userDto = _mapper.Map<UserDto>(user);
+
+                userDto.Roles = [.. roles];
+                userDto.IsLocked = user.LockoutEnabled
+                                   && user.LockoutEnd.HasValue
+                                   && user.LockoutEnd.Value > DateTimeOffset.UtcNow;
+
+                userDtos.Add(userDto);
+            }
+
+            return userDtos;
+        }
+
+        public async Task<UserDto?> GetUserDetailsAsync(string username)
+        {
+            var user = await _userManager.Users
+                .FirstOrDefaultAsync(u => u.UserName == username);
+
+            if (user == null)
+                return null;
+
+            var userDto = _mapper.Map<UserDto>(user);
+            userDto.Roles = [.. (await _userManager.GetRolesAsync(user))];
+            return userDto;
+
+        }
+
+        public async Task<bool> IsUserExistsAsync(string username)
+        {
+            var user = await _userManager.FindByNameAsync(username);
+            return user != null;
+        }
+
+        public async Task<OperationResult> LockUserAsync(string userId)
+        {
+            var user = await _userManager.FindByIdAsync(userId);
+            if (user == null)
+                return new OperationResult { Success = false, Message = "المستخدم غير موجود." };
+
+            user.LockoutEnabled = true;
+
+            user.LockoutEnd = DateTimeOffset.UtcNow.AddYears(50);
+
+            var result = await _userManager.UpdateAsync(user);
+
+            if (result.Succeeded)
+                return new OperationResult { Success = true, Message = "تم قفل المستخدم بنجاح." };
+
+            return new OperationResult
+            {
+                Success = false,
+                Message = string.Join(", ", result.Errors.Select(e => e.Description))
+            };
         }
 
         public async Task<AuthModel> LoginAsync(TokenRequestModel model)
         {
-
             var user = await _userManager.FindByNameAsync(model.UserName);
             if (user == null || !await _userManager.CheckPasswordAsync(user, model.Password))
-            {
                 return new AuthModel { Message = "اسم المستخدم أو كلمة المرور غير صحيحة." };
-            }
-           
-            //if (user.LockoutEnabled && user.LockoutEnd > DateTimeOffset.UtcNow)
-            //{
-            //    return new AuthModel { Message = "تم قفل الحساب مؤقتاً. يرجى المحاولة لاحقاً." };
-            //}
 
-            //_logger.LogInformation($"User {user.UserName} logged in successfully.");
+            if (user.LockoutEnabled && user.LockoutEnd > DateTimeOffset.UtcNow)
+                return new AuthModel { Message = "تم قفل الحساب مؤقتاً. يرجى المحاولة لاحقاً." };
+
+            user.LastLoginDate = DateTime.UtcNow;
+
+            RefreshToken? refreshToken = null;
+            if (user.RefreshTokens != null && user.RefreshTokens.Any(t => t.IsActive))
+            {
+                refreshToken = user.RefreshTokens.First(t => t.IsActive);
+                refreshToken.ExpiresOn = DateTime.UtcNow.AddDays(3);
+            }
+            else
+            {
+                refreshToken = GenerateRefreshToken();
+                user.RefreshTokens ??= [];
+                user.RefreshTokens.Add(refreshToken);
+            }
+            user.RefreshTokens.RemoveAll(t => !t.IsActive || t.ExpiresOn <= DateTime.UtcNow);
+
+            await _userManager.UpdateAsync(user);
 
             var token = await CreateToken(user);
-
             var roles = await _userManager.GetRolesAsync(user);
 
-            return new AuthModel
-            {
-                IsAuthenticated = true,
-                UserName = user.UserName!,
-                Phones = user.PhoneNumber ?? string.Empty,
-                Token = new JwtSecurityTokenHandler().WriteToken(token),
-                Roles = roles.ToList(),
-                UserId = user.Id,
-                ExpiresOn = token.ValidTo
-            };
+            var authModel = _mapper.Map<AuthModel>(user);
+            authModel.Token = new JwtSecurityTokenHandler().WriteToken(token);
+            authModel.Roles = [.. roles];
+            authModel.RefreshToken = refreshToken.Token;
+            authModel.RefreshTokenExpiresOn = refreshToken.ExpiresOn;
+
+            return authModel;
         }
 
+        public async Task<AuthModel> RefreshTokenAsync(string refreshToken)
+        {
+            var authModel = new AuthModel();
+
+            var user = await _userManager.Users
+                .SingleOrDefaultAsync(u => u.RefreshTokens != null && u.RefreshTokens.Any(t => t.Token == refreshToken));
+
+            if (user == null)
+            {
+                authModel.Message = "التوكن غير صحيح.";
+                return authModel;
+            }
+
+            var token = user.RefreshTokens?.SingleOrDefault(t => t.Token == refreshToken);
+
+            if (token == null || !token.IsActive)
+            {
+                authModel.Message = "التوكن غير فعال .";
+                return authModel;
+            }
+
+            token.RevokedOn = DateTime.UtcNow;
+
+            user.RefreshTokens?.RemoveAll(t => !t.IsActive && t.Token != refreshToken);
+
+            var newRefreshToken = GenerateRefreshToken();
+            user.RefreshTokens ??= [];
+            user.RefreshTokens.Add(newRefreshToken);
+
+            await _userManager.UpdateAsync(user);
+
+            var jwtToken = await CreateToken(user);
+            var roles = await _userManager.GetRolesAsync(user);
+
+            authModel = _mapper.Map<AuthModel>(user);
+            authModel.Token = new JwtSecurityTokenHandler().WriteToken(jwtToken);
+            authModel.Roles = [.. roles];
+            authModel.RefreshToken = newRefreshToken.Token;
+            authModel.RefreshTokenExpiresOn = newRefreshToken.ExpiresOn;
+            authModel.IsAuthenticated = true;
+
+            return authModel;
+        }
 
         public async Task<AuthModel> RegisterAsync(RegisterModel model)
         {
-
             if (await _userManager.FindByNameAsync(model.UserName) != null)
                 return new AuthModel { Message = "اسم المستخدم مستخدم بالفعل." };
 
@@ -83,29 +252,83 @@ namespace LAB_Buisness.Services
 
             await _userManager.AddToRoleAsync(user, Roles.User);
 
-            var token = await CreateToken(user);
+            var refreshToken = GenerateRefreshToken();
+            user.RefreshTokens ??= [];
+            user.RefreshTokens.Add(refreshToken);
+            await _userManager.UpdateAsync(user);
 
-            return new AuthModel
+            var token = await CreateToken(user);
+            var roles = await _userManager.GetRolesAsync(user);
+
+            var authModel = _mapper.Map<AuthModel>(user);
+            authModel.Token = new JwtSecurityTokenHandler().WriteToken(token);
+            authModel.Roles = [.. roles];
+            authModel.RefreshToken = refreshToken.Token;
+            authModel.RefreshTokenExpiresOn = refreshToken.ExpiresOn;
+
+            return authModel;
+        }
+
+        public async Task<OperationResult> RemoveRoleAsync(RoleModel model)
+        {
+            var user = await _userManager.FindByIdAsync(model.UserId);
+            if (user == null || !await _roleManager.RoleExistsAsync(model.RoleName))
+                return new OperationResult { Success = false, Message = "المستخدم او الدور غير موجود." };
+
+            if (!await _userManager.IsInRoleAsync(user, model.RoleName))
+                return new OperationResult { Success = false, Message = "المستخدم لا يحمل هذا الدور." };
+
+            var result = await _userManager.RemoveFromRoleAsync(user, model.RoleName);
+
+            if (result.Succeeded)
+                return new OperationResult { Success = true, Message = "تمت إزالة الدور من المستخدم بنجاح." };
+
+            return new OperationResult
             {
-                IsAuthenticated = true,
-                UserName = user.UserName!,
-                Phones = user.PhoneNumber!,
-                Token = new JwtSecurityTokenHandler().WriteToken(token),
-                Roles = [.. (await _userManager.GetRolesAsync(user))],
-                UserId = user.Id,
-                ExpiresOn = token.ValidTo
+                Success = false,
+                Message = string.Join(", ", result.Errors.Select(e => e.Description))
             };
         }
 
-
-        public Task<bool> ResetPassword(string username, string newPassword)
+        public async Task<OperationResult> ResetPasswordAsync(ResetPasswordModel model)
         {
-            throw new NotImplementedException();
+            var user = await _userManager.FindByNameAsync(model.UserName);
+            if (user == null)
+                return new OperationResult { Success = false, Message = "المستخدم غير موجود." };
+
+            var resetToken = await _userManager.GeneratePasswordResetTokenAsync(user);
+
+            var result = await _userManager.ResetPasswordAsync(user, resetToken, model.NewPassword);
+
+            if (result.Succeeded)
+                return new OperationResult { Success = true, Message = "تمت إعادة تعيين كلمة المرور بنجاح." };
+
+            return new OperationResult
+            {
+                Success = false,
+                Message = string.Join(", ", result.Errors.Select(e => e.Description))
+            };
         }
 
-        public Task<bool> UserExists(string username)
+        public async Task<OperationResult> UnlockUserAsync(string userId)
         {
-            throw new NotImplementedException();
+            var user = await _userManager.FindByIdAsync(userId);
+            if (user == null)
+                return new OperationResult { Success = false, Message = "المستخدم غير موجود." };
+
+            user.LockoutEnd = null;
+            user.LockoutEnabled = false;
+
+            var result = await _userManager.UpdateAsync(user);
+
+            if (result.Succeeded)
+                return new OperationResult { Success = true, Message = "تم فك قفل المستخدم بنجاح." };
+
+            return new OperationResult
+            {
+                Success = false,
+                Message = string.Join(", ", result.Errors.Select(e => e.Description))
+            };
         }
 
         private async Task<JwtSecurityToken> CreateToken(ApplicationUser user)
@@ -135,6 +358,19 @@ namespace LAB_Buisness.Services
                 expires: DateTime.Now.AddDays(jwtSetting.ExpirationDays),
                 signingCredentials: creds
             );
+        }
+
+        private RefreshToken GenerateRefreshToken()
+        {
+            var randomNumber = new byte[32];
+            using var rng = RandomNumberGenerator.Create();
+            rng.GetBytes(randomNumber);
+            return new RefreshToken
+            {
+                Token = Convert.ToBase64String(randomNumber),
+                ExpiresOn = DateTime.UtcNow.AddHours(12),
+                CreatesOn = DateTime.UtcNow
+            };
         }
     }
 }

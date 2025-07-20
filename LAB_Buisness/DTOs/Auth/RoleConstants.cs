@@ -1,4 +1,4 @@
-﻿namespace LAB_Buisness.Auth.Model
+﻿namespace LAB_Buisness.DTOs.Auth
 {
     public static class Roles
     {
