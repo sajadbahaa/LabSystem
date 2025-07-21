@@ -16,8 +16,8 @@ namespace LAB_Buisness.Interfaces
         IGenericRepository<Appointments, int> Appointments { get; }
         IGenericRepository<DaliyNotes, int> DaliyNotes { get;}
         IGenericRepository<Categories, short> Categories { get; }
-        IGenericRepository<DeviceAndAnalysisRelations, ushort> DeviceAndAnalysisRelations { get; }
-        IGenericRepository<Devices, ushort> Devices { get; }
+        IGenericRepository<DeviceAndAnalysisRelations, short> DeviceAndAnalysisRelations { get; }
+        IGenericRepository<Devices, short> Devices { get; }
         IGenericRepository<Doctors, short> Doctors { get; }
         IGenericRepository<People,int>People { get; }
         IGenericRepository<OrdersAnalacyces, int> OrdersAnalacyces { get; }

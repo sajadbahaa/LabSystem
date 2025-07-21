@@ -23,6 +23,8 @@ namespace LAB_DataAccess.Configurations
             builder.HasOne(d => d.Device)
                    .WithMany(d => d.DeviceAndAnalysisRelations)
                    .HasForeignKey(d => d.DeviceID);
+
+            builder.ToTable("DeviceAndAnalysisRelations");
         }
 
 
