@@ -7,7 +7,7 @@ namespace LAB_Buisness.Validators
     {
         public AnalycesDtoValidator()
         {
-            RuleFor(x => x.CategoryName)
+            RuleFor(x => x.CategoryID)
                 .NotEmpty().WithMessage("اسم القسم مطلوب.");
 
             RuleFor(x => x.AnylysisName)
@@ -28,6 +28,7 @@ namespace LAB_Buisness.Validators
 
             RuleFor(x => x.UserID)
                 .NotEmpty().WithMessage("معرف المستخدم مطلوب.");
+        
         }
     }
 

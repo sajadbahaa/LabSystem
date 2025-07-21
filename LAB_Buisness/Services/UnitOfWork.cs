@@ -16,8 +16,8 @@ namespace LAB_Buisness.Repository
         private IGenericRepository<Appointments, int>? _appointments;
         private IGenericRepository<DaliyNotes, int>? _daliyNotes;
         private IGenericRepository<Categories, short>? _departmentAnalayses;
-        private IGenericRepository<DeviceAndAnalysisRelations, ushort>? _deviceAndAnalysisRelations;
-        private IGenericRepository<Devices, ushort>? _devices;
+        private IGenericRepository<DeviceAndAnalysisRelations, short>? _deviceAndAnalysisRelations;
+        private IGenericRepository<Devices, short>? _devices;
         private IGenericRepository<Doctors, short>? _doctors;
         private IGenericRepository<OrdersAnalacyces, int>? _ordersAnalacyces;
         private IGenericRepository<Patients, int>? _patients;
@@ -47,11 +47,11 @@ namespace LAB_Buisness.Repository
         public IGenericRepository<Categories, short> Categories =>
             _departmentAnalayses ??= new GenericRepository<Categories, short>(_context);
 
-        public IGenericRepository<DeviceAndAnalysisRelations, ushort> DeviceAndAnalysisRelations =>
-            _deviceAndAnalysisRelations ??= new GenericRepository<DeviceAndAnalysisRelations, ushort>(_context);
+        public IGenericRepository<DeviceAndAnalysisRelations, short> DeviceAndAnalysisRelations =>
+            _deviceAndAnalysisRelations ??= new GenericRepository<DeviceAndAnalysisRelations, short>(_context);
 
-        public IGenericRepository<Devices, ushort> Devices =>
-            _devices ??= new GenericRepository<Devices, ushort>(_context);
+        public IGenericRepository<Devices, short> Devices =>
+            _devices ??= new GenericRepository<Devices, short>(_context);
 
         public IGenericRepository<Doctors, short> Doctors =>
             _doctors ??= new GenericRepository<Doctors, short>(_context);
@@ -82,7 +82,6 @@ namespace LAB_Buisness.Repository
 
         public IGenericRepository<Speciliazees, short> Specilaze => 
             _specilzes??=new GenericRepository<Speciliazees,short>(_context);
-
         public async Task<int> CommitAsync()
         {
             return await _context.SaveChangesAsync();

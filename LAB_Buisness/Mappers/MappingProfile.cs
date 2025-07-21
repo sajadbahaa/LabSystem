@@ -17,8 +17,16 @@ namespace LAB_Buisness.Mappers
                  && src.LockoutEnd.Value > DateTimeOffset.UtcNow))
              .ForMember(dest => dest.LastLoginDate, opt => opt.MapFrom(src => src.LastLoginDate));
 
-            CreateMap<Analyces, AnalycesDto>()
-                .ForMember(dest => dest.CategoryName, opt => opt.MapFrom(src => src.Categories.CategoryName)).ReverseMap();
+
+            CreateMap<Analyces, FindAnalycesDto>()
+                .ForMember(dest => dest.CategoryName, opt => opt.MapFrom(src => src.Categories.CategoryName));
+
+
+            CreateMap<AnalycesDto, Analyces>()
+                .ForMember(dest => dest.Categories, opt => opt.Ignore())
+                .ForMember(dest => dest.User, opt => opt.Ignore())
+                .ForMember(dest => dest.AnalyssisID, opt => opt.Ignore());
+
 
             // Category
 
@@ -121,6 +129,52 @@ namespace LAB_Buisness.Mappers
                 .ForMember(x=>x.User,opt=>opt.Ignore());
 
             CreateMap<Results, ResultsDto>().ReverseMap();
+
+
+            CreateMap<Devices, DeviesDtos>().ReverseMap()
+                .ForMember(x=>x.DeviceID,opt=>opt.Ignore());
+
+            // Device && Analyze Relations
+
+            CreateMap<AddAnalyzeDeviceRelationDtos, DeviceAndAnalysisRelations>
+                ().ReverseMap()
+            ;
+
+            CreateMap<DeviceAndAnalysisRelations, FindAnalyzeDeviceRelationDtos>
+                ().
+                ForMember(x => x.DeviceName, opt => opt.MapFrom(y => y.Device.DeviceName))
+               .ForMember(x => x.AnylysisName, opt => opt.MapFrom(y => y.Analysis.AnylysisName));
+
+            CreateMap<UpdateAnalyzeRelationDtos, Analyces>().
+                 ForMember(x => x.Categories, opt => opt.Ignore())
+                .ForMember(x => x.User, opt => opt.Ignore())
+                 ;
+
+
+            CreateMap<UpdateDeviceInfoRelationDtos, Devices>()
+                .ForMember(x => x.DeviceID, opt => opt.Ignore());
+
+            CreateMap<ReplaceDeviceIDRelationDtos, DeviceAndAnalysisRelations>()
+
+    .ForMember(x => x.Analysis, opt => opt.Ignore()).
+     ForMember(x=>x.AnalysisID, opt => opt.Ignore()).
+     ForMember(x=>x.Device,opt=>opt.Ignore()).
+    AfterMap((dto, entity) =>
+    {
+        entity.DeviceID = entity.DeviceID != dto.DeviceID ? dto.DeviceID : entity.DeviceID;
+    });
+
+
+
+
+
+
+
+
+
+
+
+
 
 
         }

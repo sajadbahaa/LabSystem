@@ -19,50 +19,38 @@ namespace LAB_Buisness.Services
             _mapper = mapper;
         }
 
-        public async Task<IEnumerable<AnalycesDto>> GetAllAsync()
+        public async Task<IEnumerable<FindAnalycesDto>> GetAllAsync()
         {
             return await _unitOfWork.Analyces.GetAllAsQueryable(true)
-              .ProjectTo<AnalycesDto>(_mapper.ConfigurationProvider).ToListAsync();
-
+              .ProjectTo<FindAnalycesDto>(_mapper.ConfigurationProvider).ToListAsync();
         }
 
-        public async Task<AnalycesDto?> GetByIdAsync(int id)
+        public async Task<FindAnalycesDto?> GetByIdAsync(int id)
         {
               return await _unitOfWork.Analyces.GetAllAsQueryable(true)
+                .Include(x=>x.Categories)
                 .Where(x => x.AnalyssisID == id)
-                .ProjectTo<AnalycesDto>(_mapper.ConfigurationProvider)
+                .ProjectTo<FindAnalycesDto>(_mapper.ConfigurationProvider)
                 .FirstOrDefaultAsync();
-            
         }
 
-        public async Task<int?> AddAsync(AnalycesDto dto)
-        {
-            bool IsNameRepeated = await ExistAsync(dto.AnylysisName!);
-
-            if (IsNameRepeated) throw new BadRequestException("الاسم موجود مسبقا");
-
+        public async Task<int?> AddAsync( AnalycesDto dto)
+        {            
             var entity = _mapper.Map<Analyces>(dto);
             await _unitOfWork.Analyces.AddAsync(entity);
             await _unitOfWork.CommitAsync();
             return entity.AnalyssisID;
         }
 
-        public async Task<bool> UpdateAsync(AnalycesDto dto)
+        public async Task<bool> UpdateAsync(AnalycesDto dto,int id)
         {
-            // التحقق من أن ID التحليل موجود
-            bool IsNameRepeated = await ExistAsync(dto.AnylysisName!);
-
-            if (IsNameRepeated) return false;
-
-
-            var existingAnalyzes = await _unitOfWork.Analyces.GetByIdAsync(dto.AnalyssisID);
+            var existingAnalyzes = await _unitOfWork.Analyces.GetByIdAsync(id);
             if (existingAnalyzes is null)
                 return false;
 
            _mapper.Map(dto, existingAnalyzes);
 
             var result = await _unitOfWork.CommitAsync();
-
             return result > 0;
         }
 
@@ -73,11 +61,8 @@ namespace LAB_Buisness.Services
         }
         public async Task<bool> DeleteAsync(int id)
         {
-            var existingAnalyzes = await _unitOfWork.Analyces.GetByIdAsync(id);
-            if (existingAnalyzes == null)
-                return false;
-
-           await _unitOfWork.Analyces.DeleteAsync(existingAnalyzes.AnalyssisID);
+            
+           await _unitOfWork.Analyces.DeleteAsync(id);
 
             int result = await _unitOfWork.CommitAsync();
 

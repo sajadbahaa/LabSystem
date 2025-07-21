@@ -26,7 +26,8 @@ namespace LAB_Buisness.Services
             services.AddScoped<DaliyNoteService>();
             services.AddScoped<AppointmentService>();
             services.AddScoped<SpecilzesService>();
-
+            services.AddScoped<DevicesService>();
+            services.AddScoped<AnalyzeDeviceRelationService>();
             
             // تسجيل AutoMapper - تسجيل كل الـ Profiles في الـ Assemblies المحملة
             services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());

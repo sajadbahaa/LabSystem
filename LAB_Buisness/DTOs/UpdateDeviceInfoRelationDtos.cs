@@ -6,8 +6,8 @@ using System.Threading.Tasks;
 
 namespace LAB_Buisness.DTOs
 {
-    public  class UpdateSpeciliazeesDtos
+    public  class UpdateDeviceInfoRelationDtos
     {
-        public string? Name { get; set; }
+    public string DeviceName { get; set; } = string.Empty;
     }
 }
