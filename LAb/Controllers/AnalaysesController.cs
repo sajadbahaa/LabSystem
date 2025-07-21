@@ -1,70 +1,71 @@
-﻿//using LAB_Buisness.DTOs;
-//using LAB_Buisness.Services;
-//using Microsoft.AspNetCore.Http;
-//using Microsoft.AspNetCore.Mvc;
+﻿using LAB_Buisness.DTOs;
+using LAB_Buisness.Services;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
 
-//namespace LAb.Controllers
-//{
-//    [Route("api/[controller]")]
-//    [ApiController]
-//    public class AnalaysesController : ControllerBase
-//    {
-//        private readonly AnalycesService _analyseService;
+namespace LAb.Controllers
+{
+    [Route("api/[controller]")]
+    [ApiController]
+    public class AnalaysesController : ControllerBase
+    {
+        private readonly AnalycesService _analyseService;
 
-//        public AnalaysesController(AnalycesService analyseService)
-//        {
-//            _analyseService = analyseService;
-//        }
+        public AnalaysesController(AnalycesService analyseService)
+        {
+            _analyseService = analyseService;
+        }
 
-//        [HttpGet("GetAll")]
-//        public async Task<IActionResult> GetAll()
-//        {
-//            var doctors = await _analyseService.GetAllAsync();
-//            return  doctors.Count()>0 ? Ok(doctors) : NotFound("No analyses found");
-//        }
+        [HttpGet("GetAll")]
+        public async Task<IActionResult> GetAll()
+        {
+            var doctors = await _analyseService.GetAllAsync();
+            return doctors.Count() > 0 ? Ok(doctors) : NotFound("No analyses found");
+        }
 
-//        [HttpGet("GetById/{PersonID}")]
-//        public async Task<IActionResult> GetById(int PersonID)
-//        {
-//            var analyse = await _analyseService.GetByIdAsync(PersonID);
-//            if (analyse == null)
-//                return BadRequest("Analayse Not Found!");
+        [HttpGet("GetById/{id}")]
+        public async Task<IActionResult> GetById(int id)
+        {
+            var analyse = await _analyseService.GetByIdAsync(id);
+            if (analyse == null)
+                return BadRequest("Analayse Not Found!");
 
-//            return Ok(analyse);
-//        }
+            return Ok(analyse);
+        }
 
-//        [HttpPost("AddOne")]
-//        public async Task<IActionResult> AddNewOne([FromBody] AddAnalycesDto dto)
-//        {
-            
-//            int ? NewID = await _analyseService.AddAsync(dto);
+        [HttpPost("AddOne")]
+        public async Task<IActionResult> AddNewOne([FromBody] AnalycesDto dto)
+        
+        {
 
-//            if (NewID ==null)
-//                return BadRequest("Failed to add Analayse / Aanlyse Name Repeated");
+            int? NewID = await _analyseService.AddAsync(dto);
 
-//            return Ok(new { AnalyseID = NewID });
-//        }
+            if (NewID == null)
+                return BadRequest("Failed to add Analayse / Aanlyse Name Repeated");
 
-//        [HttpPut("Update/{id}")]
-//        public async Task<IActionResult> Update([FromBody] UpdateAnalycesDto dto,int id)
-//        {
-//          bool isUpdated = await _analyseService.UpdateAsync(dto,id);
+            return Ok(new { AnalyseID = NewID });
+        }
 
-//            if (!isUpdated)
-//                return NotFound("Failled Update Analyse ");
+        [HttpPut("Update/{id}")]
+        public async Task<IActionResult> Update([FromBody] AnalycesDto dto, int id)
+        {
+            bool isUpdated = await _analyseService.UpdateAsync(dto, id);
 
-//            return Ok("Analyse updated successfully");
-//        }
+            if (!isUpdated)
+                return NotFound("Failled Update Analyse ");
 
-//        [HttpDelete("Delete/{id}")]
-//        public async Task<IActionResult> Delete(short id)
-//        {
-//            bool isDeleted = await _analyseService.DeleteAsync(id);
+            return Ok("Analyse updated successfully");
+        }
 
-//            if (!isDeleted)
-//                return NotFound("Analayse not found");
+        [HttpDelete("Delete/{id}")]
+        public async Task<IActionResult> Delete(int id)
+        {
+            bool isDeleted = await _analyseService.DeleteAsync(id);
 
-//            return Ok("Analayse deleted successfully");
-//        }
-//    }
-//}
+            if (!isDeleted)
+                return NotFound("Analayse not found");
+
+            return Ok("Analayse deleted successfully");
+        }
+    }
+}
