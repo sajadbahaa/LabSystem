@@ -13,7 +13,7 @@ namespace LAB_DataAccess.Configurations
             builder.HasKey(k => k.PersonID);
 
 
-            // علاقة One-to-Many مع Orders
+            // علاقة One-to-Many مع Order
             builder.Property(x => x.Name).HasColumnType("nvarchar")
                   .HasMaxLength(50).IsRequired();
             builder.Property(x => x.Age).HasColumnType("tinyint").IsRequired(false);

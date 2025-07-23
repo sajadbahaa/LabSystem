@@ -17,6 +17,7 @@
 
         public ICollection<DeviceAndAnalysisRelations>? DeviceAndAnalysisRelations { get; set; } = new List<DeviceAndAnalysisRelations>() ;
         public SubOrderAnalycesPatients ?SubOrderAnalycesPatient { get; set; }
-    
+
+        public AnalycesPatients AnalycesPatients { get; set; } = null!;
     }
 }

@@ -19,9 +19,11 @@ namespace LAB_DataAccess.Configurations
                    .WithOne(r => r.subOrdesrAnalycesResult)
                    .HasForeignKey<SubOrdesrAnalycesResults>(s => s.ResultAnalyceID);
 
+
             builder.HasOne(s => s.SubOrderAnalycesPatients)
                    .WithOne(sp => sp.subOrdesrAnalycesResult)
                    .HasForeignKey<SubOrdesrAnalycesResults>(s => s.SubOrderAnalycePatientID);
+
         }
 
 

@@ -9,18 +9,29 @@ using System.Threading.Tasks;
 
 namespace LAB_DataAccess.Configurations
 {
-    internal class SubOrderAnalyzePatientConfigurations : IEntityTypeConfiguration<SubOrderAnalycesPatients>
+    public  class SubOrderAnalyzePatientConfigurations : IEntityTypeConfiguration<SubOrderAnalycesPatients>
     {
         public void Configure(EntityTypeBuilder<SubOrderAnalycesPatients> builder)
         {
             builder.HasKey(k => k.SubOrderAnalycePatientID);
-            builder.HasOne(r => r.subOrdesrAnalycesResult)
-                   .WithOne(s => s.SubOrderAnalycesPatients)
-                   .HasForeignKey<SubOrdesrAnalycesResults>(s => s.SubOrderAnalycePatientID);
+            //builder.HasOne(r => r.subOrdesrAnalycesResult)
+            //       .WithOne(s => s.SubOrderAnalycesPatients)
+            //       .HasForeignKey<SubOrdesrAnalycesResults>(s => s.SubOrderAnalycePatientID);
 
-            builder.HasOne(builder => builder.Orders)
+          
+            
+            builder.HasOne(builder => builder.Order)
                 .WithMany(builder => builder.SubOrderAnalycesPatients)
                 .HasForeignKey(k => k.OrderID);
+
+            builder.HasOne(a => a.AnalycesPatients)
+                .WithOne(s => s.SubOrderAnalycesPatient)
+                .HasForeignKey<SubOrderAnalycesPatients>(i => i.PatientAnaliseID);
+
+            builder.ToTable("SubOrderAnalycesPatients");
+
+
+
         }
 
 

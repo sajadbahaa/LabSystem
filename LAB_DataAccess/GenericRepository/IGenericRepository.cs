@@ -73,6 +73,9 @@ namespace LAB_DataAccess.GenericRepository
         /// </summary>
         Task<int> CountAsync(Expression<Func<TEntity, bool>>? predicate = null);
         IQueryable<TEntity> GetAllAsQueryable(bool asNoTracking = false);
+
+        void RemoveRange(IEnumerable<TEntity> entities);
+
     }
 
 }

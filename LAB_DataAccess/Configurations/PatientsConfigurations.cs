@@ -25,7 +25,7 @@ namespace LAB_DataAccess.Configurations
                 .HasForeignKey<Patients>(x => x.PersonID).IsRequired();
 
 
-            // علاقة One-to-Many مع Orders
+            // علاقة One-to-Many مع Order
             builder.HasMany(d => d.OrdersAnalacyces)
                    .WithOne(o => o.Patient)
                    .HasForeignKey(o => o.PatientID)
