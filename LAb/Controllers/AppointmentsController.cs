@@ -40,7 +40,7 @@
 //        [HttpPost("Add")]
 //        public async Task<IActionResult> Add([FromBody] AddAppointmentDto appointmentDto)
 //        {
-//            var result = await _appointmentService.AddAsync(appointmentDto);
+//            var result = await _appointmentService.AddResultListAsync(appointmentDto);
 //            if (result > 0)
 //            {
 //                return Ok(new { AppointmentId = result });
@@ -52,7 +52,7 @@
 //        public async Task<IActionResult> Update([FromBody] UpdateAppointmentDto appointmentDto,int id)
 //        {
             
-//            bool result = await _appointmentService.UpdateAsync(appointmentDto,id);
+//            bool result = await _appointmentService.UpdateAnalzeForAnalyzePatientAsync(appointmentDto,id);
 
 //            if (result)
 //            {
@@ -64,7 +64,7 @@
 //        [HttpDelete("Delete{id}")]
 //        public async Task<IActionResult> Delete(int id)
 //        {
-//            bool result = await _appointmentService.DeleteAsync(id);
+//            bool result = await _appointmentService.DeleteAnalyzePatientAsync(id);
 //            if (result)
 //            {
 //                return Ok("Appointment deleted successfully.");
