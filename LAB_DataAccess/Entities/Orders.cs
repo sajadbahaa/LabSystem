@@ -15,9 +15,13 @@
         public string? UserID { get; set; }
         public ApplicationUser? User { get; set; }
 
-        public string? Notes { get; set; }
+        public string? note { get; set; }
 
         public Appointments? Appointments { get; set; }
-        public ICollection<SubOrderAnalycesPatients>? SubOrderAnalycesPatients { get; set; }
+        
+        public byte OrderStatus { get; set; }
+
+        public ICollection<SubOrderAnalycesPatients> SubOrderAnalycesPatients { get; set; }
+        
     }
 }

@@ -14,8 +14,14 @@ internal class SubOrdesrAnalycesResultsConfigurations:   IEntityTypeConfiguratio
                .WithOne(r => r.SubOrdesrAnalycesResult)
                .HasForeignKey<SubOrdesrAnalycesResults>(s => s.ResultAnalyceID);
 
-        builder.HasOne(s => s.SubOrderAnalycesPatients)
-               .WithOne(sp => sp.subOrdesrAnalycesResult)
-               .HasForeignKey<SubOrdesrAnalycesResults>(s => s.SubOrderAnalycePatientID);
+
+            builder.HasOne(s => s.SubOrderAnalycesPatients)
+                   .WithOne(sp => sp.subOrdesrAnalycesResult)
+                   .HasForeignKey<SubOrdesrAnalycesResults>(s => s.SubOrderAnalycePatientID);
+
+        }
+
+
+
     }
 }

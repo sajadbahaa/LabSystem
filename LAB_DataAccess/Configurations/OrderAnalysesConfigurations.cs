@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 namespace LAB_DataAccess.Configurations
 {
 
-    class OrderAnalysesConfigurations : IEntityTypeConfiguration<Orders>
+  public  class OrderAnalysesConfigurations : IEntityTypeConfiguration<OrdersAnalacyces>
     {
         public void Configure(EntityTypeBuilder<Orders> builder)
         {
@@ -26,6 +26,13 @@ namespace LAB_DataAccess.Configurations
                      .WithMany(d => d.ordersAnalacyces)
                      .HasForeignKey(o => o.DoctorID); // جعل المفتاح الأجنبي اختياري
 
+
+            builder.HasOne(u => u.User)
+                .WithMany(o => o.Orders)
+                .HasForeignKey(x => x.UserID);
+
+            builder.ToTable("OrdersAnalacyces");
+        
         }
 
     }

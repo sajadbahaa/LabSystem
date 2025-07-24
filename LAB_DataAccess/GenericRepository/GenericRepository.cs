@@ -46,6 +46,12 @@ namespace LAB_DataAccess.GenericRepository
             return await _dbSet.CountAsync();
         }
 
+        public void RemoveRange(IEnumerable<TEntity> entities)
+        {
+            _dbSet.RemoveRange(entities);
+        }
+
+
         /// <summary>
         /// Delete by primary key.
         /// </summary>

@@ -21,9 +21,9 @@ namespace LAB_DataAccess.Configurations
                    .WithMany(c => c.Analyces)
                    .HasForeignKey(a => a.CategoryID);
 
-            builder.HasOne(a => a.SubOrderAnalycesPatient)
-                    .WithOne(a => a.Analyce)
-                    .HasForeignKey<SubOrderAnalycesPatients>(a => a.AnalyceID);
+            //builder.HasOne(a => a.SubOrderAnalycesPatient)
+            //        .WithOne(a => a.Analyce)
+            //        .HasForeignKey<SubOrderAnalycesPatients>(a => a.AnalyceID);
 
             builder.HasMany(a => a.DeviceAndAnalysisRelations)
                    .WithOne(d => d.Analysis)

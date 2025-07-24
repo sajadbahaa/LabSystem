@@ -8,9 +8,9 @@ namespace LAB_DataAccess.Entities
         public int AnaliyseID { get; set; }
         public Analyces Analyces { get; set; } = null!;
 
-        public SubOrderAnalycesPatients ? SubOrderAnalycesPatient { get; set; } 
+        public SubOrderAnalycesPatients ? SubOrderAnalycesPatient { get; set; }
 
-        public bool IsComplete { get; set; }
+        public bool IsComplete { get; set; } = false;
 
     }
 }

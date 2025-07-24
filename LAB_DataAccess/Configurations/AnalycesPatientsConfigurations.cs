@@ -9,15 +9,17 @@ using System.Threading.Tasks;
 
 namespace LAB_DataAccess.Configurations
 {
-    internal class AnalycesPatientsConfigurations : IEntityTypeConfiguration<AnalycesPatients>
+    public  class AnalycesPatientsConfigurations : IEntityTypeConfiguration<AnalycesPatients>
     {
         public void Configure(EntityTypeBuilder<AnalycesPatients> builder)
         {
             builder.HasKey(k => k.AnylisePatientID);
 
-            builder.HasOne(a => a.SubOrderAnalycesPatient)
-                   .WithOne(a => a.AnalycesPatients)
-                   .HasForeignKey<SubOrderAnalycesPatients>(a => a.PatientAnaliseID);
+            builder.HasOne(x => x.Analyces)
+                .WithOne(a => a.AnalycesPatients)
+                .HasForeignKey<AnalycesPatients>(x => x.AnaliyseID);
+            builder.ToTable("AnalycesPatients");
+
         }
 
     }
