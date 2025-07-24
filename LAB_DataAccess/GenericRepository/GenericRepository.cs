@@ -1,4 +1,5 @@
 ﻿using LAB_DataAccess.Data;
+using LAB_DataAccess.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using System.Linq.Expressions;
@@ -197,5 +198,10 @@ namespace LAB_DataAccess.GenericRepository
             return await _dbSet.FirstOrDefaultAsync(predicate);
         }
 
+        public Task RemoveRange(IEnumerable<TEntity> entities)
+        {
+            _dbSet.RemoveRange(entities);
+            return Task.CompletedTask;
+        }
     }
 }

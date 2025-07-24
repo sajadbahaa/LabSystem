@@ -2,100 +2,65 @@
 using LAB_Buisness.DTOs;
 using LAB_Buisness.Interfaces;
 using LAB_DataAccess.Entities;
-using System;
-using System.Collections.Generic;
-using System.Formats.Asn1;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
-namespace LAB_Buisness.Services
+namespace LAB_Buisness.Services;
+
+public class CategoriesService
 {
-    public class CategoriesService
+    private readonly IUnitOfWork _unitOfWork;
+    private readonly IMapper _mapper;
+
+    public CategoriesService(IUnitOfWork unitOfWork, IMapper mapper)
     {
-        private readonly IUnitOfWork _unitOfWork;
-        private readonly IMapper _mapper;
+        _unitOfWork = unitOfWork ?? throw new ArgumentNullException(nameof(unitOfWork));
+        _mapper = mapper ?? throw new ArgumentNullException(nameof(mapper));
+    }
 
-        public CategoriesService(IUnitOfWork unitOfWork, IMapper mapper)
-        {
-            _unitOfWork = unitOfWork ?? throw new ArgumentNullException(nameof(unitOfWork));
-            _mapper = mapper ?? throw new ArgumentNullException(nameof(mapper));
-        }
+    public async Task<IEnumerable<CategoriesDtos>> GetAllAsync()
+    {
+        var CategoriesEntities = await _unitOfWork.Categories.GetAllAsync();
+        return _mapper.Map<IEnumerable<CategoriesDtos>>(CategoriesEntities);
+    }
 
-        public async Task<IEnumerable<CategoriesDtos>> GetAllAsync()
-        {
+    public async Task<CategoriesDtos?> GetByIdAsync(short id)
+    {
+        var CategoryEntity = await _unitOfWork.Categories.GetByIdAsync(id);
+        return CategoryEntity==null?null: _mapper.Map<CategoriesDtos>(CategoryEntity);
+    }
 
-            var CategoriesEntities = await _unitOfWork.Categories.GetAllAsync();
+    public async Task<short?> AddAsync(CategoriesDtos dto)
+    {
+        var entity = _mapper.Map<Categories>(dto);
 
-            // تحويل الكيانات إلى DTOs باستخدام AutoMapper
-            var categoriesDtos = _mapper.Map<IEnumerable<CategoriesDtos>>(CategoriesEntities);
+        await _unitOfWork.Categories.AddAsync(entity);
+        await _unitOfWork.CommitAsync();
 
-            return categoriesDtos;
-        }
+        return entity.CategoryID;
+    }
 
-        public async Task<CategoriesDtos?> GetByIdAsync(short id)
-        {
-            var CategoryEntity = await _unitOfWork.Categories.GetByIdAsync(id);
-            if (CategoryEntity == null)
-                return null;
+    public async Task<bool> UpdateAsync(CategoriesDtos dto, short id)
+    {
+        var existingEntity = await _unitOfWork.Categories.GetByIdAsync(id);
 
-            return CategoryEntity==null?null: _mapper.Map<CategoriesDtos>(CategoryEntity);
-        }
+        if (existingEntity == null) return false;
+        _mapper.Map(dto, existingEntity);
 
-        public async Task<short?> AddAsync(CategoriesDtos dto)
-        {
-            try
-            {
-                var entity = _mapper.Map<Categories>(dto);
+        await _unitOfWork.Categories.UpdateAsync(existingEntity);
+        return await _unitOfWork.CommitAsync() > 0;
+    }
 
-                await _unitOfWork.Categories.AddAsync(entity);
-                await _unitOfWork.CommitAsync();
+    public async Task<bool> DeleteAsync(short id)
+    {
+        if (id <= 0)
+            return false;
 
-                return entity.CategoryID;
-            }
-            catch
-            {
-                return null;
-            }
+         await _unitOfWork.Categories.DeleteAsync(id);
+        return await _unitOfWork.CommitAsync()>0;
+    }
 
-        }
-
-        public async Task<bool> UpdateAsync(CategoriesDtos dto,short id)
-        {
-            try
-            {
-                var existingEntity = await _unitOfWork.Categories.GetByIdAsync(id);
-
-                if (existingEntity == null) return false;
-                _mapper.Map(dto, existingEntity);
-
-                await _unitOfWork.Categories.UpdateAsync(existingEntity);
-                await _unitOfWork.CommitAsync();
-
-                return true;
-            }
-            catch
-            {
-                return false;
-            }
- 
-            
-        }
-
-        public async Task<bool> DeleteAsync(short id)
-        {
-            if (id <= 0)
-                return false;
-
-             await _unitOfWork.Categories.DeleteAsync(id);
-            return await _unitOfWork.CommitAsync()>0;
-        }
-
-        //public async Task<bool> ExistAsync(string name)
-        //{
-        //    var o = await _unitOfWork.Categories.FindAsync(c => c.CategoryName == name);
-        //    return o != null;
-        //}
-
+    public async Task<bool> ExistAsync(string name)
+    {
+        var o = await _unitOfWork.Categories.FindAsync(c => c.CategoryName == name);
+        return o != null;
     }
 }

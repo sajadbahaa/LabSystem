@@ -19,7 +19,7 @@ namespace LAB_Buisness.Repository
         private IGenericRepository<DeviceAndAnalysisRelations, short>? _deviceAndAnalysisRelations;
         private IGenericRepository<Devices, short>? _devices;
         private IGenericRepository<Doctors, short>? _doctors;
-        private IGenericRepository<OrdersAnalacyces, int>? _ordersAnalacyces;
+        private IGenericRepository<Orders, int>? _ordersAnalacyces;
         private IGenericRepository<Patients, int>? _patients;
         private IGenericRepository<Results, int>? _results;
         private IGenericRepository<Senders, short>? _senders;
@@ -27,13 +27,14 @@ namespace LAB_Buisness.Repository
         private IGenericRepository<SubOrdesrAnalycesResults, int>? _subOrdesrAnalycesResults;
         private IGenericRepository<People, int>? _People;
         private IGenericRepository<Speciliazees, short>? _specilzes;
-
+        private IGenericRepository<ActivityLogs, int>? _ActivityLogs;
         public UnitOfWork(ApplicationDbContext context)
         {
             _context = context;
         }
+        public IGenericRepository<ActivityLogs, int> ActivityLogs =>
+            _ActivityLogs ??= new GenericRepository<ActivityLogs,int>(_context);
 
-      
         public IGenericRepository<AnalycesPatients, int> AnalycesPatients =>
             _analycesPatients ??= new GenericRepository<AnalycesPatients, int>(_context);
 
@@ -56,8 +57,8 @@ namespace LAB_Buisness.Repository
         public IGenericRepository<Doctors, short> Doctors =>
             _doctors ??= new GenericRepository<Doctors, short>(_context);
 
-        public IGenericRepository<OrdersAnalacyces, int> OrdersAnalacyces =>
-            _ordersAnalacyces ??= new GenericRepository<OrdersAnalacyces, int>(_context);
+        public IGenericRepository<Orders, int> OrdersAnalacyces =>
+            _ordersAnalacyces ??= new GenericRepository<Orders, int>(_context);
 
         public IGenericRepository<Patients, int> Patients =>
             _patients ??= new GenericRepository<Patients, int>(_context);
@@ -82,6 +83,7 @@ namespace LAB_Buisness.Repository
 
         public IGenericRepository<Speciliazees, short> Specilaze => 
             _specilzes??=new GenericRepository<Speciliazees,short>(_context);
+
         public async Task<int> CommitAsync()
         {
             return await _context.SaveChangesAsync();

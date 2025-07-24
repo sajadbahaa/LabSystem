@@ -39,9 +39,9 @@ namespace LAb.Controllers
         }
 
         [HttpPost("Add")]
-        public async Task<IActionResult> AddDevice([FromBody] DeviesDtos deviceDto)
+        public async Task<IActionResult> AddDevice([FromBody] DeviesDto deviceDto)
         {
-            int ?  result = await _devicesService.AddAsync(deviceDto);
+            int? result = await _devicesService.AddAsync(deviceDto);
             if (result > 0)
             {
                 return Ok(new { id = result });
@@ -50,18 +50,28 @@ namespace LAb.Controllers
         }
 
         [HttpPut("Update/{id}")]
-        public async Task<IActionResult> UpdateDevice([FromBody] DeviesDtos deviceDto,short id)
+        public async Task<IActionResult> UpdateDevice([FromBody] DeviesDto deviceDto, short id)
         {
-            bool result = await _devicesService.UpdateAsync(deviceDto,id);
-            return !result ? NotFound("Failled Updated"): Ok("Device updated successfully.");
+            bool result = await _devicesService.UpdateAsync(deviceDto, id);
+            return !result ? NotFound("Failled Updated") : Ok("Device updated successfully.");
         }
 
         [HttpDelete("Delete{id}")]
         public async Task<IActionResult> DeleteDevice(short id)
         {
             bool result = await _devicesService.DeleteAsync(id);
-            return !result ? NotFound("Device not delete."):Ok("Device deleted successfully.");
+            return !result ? NotFound("Device not delete.") : Ok("Device deleted successfully.");
         }
 
+        [HttpGet("GetByName{name}")]
+        public async Task<IActionResult> GetDeviceByName(string name)
+        {
+            var device = await _devicesService.GetByNameAsync(name);
+            if (device == null)
+            {
+                return NotFound("Device not Found!");
+            }
+            return Ok(device);
+        }
     }
 }

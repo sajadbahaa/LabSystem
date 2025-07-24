@@ -1,6 +1,6 @@
 ﻿namespace LAB_DataAccess.Entities
 {
-    public class OrdersAnalacyces
+    public class Orders
     {
         public int OrderID { get; set; }
 
@@ -18,8 +18,6 @@
         public string? Notes { get; set; }
 
         public Appointments? Appointments { get; set; }
-        
         public ICollection<SubOrderAnalycesPatients>? SubOrderAnalycesPatients { get; set; }
-        
     }
 }

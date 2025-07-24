@@ -16,7 +16,7 @@
         public short SpecialzeID { get; set; }
         //SpecialzeID
 
-        public ICollection<OrdersAnalacyces>? ordersAnalacyces { get; set; }
+        public ICollection<Orders>? ordersAnalacyces { get; set; }
         
         public Speciliazees? speciliaze { get; set; }
         public People? Person { get; set; }

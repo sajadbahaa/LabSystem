@@ -37,7 +37,6 @@ public class ExceptionMiddleware
                 ExpectationFailedException => (int)HttpStatusCode.ExpectationFailed,
                 RequestTimeoutException => (int)HttpStatusCode.RequestTimeout,
                 InternalServerErrorException => (int)HttpStatusCode.InternalServerError,
-
                 _ => (int)HttpStatusCode.InternalServerError,
             };
             context.Response.StatusCode = statusCode;
@@ -46,17 +45,14 @@ public class ExceptionMiddleware
             {
                 StatusCode = statusCode,
                 Message = (statusCode == 500 && !_env.IsDevelopment())
-                 ? "حدث خطأ غير متوقع. الرجاء المحاولة لاحقًا."
-                 : ex.Message,
+                    ? "حدث خطأ غير متوقع. الرجاء المحاولة لاحقًا."
+                    : ex.Message,
                 Error = ex.GetType().Name,
-                Details = _env.IsDevelopment() ? ex.StackTrace : null,
                 Path = _env.IsDevelopment() ? context.Request.Path : null
             };
-
 
             var options = new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.CamelCase };
             await context.Response.WriteAsync(JsonSerializer.Serialize(errorResponse, options));
         }
     }
-
 }

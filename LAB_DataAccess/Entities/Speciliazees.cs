@@ -7,6 +7,5 @@ namespace LAB_DataAccess.Entities
         public string Name { get; set; } = null!;
 
         public ICollection<Doctors> Doctors { get; set; } = new List<Doctors>();
-
     }
 }

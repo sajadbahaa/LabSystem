@@ -6,7 +6,7 @@ namespace LAB_DataAccess.Entities
         public int AppoitmentID { get; set; }
 
         public int OrderID { get; set; }
-        public OrdersAnalacyces Order { get; set; } = null!;
+        public Orders Order { get; set; } = null!;
 
         public DateTime StartTime { get; set; }
         public DateTime EndTime { get; set; }

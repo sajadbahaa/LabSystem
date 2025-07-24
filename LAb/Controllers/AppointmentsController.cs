@@ -35,7 +35,7 @@
 //                return NotFound($"Appointment with ID {id} not found.");
 //            }
 //            return Ok(appointment);
-//        }
+//        //
 
 //        [HttpPost("Add")]
 //        public async Task<IActionResult> Add([FromBody] AddAppointmentDto appointmentDto)
@@ -49,10 +49,10 @@
 //        }
 
 //        [HttpPut("Update/{id}")]
-//        public async Task<IActionResult> Update([FromBody] UpdateAppointmentDto appointmentDto,int id)
+//        public async Task<IActionResult> Update([FromBody] UpdateAppointmentDto appointmentDto, int id)
 //        {
-            
-//            bool result = await _appointmentService.UpdateAsync(appointmentDto,id);
+
+//            bool result = await _appointmentService.UpdateAsync(appointmentDto, id);
 
 //            if (result)
 //            {

@@ -36,7 +36,6 @@ namespace LAb.Controllers
         [HttpPost("AddOne")]
         public async Task<IActionResult> AddNewOne([FromBody] ResultsDto dto)
         {
-
             int NewID = await _resultService.AddAsync(dto);
 
             if (NewID <= 0)

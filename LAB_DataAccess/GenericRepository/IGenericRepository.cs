@@ -1,4 +1,5 @@
 ﻿
+using LAB_DataAccess.Entities;
 using Microsoft.Extensions.Configuration;
 using System.Linq.Expressions;
 
@@ -24,6 +25,8 @@ namespace LAB_DataAccess.GenericRepository
         /// Add entity.
         /// </summary>
         Task<TEntity> AddAsync(TEntity entity);
+
+        Task RemoveRange(IEnumerable<TEntity> entities);
 
         /// <summary>
         /// Add multiple entities.
@@ -73,6 +76,7 @@ namespace LAB_DataAccess.GenericRepository
         /// </summary>
         Task<int> CountAsync(Expression<Func<TEntity, bool>>? predicate = null);
         IQueryable<TEntity> GetAllAsQueryable(bool asNoTracking = false);
+        Task<TEntity?> FirstOrDefaultAsync(Expression<Func<TEntity, bool>> predicate);
     }
 
 }

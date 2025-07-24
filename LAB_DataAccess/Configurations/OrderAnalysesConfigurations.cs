@@ -10,9 +10,9 @@ using System.Threading.Tasks;
 namespace LAB_DataAccess.Configurations
 {
 
-    class OrderAnalysesConfigurations : IEntityTypeConfiguration<OrdersAnalacyces>
+    class OrderAnalysesConfigurations : IEntityTypeConfiguration<Orders>
     {
-        public void Configure(EntityTypeBuilder<OrdersAnalacyces> builder)
+        public void Configure(EntityTypeBuilder<Orders> builder)
         {
             builder.HasKey(k => k.OrderID);
 

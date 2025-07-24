@@ -13,6 +13,6 @@
         public ApplicationUser? User { get; set; }
 
         public People Person { get; set; } = null!;
-        public ICollection<OrdersAnalacyces> ?OrdersAnalacyces { get; set; }
+        public ICollection<Orders> ?OrdersAnalacyces { get; set; }
     }
 }

@@ -1,5 +1,4 @@
 ﻿using LAB_Buisness.DTOs;
-using LAB_Buisness.Services;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
@@ -35,9 +34,7 @@ namespace LAb.Controllers
 
         [HttpPost("AddOne")]
         public async Task<IActionResult> AddNewOne([FromBody] AnalycesDto dto)
-        
         {
-
             int? NewID = await _analyseService.AddAsync(dto);
 
             if (NewID == null)
@@ -46,10 +43,10 @@ namespace LAb.Controllers
             return Ok(new { AnalyseID = NewID });
         }
 
-        [HttpPut("Update/{id}")]
-        public async Task<IActionResult> Update([FromBody] AnalycesDto dto, int id)
+        [HttpPut("Update")]
+        public async Task<IActionResult> Update([FromBody] AnalycesDto dto)
         {
-            bool isUpdated = await _analyseService.UpdateAsync(dto, id);
+            bool isUpdated = await _analyseService.UpdateAsync(dto);
 
             if (!isUpdated)
                 return NotFound("Failled Update Analyse ");
@@ -66,6 +63,40 @@ namespace LAb.Controllers
                 return NotFound("Analayse not found");
 
             return Ok("Analayse deleted successfully");
+        }
+
+        [HttpGet("GetByName/{name}")]
+        public async Task<IActionResult> GetByName(string name)
+        {
+            var analyse = await _analyseService.FindByNameAsync(name);
+            if (analyse == null)
+                return NotFound("Analayse not found");
+            return Ok(analyse);
+        }
+
+        [HttpGet("GetByCategory/{categoryId}")]
+        public async Task<IActionResult> GetByCategoryId(short categoryId)
+        {
+            var analyses = await _analyseService.GetByCategoryAsync(categoryId);
+            if (analyses is null || !analyses.Any())
+                return NotFound("No analyses found for this device");
+            return Ok(analyses);
+        }
+
+        [HttpGet("Exist/{name}")]
+        public async Task<IActionResult> Exist(string name)
+        {
+            bool exists = await _analyseService.ExistAsync(name);
+            return Ok(exists);
+        }
+
+        [HttpGet("GetByDeviceId/{deviceId}")]
+        public async Task<IActionResult> GetByDeviceId(short deviceId)
+        {
+            var analyses = await _analyseService.GetByDeviceAsync(deviceId);
+            if (analyses is null || !analyses.Any())
+                return NotFound("No analyses found for this device");
+            return Ok(analyses);
         }
     }
 }
