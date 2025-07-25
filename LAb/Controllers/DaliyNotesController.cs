@@ -20,7 +20,7 @@ namespace LAb.Controllers
         public async Task<IActionResult> GetAll()
         {
             var result = await _daliyNoteService.GetAllAsync();
-            return result.Count()==0? NotFound("No daily notes found."): Ok(result);
+            return Ok(result);
         }
 
         [HttpGet("GetById/{id}")]
@@ -46,9 +46,9 @@ namespace LAb.Controllers
         [HttpPut("Update")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> Update([FromBody] DaliyNoteDto dto, int id)
+        public async Task<IActionResult> Update([FromBody] DaliyNoteDto dto)
         {
-            bool isUpdated = await _daliyNoteService.UpdateAsync(dto, id);
+            bool isUpdated = await _daliyNoteService.UpdateAsync(dto);
             return !isUpdated ? NotFound("Daily note not found"): Ok("Daily note updated successfully");
         }
 

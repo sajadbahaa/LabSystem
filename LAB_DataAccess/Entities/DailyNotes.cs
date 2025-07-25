@@ -1,6 +1,6 @@
 ﻿namespace LAB_DataAccess.Entities
 {
-    public class DaliyNotes
+    public class DailyNotes
     {
         public int DaliyNoteID { get; set; }
         public string Title { get; set; } = string.Empty;

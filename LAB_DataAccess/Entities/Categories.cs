@@ -5,6 +5,6 @@ namespace LAB_DataAccess.Entities
     {
         public short CategoryID { get; set; }
         public string? CategoryName { get; set; }
-        public ICollection<Analyces>? Analyces { get; set; } 
+        public ICollection<Analyces>? Analyces { get; set; }
     }
 }

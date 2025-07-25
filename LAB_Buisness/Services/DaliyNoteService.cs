@@ -23,54 +23,32 @@ namespace LAB_Buisness.Services
         }
         public async Task<DaliyNoteDto?> GetByIdAsync(int id)
         {
-            var qu = _unitOfWork.DaliyNotes.GetAllAsQueryable();
-            return await qu
+            return await _unitOfWork.DaliyNotes.GetAllAsQueryable(true)
                 .Where(x => x.DaliyNoteID == id)
                 .ProjectTo<DaliyNoteDto>(_mapper.ConfigurationProvider)
                 .FirstOrDefaultAsync();
         }
-        public async Task<int ?> AddOneAsync(DaliyNoteDto dto)
+        public async Task<int?> AddOneAsync(DaliyNoteDto dto)
         {
-            try
-            {
-                var daliyNote = _mapper.Map<DaliyNotes>(dto);
-                await _unitOfWork.DaliyNotes.AddAsync(daliyNote);
-                await _unitOfWork.CommitAsync();
-                return daliyNote.DaliyNoteID;
-            }
-            catch
-            {
-                return null;
-            }
-
+            var daliyNote = _mapper.Map<DailyNotes>(dto);
+            await _unitOfWork.DaliyNotes.AddAsync(daliyNote);
+            await _unitOfWork.CommitAsync();
+            return daliyNote.DaliyNoteID;
         }
 
-        public async Task<bool> UpdateAsync(DaliyNoteDto dto, int Id)
+        public async Task<bool> UpdateAsync(DaliyNoteDto dto)
         {
-            try
-            {
-                var existingDaliyNote = await _unitOfWork.DaliyNotes
-               .FindAsync(d => d.DaliyNoteID == Id);
-
-                if (existingDaliyNote == null)
-                    return false;
-
-                _mapper.Map(dto, existingDaliyNote);
-
-                await _unitOfWork.DaliyNotes.UpdateAsync(existingDaliyNote);
-                await _unitOfWork.CommitAsync();
-
-                return true;
-
-            }
-            catch
-            {
+          var existingDaliyNote = await _unitOfWork.DaliyNotes.GetByIdAsync(dto.DaliyNoteID);
+            if (existingDaliyNote == null)
                 return false;
-            }
+
+            _mapper.Map(dto, existingDaliyNote);
+
+            return await _unitOfWork.CommitAsync() > 0;
         }
+
         public async Task<bool> DeleteAsync(int id)
         {
-
             if (id<=0)
                 return false;
 
@@ -79,5 +57,4 @@ namespace LAB_Buisness.Services
             return await _unitOfWork.CommitAsync() > 0;
         }
     }
-
 }

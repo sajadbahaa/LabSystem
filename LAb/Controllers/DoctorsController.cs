@@ -27,7 +27,7 @@ namespace LAb.Controllers
         public async Task<IActionResult> GetById(int Id)
         {
             var doctor = await _doctorsService.GetByIdAsync(Id);
-            return  Ok(doctor);
+            return doctor != null ? Ok(doctor) : NotFound("Doctor not Found!");
         }
 
         [HttpPost("AddOne")]
