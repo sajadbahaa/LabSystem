@@ -16,6 +16,7 @@ namespace LAb.Controllers
             _devicesService = devicesService;
         }
 
+        
         [HttpGet("GetAll")]
         public async Task<IActionResult> GetDevices()
         {
