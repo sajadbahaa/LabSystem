@@ -30,12 +30,11 @@ namespace LAB_Buisness.Mappers
              .ForMember(dest => dest.LastLoginDate, opt => opt.MapFrom(src => src.LastLoginDate));
 
             // Category
-            CreateMap<Categories, CategoriesDtos>().ReverseMap()
-                .ForMember(x => x.CategoryID, opt => opt.Ignore());
+            CreateMap<Categories, CategoriesDtos>().ReverseMap();
 
             // Senders
-            CreateMap<Senders, SendersDto>().ReverseMap()
-                .ForMember(x => x.SenderID, opt => opt.Ignore());
+            CreateMap<Senders, SendersDto>().ReverseMap();
+               
 
             // Specilazese.
             CreateMap<Speciliazees, SpeciliazeesDtos>().ReverseMap()
@@ -44,6 +43,7 @@ namespace LAB_Buisness.Mappers
             CreateMap<AppointmentDto, Appointments>().ReverseMap();
 
             CreateMap<ApplicationUser, AuthModel>()
+
                      .ForMember(dest => dest.UserName, opt => opt.MapFrom(src => src.UserName))
                      .ForMember(dest => dest.Phones, opt => opt.MapFrom(src => src.PhoneNumber))
                      .ForMember(dest => dest.Token, opt => opt.Ignore())
@@ -78,9 +78,7 @@ namespace LAB_Buisness.Mappers
                 .ForMember(dest => dest.Person, opt => opt.MapFrom(src => src));
 
             // Daily Notes :
-            CreateMap<DaliyNotes, DaliyNoteDto>().ReverseMap()
-                .ForMember(x => x.DaliyNoteID, opt => opt.Ignore())
-                .ForMember(x => x.User, opt => opt.Ignore());
+            CreateMap<DailyNotes, DaliyNoteDto>().ReverseMap();
 
             CreateMap<ResultsDto,Results >().
                 ForMember(x=>x.SubOrdesrAnalycesResult,opt=>opt.Ignore())

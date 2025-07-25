@@ -38,14 +38,12 @@ public class CategoriesService
         return entity.CategoryID;
     }
 
-    public async Task<bool> UpdateAsync(CategoriesDtos dto, short id)
+    public async Task<bool> UpdateAsync(CategoriesDtos dto)
     {
-        var existingEntity = await _unitOfWork.Categories.GetByIdAsync(id);
+        var existingEntity = await _unitOfWork.Categories.GetByIdAsync(dto.CategoryID);
 
         if (existingEntity == null) return false;
         _mapper.Map(dto, existingEntity);
-
-        await _unitOfWork.Categories.UpdateAsync(existingEntity);
         return await _unitOfWork.CommitAsync() > 0;
     }
 

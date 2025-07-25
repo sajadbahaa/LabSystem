@@ -40,9 +40,7 @@ namespace LAB_Buisness.Services
 
             _mapper.Map(dto, sender);
 
-            await _unitOfWork.Senders.UpdateAsync(sender);
-            await _unitOfWork.CommitAsync();
-            return true;
+            return await _unitOfWork.CommitAsync() > 0;
         }
 
         public async Task<bool> DeleteAsync(short id)

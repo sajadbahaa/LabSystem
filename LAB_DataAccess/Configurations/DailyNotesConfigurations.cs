@@ -4,9 +4,9 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace LAB_DataAccess.Configurations
 {
-    internal class DailyNotesConfigurations : IEntityTypeConfiguration<DaliyNotes>
+    internal class DailyNotesConfigurations : IEntityTypeConfiguration<DailyNotes>
     {
-        public void Configure(EntityTypeBuilder<DaliyNotes> builder)
+        public void Configure(EntityTypeBuilder<DailyNotes> builder)
         {
             builder.HasKey(n => n.DaliyNoteID);
 

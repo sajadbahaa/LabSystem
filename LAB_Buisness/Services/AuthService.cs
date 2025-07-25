@@ -5,6 +5,7 @@ using LAB_Buisness.DTOs.Auth;
 using LAB_Buisness.Interfaces;
 using LAB_DataAccess.Entities;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
@@ -367,8 +368,8 @@ namespace LAB_Buisness.Services
             rng.GetBytes(randomNumber);
             return new RefreshToken
             {
-                Token = Convert.ToBase64String(randomNumber),
-                ExpiresOn = DateTime.UtcNow.AddHours(12),
+                Token = WebEncoders.Base64UrlEncode(randomNumber),
+                ExpiresOn = DateTime.UtcNow.AddHours(3),
                 CreatesOn = DateTime.UtcNow
             };
         }
