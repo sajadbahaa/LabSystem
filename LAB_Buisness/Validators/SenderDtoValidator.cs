@@ -7,8 +7,8 @@ namespace LAB_Buisness.Validators
     {
         public SenderDtoValidator()
         {
-            //RuleFor(x => x.Name).NotEmpty().WithMessage("الاسم مطلوب.")
-            //       .MaximumLength(100).WithMessage("الاسم لا يجب ان يتجاوز 100 حرف!.");
+            RuleFor(x => x.SenderName).NotEmpty().WithMessage("الاسم مطلوب.")
+                   .MaximumLength(100).WithMessage("الاسم لا يجب ان يتجاوز 100 حرف!.");
 
 
 

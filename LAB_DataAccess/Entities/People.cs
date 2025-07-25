@@ -1,22 +1,14 @@
-﻿using LAB_DataAccess.GenericRepository;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿namespace LAB_DataAccess.Entities;
 
-namespace LAB_DataAccess.Entities
+public class People
 {
-    public  class People
-    {
-        public  int PersonID { get; set; }
-        public byte ? Age { get; set; }
-        public string Name { get; set; } = string.Empty;
-        public byte ? gender { get; set; }
+    public int PersonID { get; set; }
+    public byte? Age { get; set; }
+    public string? Name { get; set; }
+    public byte? gender { get; set; }
+    public string? Phone { get; set; }
 
-        public Patients? Patient { get; set; }
 
-        public Doctors? Doctor { get; set;}
-
-    }
+    public Patients? Patient { get; set; }
+    public Doctors? Doctor { get; set; }
 }

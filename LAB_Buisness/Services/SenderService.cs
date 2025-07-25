@@ -2,7 +2,6 @@
 using LAB_Buisness.DTOs;
 using LAB_Buisness.Interfaces;
 using LAB_DataAccess.Entities;
-using static LAB_Buisness.Exceptions.CustomExceptions;
 
 namespace LAB_Buisness.Services
 {
@@ -24,7 +23,7 @@ namespace LAB_Buisness.Services
         }
         public async Task<SendersDto?> GetByNameAsync(string name)
         {
-            var sender = await _unitOfWork.Senders.FindAsync(s => s.Name == name, asNoTracking: true);
+            var sender = await _unitOfWork.Senders.FindAsync(s => s.SenderName == name, asNoTracking: true);
             return _mapper.Map<SendersDto?>(sender);
         }
         public async Task<SendersDto?> GetByIdAsync(short id)
@@ -33,68 +32,37 @@ namespace LAB_Buisness.Services
             return _mapper.Map<SendersDto?>(sender);
         }
 
-
-        public async Task<bool> UpdateAsync(SendersDto dto,short id)
+        public async Task<bool> UpdateAsync(SendersDto dto)
         {
-            try
-            {
-                var sender = await _unitOfWork.Senders.GetByIdAsync(id);
+            var sender = await _unitOfWork.Senders.GetByIdAsync(dto.SenderID);
 
-                if (sender == null) return false;
+            if (sender == null) return false;
 
-                _mapper.Map(dto,sender);
+            _mapper.Map(dto, sender);
 
-                await _unitOfWork.Senders.UpdateAsync(sender);
-                await _unitOfWork.CommitAsync();
-                return true;
-
-            }
-            catch 
-            {
-                return false;
-            }
-
- 
+            await _unitOfWork.Senders.UpdateAsync(sender);
+            await _unitOfWork.CommitAsync();
+            return true;
         }
+
         public async Task<bool> DeleteAsync(short id)
         {
-            try
-            {
-                bool  ISsenderIDExist = await _unitOfWork.Senders.ExistsAsync(i=>i.SenderID==id);
+            bool ISsenderIDExist = await _unitOfWork.Senders.ExistsAsync(i => i.SenderID == id);
 
-                if (!ISsenderIDExist ) return false;
+            if (!ISsenderIDExist) return false;
 
-                bool IsSenderIDExistInDoctor = await _unitOfWork.Doctors.ExistsAsync(s => s.SenderID == id);
-
-                if (IsSenderIDExistInDoctor) return false;
-
-                await _unitOfWork.Senders.DeleteAsync(id);
-                int result = await _unitOfWork.CommitAsync();
-                return result > 0;
-            
-            }
-            catch
-            {
-                return false;
-            }
-
+            await _unitOfWork.Senders.DeleteAsync(id);
+            int result = await _unitOfWork.CommitAsync();
+            return result > 0;
         }
 
-        public async Task<int? > AddAsync(SendersDto dto)
+        public async Task<int?> AddAsync(SendersDto dto)
         {
-            try
-            {
-                var sender = _mapper.Map<Senders>(dto);
-                await _unitOfWork.Senders.AddAsync(sender);
-                await _unitOfWork.CommitAsync();
+            var sender = _mapper.Map<Senders>(dto);
+            await _unitOfWork.Senders.AddAsync(sender);
+            await _unitOfWork.CommitAsync();
 
-                return sender.SenderID;
-
-            }
-            catch
-            {
-                return null;
-            }
+            return sender.SenderID;
         }
     }
 }

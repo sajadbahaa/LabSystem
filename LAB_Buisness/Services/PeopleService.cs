@@ -2,14 +2,7 @@
 using LAB_Buisness.DTOs;
 using LAB_Buisness.Interfaces;
 using LAB_DataAccess.Entities;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using static LAB_Buisness.Exceptions.CustomExceptions;
 
 namespace LAB_Buisness.Services
 {
@@ -24,24 +17,22 @@ namespace LAB_Buisness.Services
             _mapper = mapper;
         }
 
-        public async Task<IEnumerable<FindPeopleDto>> GetAllAsync()
+        public async Task<IEnumerable<PeopleDto>> GetAllAsync()
         {
             var peopleList = await _unitOfWork.People
-                .GetAllAsQueryable(asNoTracking: true)
+                .GetAllAsQueryable(true)
                 .ToListAsync();
-
-            return _mapper.Map<List<FindPeopleDto>>(peopleList);
+            return _mapper.Map<IEnumerable<PeopleDto>>(peopleList);
         }
 
-
-        public async Task<FindPeopleDto?> GetByIdAsync(int id)
+        public async Task<PeopleDto?> GetByIdAsync(int id)
         {
             var person = await _unitOfWork.People.GetByIdAsync(id);
 
-            return person==null?null: _mapper.Map<FindPeopleDto>(person);     
+            return person==null?null: _mapper.Map<PeopleDto>(person);     
         }
 
-        public async Task<int> AddOneAsync(AddPeopleDto dto)
+        public async Task<int> AddOneAsync(PeopleDto dto)
         {
             var Person = _mapper.Map<People>(dto);
             await _unitOfWork.People.AddAsync(Person);
@@ -49,17 +40,15 @@ namespace LAB_Buisness.Services
             return Person.PersonID;
         }
 
-        public async Task<bool> UpdateAsync(UpdatePeopleDto dto,int id)
+        public async Task<bool> UpdateAsync(PeopleDto dto)
         {
-            var existingPerson = await _unitOfWork.People.GetByIdAsync(id);
+            var existingPerson = await _unitOfWork.People.GetByIdAsync(dto.PersonID);
             if (existingPerson == null)
                 return false;
             
             _mapper.Map(dto, existingPerson);
 
-            int result = await _unitOfWork.CommitAsync();
-
-            return result > 0;
+            return await _unitOfWork.CommitAsync() > 0;
         }
 
         public async Task<bool> DeleteAsync(int id)

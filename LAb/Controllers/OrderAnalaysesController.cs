@@ -46,23 +46,10 @@ namespace LAb.Controllers
             return Ok(new { OrderAnalyseID = NewID.Value });
         }
 
-
-
-
-        //[HttpPut("Update/{id}")]
-        //public async Task<IActionResult> Update([FromBody] AnalycesDto dto, int id)
-        //{
-        //    bool isUpdated = await _analyseService.UpdateAnalzeForAnalyzePatientAsync(dto, id);
-
-        //    if (!isUpdated)
-        //        return NotFound("Failled Update Analyse ");
-
-        //    return Ok("Analyse updated successfully");
-        //}
-
         [HttpDelete("Delete/{id}")]
         public async Task<IActionResult> Delete(int id)
         {
+
             bool isDeleted = await _OrderanalyseService.DeleteAsync(id);
 
             if (!isDeleted)

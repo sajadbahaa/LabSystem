@@ -3,7 +3,7 @@ namespace LAB_Buisness.DTOs
 {
     public class SendersDto
     {
-        public string Name { get; set; } = string.Empty;
-        public string? Description { get; set; }
+        public short SenderID { get; set; }
+        public string SenderName { get; set; } = string.Empty;
     }
 }

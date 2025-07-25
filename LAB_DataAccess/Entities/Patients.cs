@@ -6,7 +6,7 @@
         public int PersonID { get; set; }
         public string PatientCode { get; set; } = string.Empty;
         public DateTime CreatedAt { get; set; }
-        public string? Note { get; set; } 
+        public string? Notes { get; set; } 
 
         public string ? UserId { get; set; } 
         

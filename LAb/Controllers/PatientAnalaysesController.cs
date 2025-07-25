@@ -36,7 +36,6 @@ namespace LAb.Controllers
 
         [HttpPost("AddOne")]
         public async Task<IActionResult> AddNewOne([FromBody] AnalzePatientDtos dto,int OrderID)
-        
         {
 
             int? NewID = await _patientanalyseService.AddSubOrderAnalyzePatientAsync(dto,OrderID );
@@ -46,9 +45,6 @@ namespace LAb.Controllers
 
             return Ok(new { AnalyzePatientID = NewID.Value });
         }
-
-
-
 
         [HttpPut("Update/{id}")]
         public async Task<IActionResult> Update([FromBody] ReplaceAnalzePatientDtos dto, int id)

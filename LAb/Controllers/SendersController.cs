@@ -19,8 +19,7 @@ namespace LAb.Controllers
         public async Task<IActionResult> GetAll()
         {
             var senders = await _senderService.GetAllAsync();
-            return senders.Count() ==0? NotFound("Not Found") : Ok(senders);
-
+            return Ok(senders);
         }
 
         [HttpGet("GetById{id}")]
@@ -38,10 +37,10 @@ namespace LAb.Controllers
          }
 
         [HttpPut("Update/{id}")]
-        public async Task<IActionResult> UpdateSender([FromBody] SendersDto sender,short id)
+        public async Task<IActionResult> UpdateSender([FromBody] SendersDto sender)
         {
-            bool updatedSender = await _senderService.UpdateAsync(sender,id);
-            return   !updatedSender ? NotFound("Sender is not update"):Ok("Sender Update Successfully.");
+            bool updatedSender = await _senderService.UpdateAsync(sender);
+            return !updatedSender ? NotFound("Sender is not update"):Ok("Sender Update Successfully.");
         }
 
         [HttpDelete("Delete{id}")]
@@ -52,5 +51,11 @@ namespace LAb.Controllers
             return !result ? NotFound("Sender is not deleted"): Ok("Sender Deleted Successfully.");
         }
 
+        [HttpGet("GetByName{name}")]
+        public async Task<IActionResult> GetByName(string name)
+        {
+            var sender = await _senderService.GetByNameAsync(name);
+            return sender == null ? BadRequest("Sender not Found!") : Ok(sender);
+        }
     }
 }

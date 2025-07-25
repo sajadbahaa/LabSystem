@@ -10,8 +10,7 @@ namespace LAB_DataAccess.Configurations
         public void Configure(EntityTypeBuilder<Senders> builder)
         {
             builder.HasKey(k => k.SenderID);
-            builder.Property(s => s.Name).HasMaxLength(100).IsRequired();
-            builder.Property(d => d.Description).HasMaxLength(100).IsRequired();
+            builder.Property(s => s.SenderName).HasMaxLength(100).IsRequired();
             builder.ToTable("Senders");
         
         }

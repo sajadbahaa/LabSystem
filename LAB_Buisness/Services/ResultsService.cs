@@ -3,7 +3,6 @@ using LAB_Buisness.DTOs;
 using LAB_Buisness.Interfaces;
 using LAB_DataAccess.Entities;
 using Microsoft.EntityFrameworkCore;
-using System.Runtime.InteropServices;
 
 namespace LAB_Buisness.Services
 {
@@ -11,7 +10,6 @@ namespace LAB_Buisness.Services
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
-
 
         public ResultsService(IUnitOfWork unitOfWork, IMapper mapper)
         {
@@ -33,7 +31,6 @@ namespace LAB_Buisness.Services
             return resultEntity == null ? null : _mapper.Map<ResultsDto>(resultEntity);
         }
 
-
         private async Task<int?> _AddResultAndReturnIDAsync(ResultsDto dto)
         {
 
@@ -45,7 +42,6 @@ namespace LAB_Buisness.Services
 
             return await _unitOfWork.CommitAsync()==0?null: entity.ResultID;
         }
-
 
         public async Task<int?> AddResulAnalyzetAsync(OrderResultSingleDtos dto)
         {
@@ -59,7 +55,8 @@ namespace LAB_Buisness.Services
                 return null;
             }
 
-            var entity = new SubOrdesrAnalycesResults { ResultAnalyceID = ResultID.Value, SubOrderAnalycePatientID = dto.SubOrderID };
+            var entity = new SubOrdesrAnalycesResults
+            { ResultAnalyceID = ResultID.Value, SubOrderAnalycePatientID = dto.SubOrderID };
             await _unitOfWork.SubOrdesrAnalycesResults.AddAsync(entity);
             ;
 
@@ -92,7 +89,6 @@ namespace LAB_Buisness.Services
                        ).ToListAsync();
             return res == null ? null : res;
         }
-
 
         private async Task<bool> _CreateSubOrderResultsAsync(OrderResultAnalyzeDtos dto)
         {
@@ -142,8 +138,6 @@ namespace LAB_Buisness.Services
             return await _CreateSubOrderResultsAsync(dto);
         }
 
-        
-
         public async Task<bool> UpdateResulAnalyzetBySubOrderResultAsync(ResultsDto dto,int SubOrderResultID)
         {
             var entity =
@@ -157,7 +151,7 @@ namespace LAB_Buisness.Services
 
             _mapper.Map(dto, entity.ResultAnalyces);
 
-            await _unitOfWork.Results.UpdateAsync(entity.ResultAnalyces);
+            await _unitOfWork.Results.UpdateAsync(entity.ResultAnalyces!);
 
             return await _unitOfWork.CommitAsync()==0?false:true;
         }
@@ -202,9 +196,6 @@ namespace LAB_Buisness.Services
             return true;
         
         }
-
-
-
 
         //public async Task<bool> UpdateAsync(ResultsDto dto)
         //{

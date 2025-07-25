@@ -21,44 +21,30 @@ namespace LAb.Controllers
         {
             var patinet = await _patientService.GetAllAsync();
 
-            return patinet.Count()>0? Ok(patinet):BadRequest("Not Found");
+            return Ok(patinet);
         }
 
         [HttpGet("GetById/{Id}")]
         public async Task<IActionResult> GetById(int Id)
         {
             var patinet = await _patientService.GetByIdAsync(Id);
-            return patinet==null?BadRequest("Not Found"): Ok(patinet);
+            return patinet == null ? BadRequest("Not Found") : Ok(patinet);
         }
 
         [HttpPost("AddPatient")]
-        public async Task<IActionResult> AddNewOne([FromBody] AddPatientDto dto)
+        public async Task<IActionResult> AddNewOne([FromBody] PatientDto dto)
         {
-            int? addedPatient = await _patientService.AddOneAsync(dto);
+            int addedPatient = await _patientService.AddOneAsync(dto);
 
-            if (!addedPatient.HasValue)
-                return BadRequest("Patient data is null");
-
-            return Ok(new { PatientID = addedPatient });
+            return addedPatient > 0 ? Ok(new { PatientID = addedPatient }) : BadRequest("Patient data is null");
         }
 
-
-        [HttpPut("Update/Patient/Info/{id}")]
-        public async Task<IActionResult> Update([FromBody] UpdatePatientDto dto,int id)
+        [HttpPut("Update/Patient")]
+        public async Task<IActionResult> Update([FromBody] PatientDto dto)
         {
-
-            bool isUpdated = await _patientService.UpdateAsync(dto,id);
+            bool isUpdated = await _patientService.UpdateAsync(dto);
             return  isUpdated? Ok("Patient updated successfully"):BadRequest("Faiiled Updated Patient");
         }
-
-        [HttpPut("Update/Patient/Person/{id}")]
-        public async Task<IActionResult> Update([FromBody] UpdatePatientPersonDto dto, int id)
-        {
-
-            bool isUpdated = await _patientService.UpdateAsync(dto, id);
-            return isUpdated ? Ok("Patient updated successfully") : BadRequest("Faiiled Updated Patient");
-        }
-
 
         [HttpDelete("DeletePatient/{id}")]
         public async Task<IActionResult> Delete(int id)

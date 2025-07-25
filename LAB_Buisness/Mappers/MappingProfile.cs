@@ -41,7 +41,7 @@ namespace LAB_Buisness.Mappers
             CreateMap<Speciliazees, SpeciliazeesDtos>().ReverseMap()
                 .ForMember(x => x.SpeciliazeID, opt => opt.Ignore());
 
-            //CreateMap<AppointmentDto, Appointments>().ReverseMap();
+            CreateMap<AppointmentDto, Appointments>().ReverseMap();
 
             CreateMap<ApplicationUser, AuthModel>()
                      .ForMember(dest => dest.UserName, opt => opt.MapFrom(src => src.UserName))
@@ -57,110 +57,42 @@ namespace LAB_Buisness.Mappers
                 .ForMember(dest => dest.PasswordHash, opt => opt.MapFrom(src => src.Password));
 
             CreateMap<ApplicationUser, RegisterModel>().ReverseMap();
-            CreateMap<People, FindPeopleDto>();
-            CreateMap<AddPeopleDto, People>();
-            CreateMap<UpdatePeopleDto, People>();
 
-            // Patients 
-            CreateMap<Patients, FindPatientDto>()
-                .ForMember(x => x.Name, opt => opt.MapFrom(y => y.Person.Name));
+            CreateMap<PeopleDto, People>().ReverseMap();
 
-            CreateMap<AddPatientDto, Patients>();
+            CreateMap<Patients, PatientDto>()
+           .IncludeMembers(p => p.Person);
 
-            CreateMap<UpdatePatientDto, Patients>();
+            CreateMap<People, PatientDto>().ReverseMap();
 
-            CreateMap<UpdatePatientPersonDto, Patients>();
-
-            // Doctor .
-            CreateMap<Doctors, FindDoctorsDto>()
-            .ForMember(dest => dest.Name, opt => opt.MapFrom(src => src.Person!.Name))
-            .ForMember(x => x.SpecialzeName, opt => opt.MapFrom(src => src.speciliaze!.Name));
-
-            CreateMap<AddDoctorsDto, Doctors>()
-                .ForMember(dest => dest.SenderID,
-                    opt => opt.MapFrom(src => src.SenderID == 0 ? null : src.SenderID))
-                .ForMember(dest => dest.Person, opt => opt.Ignore())
-                .AfterMap((dto, entity) =>
-                {
-                    entity.Person = new People { Name = dto.Name! };
-                })
-   // نتجاهل التعيين التلقائي
-   // بنضبطه يدوي
-   .ForMember(dest => dest.speciliaze, opt => opt.Ignore())
-            .ForMember(dest => dest.Senders, opt => opt.Ignore())    // تجاهل الملاحة
-            .ForMember(dest => dest.ordersAnalacyces, opt => opt.Ignore()); // تجاهل مجموعة 
+            CreateMap<PatientDto, Patients>()
+                .ForMember(dest => dest.Person, opt => opt.MapFrom(src => src));
 
 
-            CreateMap<UpdateDoctorsDto, Doctors>()
-    .ForMember(dest => dest.SenderID, opt => opt.Ignore())
-    .ForMember(x => x.ordersAnalacyces, opt => opt.Ignore())// For nested property
-    .AfterMap((dto, entity) =>
-    {
-        if (dto.SenderID != 0 && dto.SenderID != entity.SenderID)
-            entity.SenderID = dto.SenderID;
+            CreateMap<Doctors, DoctorsDto>()
+          .IncludeMembers(p => p.Person);
 
-        else
-        {
-            entity.SenderID = null;
-        }
-        if (entity.Person != null)
-        {
-            if (entity.Person.Name != dto.Name)
-                entity.Person.Name = dto.Name;
-        }
+            CreateMap<People, DoctorsDto>().ReverseMap();
 
+            CreateMap<DoctorsDto, Doctors>()
+                .ForMember(dest => dest.Person, opt => opt.MapFrom(src => src));
 
-        if (dto.speciliazeID != entity.SpecialzeID)
-            entity.SpecialzeID = dto.speciliazeID;
-    });
             // Daily Notes :
             CreateMap<DaliyNotes, DaliyNoteDto>().ReverseMap()
                 .ForMember(x => x.DaliyNoteID, opt => opt.Ignore())
                 .ForMember(x => x.User, opt => opt.Ignore());
 
             CreateMap<ResultsDto,Results >().
-                ForMember(x=>x.subOrdesrAnalycesResult,opt=>opt.Ignore())
+                ForMember(x=>x.SubOrdesrAnalycesResult,opt=>opt.Ignore())
                 .ForMember(x => x.ResultID, opt => opt.Ignore());
 
             CreateMap<Results, ResultsDto>().ReverseMap();
 
-            CreateMap<Devices, DeviesDtos>().ReverseMap()
+            CreateMap<Devices, DeviesDto>().ReverseMap()
                 .ForMember(x=>x.DeviceID,opt=>opt.Ignore());
 
-            // Device && Analyze Relations
 
-            CreateMap<AddAnalyzeDeviceRelationDtos, DeviceAndAnalysisRelations>
-                ().ReverseMap()
-            ;
-
-            CreateMap<DeviceAndAnalysisRelations, FindAnalyzeDeviceRelationDtos>
-                ().
-                ForMember(x => x.DeviceName, opt => opt.MapFrom(y => y.Device.DeviceName))
-               .ForMember(x => x.AnylysisName, opt => opt.MapFrom(y => y.Analysis.AnylysisName));
-
-            CreateMap<UpdateAnalyzeRelationDtos, Analyces>().
-                 ForMember(x => x.Categories, opt => opt.Ignore())
-                .ForMember(x => x.User, opt => opt.Ignore())
-                 ;
-
-
-            CreateMap<UpdateDeviceInfoRelationDtos, Devices>()
-                .ForMember(x => x.DeviceID, opt => opt.Ignore());
-
-            CreateMap<ReplaceDeviceIDRelationDtos, DeviceAndAnalysisRelations>()
-
-    .ForMember(x => x.Analysis, opt => opt.Ignore()).
-     ForMember(x=>x.AnalysisID, opt => opt.Ignore()).
-     ForMember(x=>x.Device,opt=>opt.Ignore()).
-    AfterMap((dto, entity) =>
-    {
-        entity.DeviceID = entity.DeviceID != dto.DeviceID ? dto.DeviceID : entity.DeviceID;
-    });
-
-
-
-            
-             CreateMap<OrderAnalyzeDto, OrdersAnalacyces>()
+             CreateMap<OrderAnalyzeDto, Orders>()
             .ForMember(x => x.Patient, opt => opt.Ignore())
             .ForMember(x => x.Doctor, opt => opt.Ignore())
             .ForMember(x => x.User, opt => opt.Ignore())
@@ -182,29 +114,17 @@ namespace LAB_Buisness.Mappers
 
             CreateMap<AnalycesPatients, AnalzePatientDtos>();
 
-
             CreateMap<ReplaceAnalzePatientDtos, AnalycesPatients>()
                 .ForMember(x => x.AnylisePatientID, opt => opt.Ignore())
                 .ForMember(x => x.SubOrderAnalycesPatient, opt => opt.Ignore())
                 .ForMember(x => x.Analyces, opt => opt.Ignore());
 
-
-
-            CreateMap< OrdersAnalacyces, FindOrderAnalyzeDto>().ReverseMap()
+            CreateMap< Orders, FindOrderAnalyzeDto>().ReverseMap()
                 .ForMember(x => x.Patient, opt => opt.Ignore())
             .ForMember(x => x.Doctor, opt => opt.Ignore())
             .ForMember(x => x.User, opt => opt.Ignore())
             .ForMember(x => x.Appointments, opt => opt.Ignore())
-            .ForMember(x => x.SubOrderAnalycesPatients, opt => opt.Ignore())
-            ;
-
-
-
-
-
-
-
-
+            .ForMember(x => x.SubOrderAnalycesPatients, opt => opt.Ignore());
 
         }
     }

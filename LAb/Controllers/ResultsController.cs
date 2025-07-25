@@ -58,8 +58,6 @@ namespace LAb.Controllers
 
         }
 
-
-
         [HttpPut("Update/{id}")]
         public async Task<IActionResult> Update([FromBody] ResultsDto dto,int id)
         {

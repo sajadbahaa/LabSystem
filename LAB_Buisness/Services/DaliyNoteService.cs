@@ -18,10 +18,8 @@ namespace LAB_Buisness.Services
         }
         public async Task<IEnumerable<DaliyNoteDto>> GetAllAsync()
         {
-            var qu = _unitOfWork.DaliyNotes.GetAllAsQueryable();
-            return await qu
-                .ProjectTo<DaliyNoteDto>(_mapper.ConfigurationProvider)
-                .ToListAsync();
+            var qu = await _unitOfWork.DaliyNotes.GetAllAsync(true);
+            return _mapper.Map<IEnumerable<DaliyNoteDto>>(qu);
         }
         public async Task<DaliyNoteDto?> GetByIdAsync(int id)
         {
@@ -47,7 +45,7 @@ namespace LAB_Buisness.Services
 
         }
 
-        public async Task<bool> UpdateAsync(DaliyNoteDto dto,int Id)
+        public async Task<bool> UpdateAsync(DaliyNoteDto dto, int Id)
         {
             try
             {
@@ -69,7 +67,7 @@ namespace LAB_Buisness.Services
             {
                 return false;
             }
-                   }
+        }
         public async Task<bool> DeleteAsync(int id)
         {
 

@@ -4,7 +4,6 @@ using LAB_Buisness.DTOs;
 using LAB_Buisness.Interfaces;
 using LAB_DataAccess.Entities;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Logging;
 
 namespace LAB_Buisness.Services
 {
@@ -13,159 +12,73 @@ namespace LAB_Buisness.Services
 
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
-        private readonly ILogger<DoctorsService> _logger;
-        public DoctorsService(IUnitOfWork unitOfWork, IMapper mapper, ILogger<DoctorsService> logger)
+        public DoctorsService(IUnitOfWork unitOfWork, IMapper mapper)
         {
             _unitOfWork = unitOfWork;
             _mapper = mapper;
-            _logger = logger;
         }
 
-        public async Task<IEnumerable<FindDoctorsDto>> GetAllAsync()
+        public async Task<IEnumerable<DoctorsDto>> GetAllAsync()
         {
-            return await _unitOfWork.Doctors.GetAllAsQueryable().Include(x=>x.Person).Include(x=>x.speciliaze)
-                .ProjectTo<FindDoctorsDto>(_mapper.ConfigurationProvider)
+            return await _unitOfWork.Doctors.GetAllAsQueryable().Include(x=>x.Person)
+                .ProjectTo<DoctorsDto>(_mapper.ConfigurationProvider)
                 .ToListAsync();
         }
 
-        public async Task<FindDoctorsDto?> GetByIdAsync(int Id)
+        public async Task<DoctorsDto?> GetByIdAsync(int Id)
         {
-            return await _unitOfWork.Doctors.GetAllAsQueryable(true).Include(x=>x.Person).Include(x => x.speciliaze).Where(x => x.DoctorID == Id)
-                                .ProjectTo<FindDoctorsDto>(_mapper.ConfigurationProvider)
-                                .FirstOrDefaultAsync();
+            return await _unitOfWork.Doctors.GetAllAsQueryable(true)
+                .Include(x=>x.Person)
+                .Where(x => x.DoctorID == Id)
+                     .ProjectTo<DoctorsDto>(_mapper.ConfigurationProvider)
+                     .FirstOrDefaultAsync();
         }
 
-        public async Task<short> AddOneAsync(AddDoctorsDto dto)
+        public async Task<short> AddOneAsync(DoctorsDto dto)
         {
+            var Doc = _mapper.Map<Doctors>(dto);
 
-            await using var transaction = await _unitOfWork.BeginTransactionAsync();
+            await _unitOfWork.Doctors.AddAsync(Doc);
 
-            try
+            var result = await _unitOfWork.CommitAsync();
+            if (result > 0)
             {
-                var doctor = _mapper.Map<Doctors>(dto);
-
-                await _unitOfWork.People.AddAsync(doctor.Person!);
-                var result = await _unitOfWork.CommitAsync();
-
-                if (result == 0)
-                {
-                    await transaction.RollbackAsync();
-                    return 0;
-                }
-
-                doctor.PersonID = doctor.Person!.PersonID;
-                
-                await _unitOfWork.Doctors.AddAsync(doctor);
-                result = await _unitOfWork.CommitAsync();
-
-                if (result == 0)
-                {
-                    await transaction.RollbackAsync();
-                    return 0;
-                }
-
-                await transaction.CommitAsync();
-                return doctor.DoctorID;
+                return Doc.DoctorID;
             }
-            catch(Exception ex)
-            {
-                await transaction.RollbackAsync();
-                _logger.LogError("An error occurred while adding a doctor: {Message}", ex.Message);
-                return 0;
-            }
+            return 0;
         }
 
-        //public async Task<FindDoctorsDto?> GetByNameAsync(string name)
-        //{
-        //    return await _unitOfWork.Doctors.GetAllAsQueryable()
-        //        .Where(d => d.Name == name)
-        //        .ProjectTo<FindDoctorsDto>(_mapper.ConfigurationProvider)
-        //        .FirstOrDefaultAsync();
-        //}
-
-        public async Task<bool> UpdateAsync(UpdateDoctorsDto dto, short id)
+        public async Task<bool> UpdateAsync(DoctorsDto dto)
         {
-            await using var transaction = await _unitOfWork.BeginTransactionAsync();
-            try
-            {
-                var existingDoctor = await _unitOfWork.Doctors.GetAllAsQueryable(true)
-                    .Include(x => x.Person)
-                    .Include(x => x.speciliaze)
-                    .Where(x => x.DoctorID == id)
-                    .FirstOrDefaultAsync();
 
-                if (existingDoctor == null) return false;
+            var existing = await _unitOfWork.Doctors
+                 .GetByIdAsync(dto.DoctorID);
 
-                if (existingDoctor?.Person?.Name != dto.Name)
-                {
-                    await _unitOfWork.People.UpdateAsync(existingDoctor!.Person!);
-                    
+            if (existing == null) return false;
 
-                    if (await _unitOfWork.CommitAsync()==0)
-                    {
-                        await transaction.RollbackAsync();
-                        return false;
-                    };
+            _mapper.Map(dto, existing);
 
-                }
+            await _unitOfWork.Doctors.UpdateAsync(existing);
 
-                // ✅ Map other properties
-                _mapper.Map(dto, existingDoctor);
+            var result = await _unitOfWork.CommitAsync();
 
-
-                // ✅ Save changes
-                await _unitOfWork.Doctors.UpdateAsync(existingDoctor);
-                 await _unitOfWork.CommitAsync();
-                await transaction.CommitAsync();
-
-                return   true;
-            }
-            catch(Exception ex)
-            {
-                await transaction.RollbackAsync();
-                _logger.LogError("{ex.Message}", ex.Message);
-                return false;
-            }
+            return result > 0;
         }
 
         public async Task<bool> DeleteAsync(short id)
         {
-            
-           await using var transaction =  await _unitOfWork.BeginTransactionAsync();
-            try
+            var existingPatient = await _unitOfWork.Doctors
+               .GetByIdAsync(id);
+            if (existingPatient == null) return false;
+
+            await _unitOfWork.Doctors.DeleteAsync(existingPatient.DoctorID);
+
+            if (existingPatient.PersonID > 0)
             {
-                if (id <= 0) return false;
-
-                int personID = await _unitOfWork.Doctors
-                    .GetAllAsQueryable(true)
-                    .Where(x => x.DoctorID == id)
-                    .Select(x => x.PersonID)
-                    .FirstOrDefaultAsync();
-
-
-                if (personID == 0)
-                {
-                    await transaction.RollbackAsync();
-                    return false;
-                }
-
-
-                await _unitOfWork.Doctors.DeleteAsync(id);
-                await _unitOfWork.CommitAsync();
-
-                await _unitOfWork.People.DeleteAsync(personID);
-                await _unitOfWork.CommitAsync();
-
-
-                await transaction.CommitAsync();
-                return true;
-
+                await _unitOfWork.People.DeleteAsync(existingPatient.PersonID);
             }
-            catch
-            {
-                await transaction.RollbackAsync();
-                return false;
-            }
+            var result = await _unitOfWork.CommitAsync();
+            return result > 0;
         }
     }
 }

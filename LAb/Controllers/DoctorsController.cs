@@ -20,31 +20,29 @@ namespace LAb.Controllers
         public async Task<IActionResult> GetAll()
         {
             var doctors = await _doctorsService.GetAllAsync();
-            return doctors.Count()>0? Ok(doctors):BadRequest("Not Found");
+            return Ok(doctors);
         }
 
         [HttpGet("GetById/{Id}")]
         public async Task<IActionResult> GetById(int Id)
         {
             var doctor = await _doctorsService.GetByIdAsync(Id);
-            return doctor!=null ? Ok(doctor) : BadRequest("Not Found");
+            return  Ok(doctor);
         }
 
         [HttpPost("AddOne")]
-        public async Task<IActionResult> AddNewOne([FromBody] AddDoctorsDto dto)
+        public async Task<IActionResult> AddNewOne([FromBody] DoctorsDto dto)
         {
-            if (dto == null) return BadRequest("Failled Adding");
-
             int addedDoctor = await _doctorsService.AddOneAsync(dto);
-            return addedDoctor==0?BadRequest("Failled Adding"):  Ok(new { DoctorID = addedDoctor });
+            return Ok(new { DoctorID = addedDoctor });
         }
 
-        [HttpPut("Update/{id}")]
-        public async Task<IActionResult> Update([FromBody] UpdateDoctorsDto dto,short id)
+        [HttpPut("Update")]
+        public async Task<IActionResult> Update([FromBody] DoctorsDto dto)
         {
-            bool isUpdated = await _doctorsService.UpdateAsync(dto,id);
+            bool isUpdated = await _doctorsService.UpdateAsync(dto);
 
-            return isUpdated? Ok("Doctor updated successfully"):BadRequest("Failled Update");
+            return isUpdated ? Ok("Doctor updated successfully") : BadRequest("Failled Update");
         }
 
         [HttpDelete("Delete/{id}")]

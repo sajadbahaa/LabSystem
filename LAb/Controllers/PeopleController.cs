@@ -20,42 +20,37 @@ namespace LAb.Controllers
         public async Task<IActionResult> GetAll()
         {
             var people = await _PersonService.GetAllAsync();
-            return  people.Count()>0? Ok(people) : BadRequest("Not Found");
+            return Ok(people);
         }
 
         [HttpGet("GetById/{Id}")]
         public async Task<IActionResult> GetById(int Id)
         {
             var Person = await _PersonService.GetByIdAsync(Id);
-            
-            return Person==null?BadRequest("Not Found"):  Ok(Person);
+
+            return Person == null ? BadRequest("Person Not Found") : Ok(Person);
         }
 
         [HttpPost("AddOne")]
-        public async Task<IActionResult> AddNewOne([FromBody] AddPeopleDto dto)
+        public async Task<IActionResult> AddNewOne([FromBody] PeopleDto dto)
         {
-            int? NewID = await _PersonService.AddOneAsync(dto);
-
-            if (!NewID.HasValue)
-                return BadRequest("Person data is null");
-
-            return Ok(new { PersonID = NewID });
+            int NewID = await _PersonService.AddOneAsync(dto);
+            return NewID >0 ? Ok(new { PersonID = NewID }) : BadRequest("Person data is null"); ;
         }
 
         [HttpPut("Update/{id}")]
-        public async Task<IActionResult> Update([FromBody] UpdatePeopleDto dto,int id)
+        public async Task<IActionResult> Update([FromBody] PeopleDto dto)
         {
 
-            bool isUpdated = await _PersonService.UpdateAsync(dto,id);
-            return isUpdated? Ok("Person updated successfully"):BadRequest("Failled Update");
+            bool isUpdated = await _PersonService.UpdateAsync(dto);
+            return isUpdated ? Ok("Person updated successfully") : BadRequest("Failled Update");
         }
         [HttpDelete("Delete/{id}")]
         public async Task<IActionResult> Delete(int id)
         {
             bool isDeleted = await _PersonService.DeleteAsync(id);
            
-            return isDeleted? Ok("Person deleted successfully"):BadRequest("Failled Deleted");
+            return isDeleted ? Ok("Person deleted successfully") : BadRequest("Failled Deleted");
         }
-
     }
 }
