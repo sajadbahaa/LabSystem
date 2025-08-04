@@ -38,7 +38,7 @@ namespace LAb.Controllers
             return NewID >0 ? Ok(new { PersonID = NewID }) : BadRequest("Person data is null"); ;
         }
 
-        [HttpPut("Update/{id}")]
+        [HttpPut("Update")]
         public async Task<IActionResult> Update([FromBody] PeopleDto dto)
         {
 
