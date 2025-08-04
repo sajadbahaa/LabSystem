@@ -3,6 +3,7 @@ namespace LAB_Buisness.DTOs;
 
 public  class FindOrderAnalyzeDto
 {
+    public int OrderID { get; set; }
     public int PatientID { get; set; }
     public short? DoctorID { get; set; }
     public DateTime CreateAt { get; set; }
