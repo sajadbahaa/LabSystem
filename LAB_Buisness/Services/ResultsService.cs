@@ -3,6 +3,7 @@ using LAB_Buisness.DTOs;
 using LAB_Buisness.Interfaces;
 using LAB_DataAccess.Entities;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Identity.Client;
 
 namespace LAB_Buisness.Services
 {
@@ -43,6 +44,7 @@ namespace LAB_Buisness.Services
             return await _unitOfWork.CommitAsync()==0?null: entity.ResultID;
         }
 
+
         public async Task<int?> AddResulAnalyzetAsync(OrderResultSingleDtos dto)
         {
             using var transaction = await _unitOfWork.BeginTransactionAsync();
@@ -65,6 +67,13 @@ namespace LAB_Buisness.Services
                 await transaction.RollbackAsync();
                 return null;
             }
+            var PatientAnalyzeID = await _unitOfWork.SubOrderAnalycesPatients.GetAllAsQueryable(true).Where(x => x.SubOrderAnalycePatientID == dto.SubOrderID).Select(x=>x.PatientAnaliseID).FirstOrDefaultAsync();
+            if (!await _UpdateAnalyzePatientsIDs(PatientAnalyzeID) )
+            {
+                await transaction.RollbackAsync();
+                return null;
+            }
+            // update Analyse
             await transaction.CommitAsync();
             return ResultID.Value;
         }
@@ -77,7 +86,7 @@ namespace LAB_Buisness.Services
             return await _unitOfWork.CommitAsync() == 0 ? null : entities.Select(x => x.ResultID).ToList();
         }
 
-        private async Task<List<int>?> _GetAllSubOrderByOrderIDAsync(int OrderID)
+        private async Task<Dictionary<int,int>?> _GetAllSubOrderByOrderIDAsync(int OrderID)
         {
             var res =
 
@@ -85,23 +94,65 @@ namespace LAB_Buisness.Services
                        .GetAllAsQueryable(true)
                        .Where(x => x.OrderID == OrderID)
                        .SelectMany(x => x.SubOrderAnalycesPatients
-                       .Select(y => y.SubOrderAnalycePatientID)
-                       ).ToListAsync();
-            return res == null ? null : res;
+                       .Select(y => new {y.SubOrderAnalycePatientID,y.PatientAnaliseID})
+                       ).ToDictionaryAsync(x=>x.SubOrderAnalycePatientID,y=>y.PatientAnaliseID);
+            return res;
+        }
+
+
+
+        private async Task<bool> _UpdateAnalyzePatientsIDs(List<int> IDs)
+        {
+            if (IDs == null || !IDs.Any())
+                return false;
+
+            // تحويل القائمة إلى سلسلة مفصولة بفواصل لاستخدامها في SQL
+            var idsString = string.Join(",", IDs);
+
+            // تجهيز الاستعلام
+            var sql = $@"
+        UPDATE AnalycesPatients
+        SET IsComplete = 1
+        WHERE AnylisePatientID IN ({idsString})
+    ";
+
+                        // تنفيذ الاستعلام
+            var affectedRows = await _unitOfWork.ExecuteSqlRawAsync(sql);
+            return affectedRows > 0;
+        }
+
+        private async Task<bool> _UpdateAnalyzePatientsIDs(int id)
+        {
+            
+            // تحويل القائمة إلى سلسلة مفصولة بفواصل لاستخدامها في SQL
+            
+            // تجهيز الاستعلام
+            var sql = $@"
+        UPDATE AnalycesPatients
+        SET IsComplete = 1
+        WHERE AnylisePatientID  =  ({id})
+    ";
+
+            // تنفيذ الاستعلام
+            var affectedRows = await _unitOfWork.ExecuteSqlRawAsync(sql);
+            return affectedRows > 0;
         }
 
         private async Task<bool> _CreateSubOrderResultsAsync(OrderResultAnalyzeDtos dto)
         {
             using var transaction = await _unitOfWork.BeginTransactionAsync();
 
-            var listSubOrdersIDs = await _GetAllSubOrderByOrderIDAsync(dto.OrderID);
-
-            if (listSubOrdersIDs == null)
+            var dic = await _GetAllSubOrderByOrderIDAsync(dto.OrderID);
+            if (dic == null)
             {
                 await transaction.RollbackAsync();
                 return false;
-
             }
+
+            var listSubOrderIDs = dic.Keys.ToList();
+
+            var listAnalysePatientIDs = dic.Values.ToList();
+
 
             var listResultIDs = await _AddListResultsAndReturnIDsAsync(dto.ResultAnalyzes);
             if (listResultIDs == null)
@@ -110,12 +161,18 @@ namespace LAB_Buisness.Services
                 return false;
             }
 
+            if (listResultIDs.Count != listSubOrderIDs.Count)
+            {
+                await transaction.RollbackAsync();
+                return false;
+            }
+
             var entities = new List<SubOrdesrAnalycesResults>();
-            for (int i = 0; i < listSubOrdersIDs.Count; i++)
+            for (int i = 0; i < dic.Count; i++)
             {
                 entities.Add(new SubOrdesrAnalycesResults
                 {
-                    SubOrderAnalycePatientID = listSubOrdersIDs[i],
+                    SubOrderAnalycePatientID = listSubOrderIDs[i],
                     ResultAnalyceID = listResultIDs[i]
                 });
 
@@ -129,8 +186,33 @@ namespace LAB_Buisness.Services
                 return false;
             }
 
+            bool isUpdated = await _UpdateAnalyzePatientsIDs(listAnalysePatientIDs);
+            if (!isUpdated) 
+            {
+                    await transaction.RollbackAsync();
+                    return false;
+            }
+
+            if (!await _UpdateOrderStatus(orderID:dto.OrderID))
+            {
+                await transaction.RollbackAsync();
+                return false;
+            }
+
             await transaction.CommitAsync();
             return true;
+        }
+        private async Task<bool> _UpdateOrderStatus(int orderID) 
+        {
+        var sql = $@"
+        Update Orders
+        set OrderStatus = {2}
+        where OrderID = ({orderID})
+    ";
+
+            // تنفيذ الاستعلام
+            var affectedRows = await _unitOfWork.ExecuteSqlRawAsync(sql);
+            return affectedRows > 0;
 
         }
         public async Task<bool> AddResultListAsync(OrderResultAnalyzeDtos dto)
