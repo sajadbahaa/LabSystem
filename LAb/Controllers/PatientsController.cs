@@ -17,11 +17,11 @@ namespace LAb.Controllers
         }
 
         [HttpGet("GetAll")]
-        public async Task<IActionResult> GetAll()
+        public async Task<IActionResult> GetAll(byte pageNumber,byte pageView)
         {
-            var patinet = await _patientService.GetAllAsync();
+            var patinet = await _patientService.GetAllAsync(pageNumber,pageView);
 
-            return Ok(patinet);
+            return patinet==null?NotFound("Not Found"): Ok(patinet);
         }
 
         [HttpGet("GetById/{Id}")]

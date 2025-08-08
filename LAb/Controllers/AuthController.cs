@@ -25,7 +25,7 @@ namespace LAb.Controllers
             {
                 return BadRequest(result.Message);
             }
-            return Ok(new { result.UserName, result.UserId, result.Roles, result.Token});
+            return Ok(new { result.UserName, result.UserId, result.Roles, result.Token, result.RefreshToken, result.RefreshTokenExpiresOn});
         }
 
         [HttpPost("login")]

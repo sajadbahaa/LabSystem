@@ -17,13 +17,13 @@ namespace LAB_Buisness.Services
             _mapper = mapper;
         }
 
-        public async Task<IEnumerable<PatientDto>> GetAllAsync()
+        public async Task<List<PatientDto>?>? GetAllAsync(byte pageNumber,byte pageView)
         {
-            return await _unitOfWork.Patients
-                .GetAllAsQueryable(true)
-                .Include(x => x.Person)
+        var list = await _unitOfWork.Patients.GetAllAsQueryable(true).
+                Skip((pageNumber-1 ) *pageView ).Take(pageView).Include(x=>x.Person)
                 .ProjectTo<PatientDto>(_mapper.ConfigurationProvider)
                 .ToListAsync();
+            return list.Count==0?null:list;
         }
 
         public async Task<PatientDto?> GetByIdAsync(int id)

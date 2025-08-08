@@ -58,6 +58,7 @@ namespace LAB_Buisness.Mappers
 
             CreateMap<ApplicationUser, RegisterModel>().ReverseMap();
 
+
             CreateMap<PeopleDto, People>().ReverseMap();
 
             CreateMap<Patients, PatientDto>()
