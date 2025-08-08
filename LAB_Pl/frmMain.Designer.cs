@@ -95,9 +95,10 @@
             layoutControl1.Controls.Add(btnPatientList);
             layoutControl1.Dock = System.Windows.Forms.DockStyle.Fill;
             layoutControl1.Location = new System.Drawing.Point(0, 0);
+            layoutControl1.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             layoutControl1.Name = "layoutControl1";
             layoutControl1.Root = Root;
-            layoutControl1.Size = new System.Drawing.Size(1364, 722);
+            layoutControl1.Size = new System.Drawing.Size(1169, 587);
             layoutControl1.TabIndex = 0;
             layoutControl1.Text = "layoutControl1";
             // 
@@ -108,12 +109,14 @@
             btnSettings.ImageOptions.AllowGlyphSkinning = DevExpress.Utils.DefaultBoolean.True;
             btnSettings.ImageOptions.SvgImage = Properties.Resources.setting_2_svgrepo_com;
             btnSettings.ImageOptions.SvgImageSize = new System.Drawing.Size(30, 30);
-            btnSettings.Location = new System.Drawing.Point(286, 484);
+            btnSettings.Location = new System.Drawing.Point(245, 394);
+            btnSettings.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             btnSettings.Name = "btnSettings";
-            btnSettings.Size = new System.Drawing.Size(255, 104);
+            btnSettings.Size = new System.Drawing.Size(218, 84);
             btnSettings.StyleController = layoutControl1;
             btnSettings.TabIndex = 10;
             btnSettings.Text = "الاعدادات";
+            btnSettings.Click += btnSettings_Click;
             // 
             // btnUsers
             // 
@@ -122,12 +125,14 @@
             btnUsers.ImageOptions.AllowGlyphSkinning = DevExpress.Utils.DefaultBoolean.True;
             btnUsers.ImageOptions.SvgImage = Properties.Resources.admin_svgrepo_com;
             btnUsers.ImageOptions.SvgImageSize = new System.Drawing.Size(30, 30);
-            btnUsers.Location = new System.Drawing.Point(555, 484);
+            btnUsers.Location = new System.Drawing.Point(475, 394);
+            btnUsers.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             btnUsers.Name = "btnUsers";
-            btnUsers.Size = new System.Drawing.Size(254, 104);
+            btnUsers.Size = new System.Drawing.Size(218, 84);
             btnUsers.StyleController = layoutControl1;
             btnUsers.TabIndex = 11;
             btnUsers.Text = "المستخدمين";
+            btnUsers.Click += btnUsers_Click;
             // 
             // btnReports
             // 
@@ -136,12 +141,14 @@
             btnReports.ImageOptions.AllowGlyphSkinning = DevExpress.Utils.DefaultBoolean.True;
             btnReports.ImageOptions.SvgImage = Properties.Resources.reports_svgrepo_com;
             btnReports.ImageOptions.SvgImageSize = new System.Drawing.Size(30, 30);
-            btnReports.Location = new System.Drawing.Point(823, 484);
+            btnReports.Location = new System.Drawing.Point(705, 394);
+            btnReports.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             btnReports.Name = "btnReports";
-            btnReports.Size = new System.Drawing.Size(255, 104);
+            btnReports.Size = new System.Drawing.Size(219, 84);
             btnReports.StyleController = layoutControl1;
             btnReports.TabIndex = 12;
             btnReports.Text = "التقارير";
+            btnReports.Click += btnReports_Click;
             // 
             // btnNotes
             // 
@@ -150,9 +157,10 @@
             btnNotes.ImageOptions.AllowGlyphSkinning = DevExpress.Utils.DefaultBoolean.True;
             btnNotes.ImageOptions.SvgImage = Properties.Resources.notes_note_svgrepo_com;
             btnNotes.ImageOptions.SvgImageSize = new System.Drawing.Size(30, 30);
-            btnNotes.Location = new System.Drawing.Point(823, 368);
+            btnNotes.Location = new System.Drawing.Point(705, 299);
+            btnNotes.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             btnNotes.Name = "btnNotes";
-            btnNotes.Size = new System.Drawing.Size(255, 102);
+            btnNotes.Size = new System.Drawing.Size(219, 83);
             btnNotes.StyleController = layoutControl1;
             btnNotes.TabIndex = 9;
             btnNotes.Text = "الملاحظات اليومية";
@@ -165,12 +173,14 @@
             btnDeviceAndAnalysis.ImageOptions.AllowGlyphSkinning = DevExpress.Utils.DefaultBoolean.True;
             btnDeviceAndAnalysis.ImageOptions.SvgImage = Properties.Resources.chemistry_lab_instruments_svgrepo_com;
             btnDeviceAndAnalysis.ImageOptions.SvgImageSize = new System.Drawing.Size(30, 30);
-            btnDeviceAndAnalysis.Location = new System.Drawing.Point(555, 368);
+            btnDeviceAndAnalysis.Location = new System.Drawing.Point(475, 299);
+            btnDeviceAndAnalysis.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             btnDeviceAndAnalysis.Name = "btnDeviceAndAnalysis";
-            btnDeviceAndAnalysis.Size = new System.Drawing.Size(254, 102);
+            btnDeviceAndAnalysis.Size = new System.Drawing.Size(218, 83);
             btnDeviceAndAnalysis.StyleController = layoutControl1;
             btnDeviceAndAnalysis.TabIndex = 8;
             btnDeviceAndAnalysis.Text = "الاجهزه والتحاليل";
+            btnDeviceAndAnalysis.Click += btnDeviceAndAnalysis_Click;
             // 
             // btnCategories
             // 
@@ -179,12 +189,14 @@
             btnCategories.ImageOptions.AllowGlyphSkinning = DevExpress.Utils.DefaultBoolean.True;
             btnCategories.ImageOptions.SvgImage = Properties.Resources.category_svgrepo_com;
             btnCategories.ImageOptions.SvgImageSize = new System.Drawing.Size(30, 30);
-            btnCategories.Location = new System.Drawing.Point(286, 368);
+            btnCategories.Location = new System.Drawing.Point(245, 299);
+            btnCategories.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             btnCategories.Name = "btnCategories";
-            btnCategories.Size = new System.Drawing.Size(255, 102);
+            btnCategories.Size = new System.Drawing.Size(218, 83);
             btnCategories.StyleController = layoutControl1;
             btnCategories.TabIndex = 7;
             btnCategories.Text = "التصنيفات";
+            btnCategories.Click += btnCategories_Click;
             // 
             // btnAnalysis
             // 
@@ -193,9 +205,10 @@
             btnAnalysis.ImageOptions.AllowGlyphSkinning = DevExpress.Utils.DefaultBoolean.True;
             btnAnalysis.ImageOptions.SvgImage = Properties.Resources.lab_svgrepo_com;
             btnAnalysis.ImageOptions.SvgImageSize = new System.Drawing.Size(30, 30);
-            btnAnalysis.Location = new System.Drawing.Point(823, 134);
+            btnAnalysis.Location = new System.Drawing.Point(705, 109);
+            btnAnalysis.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             btnAnalysis.Name = "btnAnalysis";
-            btnAnalysis.Size = new System.Drawing.Size(255, 102);
+            btnAnalysis.Size = new System.Drawing.Size(219, 83);
             btnAnalysis.StyleController = layoutControl1;
             btnAnalysis.TabIndex = 3;
             btnAnalysis.Text = "التحاليل";
@@ -208,9 +221,10 @@
             btnDcoctors.ImageOptions.AllowGlyphSkinning = DevExpress.Utils.DefaultBoolean.True;
             btnDcoctors.ImageOptions.SvgImage = Properties.Resources.doctor_round_svgrepo_com;
             btnDcoctors.ImageOptions.SvgImageSize = new System.Drawing.Size(30, 30);
-            btnDcoctors.Location = new System.Drawing.Point(823, 250);
+            btnDcoctors.Location = new System.Drawing.Point(705, 204);
+            btnDcoctors.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             btnDcoctors.Name = "btnDcoctors";
-            btnDcoctors.Size = new System.Drawing.Size(255, 104);
+            btnDcoctors.Size = new System.Drawing.Size(219, 83);
             btnDcoctors.StyleController = layoutControl1;
             btnDcoctors.TabIndex = 6;
             btnDcoctors.Text = "الاطباء";
@@ -223,9 +237,10 @@
             btnAppointments.ImageOptions.AllowGlyphSkinning = DevExpress.Utils.DefaultBoolean.True;
             btnAppointments.ImageOptions.SvgImage = Properties.Resources.appointment_new_svgrepo_com;
             btnAppointments.ImageOptions.SvgImageSize = new System.Drawing.Size(30, 30);
-            btnAppointments.Location = new System.Drawing.Point(286, 134);
+            btnAppointments.Location = new System.Drawing.Point(245, 109);
+            btnAppointments.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             btnAppointments.Name = "btnAppointments";
-            btnAppointments.Size = new System.Drawing.Size(255, 102);
+            btnAppointments.Size = new System.Drawing.Size(218, 83);
             btnAppointments.StyleController = layoutControl1;
             btnAppointments.TabIndex = 0;
             btnAppointments.Text = "المواعيد";
@@ -238,9 +253,10 @@
             btnSenders.ImageOptions.AllowGlyphSkinning = DevExpress.Utils.DefaultBoolean.True;
             btnSenders.ImageOptions.SvgImage = Properties.Resources.mail_reply_sender_svgrepo_com;
             btnSenders.ImageOptions.SvgImageSize = new System.Drawing.Size(30, 30);
-            btnSenders.Location = new System.Drawing.Point(555, 250);
+            btnSenders.Location = new System.Drawing.Point(475, 204);
+            btnSenders.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             btnSenders.Name = "btnSenders";
-            btnSenders.Size = new System.Drawing.Size(254, 104);
+            btnSenders.Size = new System.Drawing.Size(218, 83);
             btnSenders.StyleController = layoutControl1;
             btnSenders.TabIndex = 5;
             btnSenders.Text = "الجهات المرسلة";
@@ -253,9 +269,10 @@
             btnDevices.ImageOptions.AllowGlyphSkinning = DevExpress.Utils.DefaultBoolean.True;
             btnDevices.ImageOptions.SvgImage = Properties.Resources.device_configuration_svgrepo_com;
             btnDevices.ImageOptions.SvgImageSize = new System.Drawing.Size(30, 30);
-            btnDevices.Location = new System.Drawing.Point(286, 250);
+            btnDevices.Location = new System.Drawing.Point(245, 204);
+            btnDevices.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             btnDevices.Name = "btnDevices";
-            btnDevices.Size = new System.Drawing.Size(255, 104);
+            btnDevices.Size = new System.Drawing.Size(218, 83);
             btnDevices.StyleController = layoutControl1;
             btnDevices.TabIndex = 4;
             btnDevices.Text = "الاجهزه";
@@ -268,12 +285,14 @@
             btnPatientList.ImageOptions.AllowGlyphSkinning = DevExpress.Utils.DefaultBoolean.True;
             btnPatientList.ImageOptions.SvgImage = Properties.Resources.patient_svgrepo_com;
             btnPatientList.ImageOptions.SvgImageSize = new System.Drawing.Size(30, 30);
-            btnPatientList.Location = new System.Drawing.Point(555, 134);
+            btnPatientList.Location = new System.Drawing.Point(475, 109);
+            btnPatientList.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             btnPatientList.Name = "btnPatientList";
-            btnPatientList.Size = new System.Drawing.Size(254, 102);
+            btnPatientList.Size = new System.Drawing.Size(218, 83);
             btnPatientList.StyleController = layoutControl1;
             btnPatientList.TabIndex = 2;
             btnPatientList.Text = "سجل المرضى";
+            btnPatientList.Click += btnPatientList_Click;
             // 
             // Root
             // 
@@ -281,175 +300,176 @@
             Root.GroupBordersVisible = false;
             Root.Items.AddRange(new DevExpress.XtraLayout.BaseLayoutItem[] { layoutControlItem1, layoutControlItem2, layoutControlItem3, layoutControlItem4, layoutControlItem5, layoutControlItem6, emptySpaceItem1, layoutControlItem7, layoutControlItem8, layoutControlItem9, layoutControlItem10, layoutControlItem11, layoutControlItem12, emptySpaceItem2, emptySpaceItem3, emptySpaceItem4 });
             Root.Name = "Root";
-            Root.Size = new System.Drawing.Size(1364, 722);
+            Root.Size = new System.Drawing.Size(1169, 587);
             Root.TextVisible = false;
             // 
             // layoutControlItem1
             // 
             layoutControlItem1.Control = btnPatientList;
-            layoutControlItem1.Location = new System.Drawing.Point(538, 117);
-            layoutControlItem1.MinSize = new System.Drawing.Size(149, 56);
+            layoutControlItem1.Location = new System.Drawing.Point(460, 95);
+            layoutControlItem1.MinSize = new System.Drawing.Size(128, 45);
             layoutControlItem1.Name = "layoutControlItem1";
-            layoutControlItem1.Size = new System.Drawing.Size(268, 116);
+            layoutControlItem1.Size = new System.Drawing.Size(230, 95);
             layoutControlItem1.SizeConstraintsType = DevExpress.XtraLayout.SizeConstraintsType.Custom;
-            layoutControlItem1.Spacing = new DevExpress.XtraLayout.Utils.Padding(5, 5, 5, 5);
+            layoutControlItem1.Spacing = new DevExpress.XtraLayout.Utils.Padding(4, 4, 4, 4);
             layoutControlItem1.TextVisible = false;
             // 
             // layoutControlItem2
             // 
             layoutControlItem2.Control = btnDevices;
-            layoutControlItem2.Location = new System.Drawing.Point(269, 233);
-            layoutControlItem2.MinSize = new System.Drawing.Size(149, 56);
+            layoutControlItem2.Location = new System.Drawing.Point(230, 190);
+            layoutControlItem2.MinSize = new System.Drawing.Size(128, 45);
             layoutControlItem2.Name = "layoutControlItem2";
-            layoutControlItem2.Size = new System.Drawing.Size(269, 118);
+            layoutControlItem2.Size = new System.Drawing.Size(230, 95);
             layoutControlItem2.SizeConstraintsType = DevExpress.XtraLayout.SizeConstraintsType.Custom;
-            layoutControlItem2.Spacing = new DevExpress.XtraLayout.Utils.Padding(5, 5, 5, 5);
+            layoutControlItem2.Spacing = new DevExpress.XtraLayout.Utils.Padding(4, 4, 4, 4);
             layoutControlItem2.TextVisible = false;
             // 
             // layoutControlItem3
             // 
             layoutControlItem3.Control = btnSenders;
-            layoutControlItem3.Location = new System.Drawing.Point(538, 233);
-            layoutControlItem3.MinSize = new System.Drawing.Size(149, 56);
+            layoutControlItem3.Location = new System.Drawing.Point(460, 190);
+            layoutControlItem3.MinSize = new System.Drawing.Size(128, 45);
             layoutControlItem3.Name = "layoutControlItem3";
-            layoutControlItem3.Size = new System.Drawing.Size(268, 118);
+            layoutControlItem3.Size = new System.Drawing.Size(230, 95);
             layoutControlItem3.SizeConstraintsType = DevExpress.XtraLayout.SizeConstraintsType.Custom;
-            layoutControlItem3.Spacing = new DevExpress.XtraLayout.Utils.Padding(5, 5, 5, 5);
+            layoutControlItem3.Spacing = new DevExpress.XtraLayout.Utils.Padding(4, 4, 4, 4);
             layoutControlItem3.TextVisible = false;
             // 
             // layoutControlItem4
             // 
             layoutControlItem4.Control = btnAppointments;
-            layoutControlItem4.Location = new System.Drawing.Point(269, 117);
-            layoutControlItem4.MinSize = new System.Drawing.Size(149, 56);
+            layoutControlItem4.Location = new System.Drawing.Point(230, 95);
+            layoutControlItem4.MinSize = new System.Drawing.Size(128, 45);
             layoutControlItem4.Name = "layoutControlItem4";
-            layoutControlItem4.Size = new System.Drawing.Size(269, 116);
+            layoutControlItem4.Size = new System.Drawing.Size(230, 95);
             layoutControlItem4.SizeConstraintsType = DevExpress.XtraLayout.SizeConstraintsType.Custom;
-            layoutControlItem4.Spacing = new DevExpress.XtraLayout.Utils.Padding(5, 5, 5, 5);
+            layoutControlItem4.Spacing = new DevExpress.XtraLayout.Utils.Padding(4, 4, 4, 4);
             layoutControlItem4.TextVisible = false;
             // 
             // layoutControlItem5
             // 
             layoutControlItem5.Control = btnDcoctors;
-            layoutControlItem5.Location = new System.Drawing.Point(806, 233);
-            layoutControlItem5.MinSize = new System.Drawing.Size(149, 56);
+            layoutControlItem5.Location = new System.Drawing.Point(690, 190);
+            layoutControlItem5.MinSize = new System.Drawing.Size(128, 45);
             layoutControlItem5.Name = "layoutControlItem5";
-            layoutControlItem5.Size = new System.Drawing.Size(269, 118);
+            layoutControlItem5.Size = new System.Drawing.Size(231, 95);
             layoutControlItem5.SizeConstraintsType = DevExpress.XtraLayout.SizeConstraintsType.Custom;
-            layoutControlItem5.Spacing = new DevExpress.XtraLayout.Utils.Padding(5, 5, 5, 5);
+            layoutControlItem5.Spacing = new DevExpress.XtraLayout.Utils.Padding(4, 4, 4, 4);
             layoutControlItem5.TextVisible = false;
             // 
             // layoutControlItem6
             // 
             layoutControlItem6.Control = btnAnalysis;
-            layoutControlItem6.Location = new System.Drawing.Point(806, 117);
-            layoutControlItem6.MinSize = new System.Drawing.Size(149, 56);
+            layoutControlItem6.Location = new System.Drawing.Point(690, 95);
+            layoutControlItem6.MinSize = new System.Drawing.Size(128, 45);
             layoutControlItem6.Name = "layoutControlItem6";
-            layoutControlItem6.Size = new System.Drawing.Size(269, 116);
+            layoutControlItem6.Size = new System.Drawing.Size(231, 95);
             layoutControlItem6.SizeConstraintsType = DevExpress.XtraLayout.SizeConstraintsType.Custom;
-            layoutControlItem6.Spacing = new DevExpress.XtraLayout.Utils.Padding(5, 5, 5, 5);
+            layoutControlItem6.Spacing = new DevExpress.XtraLayout.Utils.Padding(4, 4, 4, 4);
             layoutControlItem6.TextVisible = false;
             // 
             // emptySpaceItem1
             // 
             emptySpaceItem1.Location = new System.Drawing.Point(0, 0);
-            emptySpaceItem1.MinSize = new System.Drawing.Size(104, 24);
+            emptySpaceItem1.MinSize = new System.Drawing.Size(89, 19);
             emptySpaceItem1.Name = "emptySpaceItem1";
-            emptySpaceItem1.Size = new System.Drawing.Size(1344, 117);
+            emptySpaceItem1.Size = new System.Drawing.Size(1151, 95);
             emptySpaceItem1.SizeConstraintsType = DevExpress.XtraLayout.SizeConstraintsType.Custom;
             // 
             // layoutControlItem7
             // 
             layoutControlItem7.Control = btnCategories;
-            layoutControlItem7.Location = new System.Drawing.Point(269, 351);
-            layoutControlItem7.MinSize = new System.Drawing.Size(149, 56);
+            layoutControlItem7.Location = new System.Drawing.Point(230, 285);
+            layoutControlItem7.MinSize = new System.Drawing.Size(128, 45);
             layoutControlItem7.Name = "layoutControlItem7";
-            layoutControlItem7.Size = new System.Drawing.Size(269, 116);
+            layoutControlItem7.Size = new System.Drawing.Size(230, 95);
             layoutControlItem7.SizeConstraintsType = DevExpress.XtraLayout.SizeConstraintsType.Custom;
-            layoutControlItem7.Spacing = new DevExpress.XtraLayout.Utils.Padding(5, 5, 5, 5);
+            layoutControlItem7.Spacing = new DevExpress.XtraLayout.Utils.Padding(4, 4, 4, 4);
             layoutControlItem7.TextVisible = false;
             // 
             // layoutControlItem8
             // 
             layoutControlItem8.Control = btnDeviceAndAnalysis;
-            layoutControlItem8.Location = new System.Drawing.Point(538, 351);
-            layoutControlItem8.MinSize = new System.Drawing.Size(149, 56);
+            layoutControlItem8.Location = new System.Drawing.Point(460, 285);
+            layoutControlItem8.MinSize = new System.Drawing.Size(128, 45);
             layoutControlItem8.Name = "layoutControlItem8";
-            layoutControlItem8.Size = new System.Drawing.Size(268, 116);
+            layoutControlItem8.Size = new System.Drawing.Size(230, 95);
             layoutControlItem8.SizeConstraintsType = DevExpress.XtraLayout.SizeConstraintsType.Custom;
-            layoutControlItem8.Spacing = new DevExpress.XtraLayout.Utils.Padding(5, 5, 5, 5);
+            layoutControlItem8.Spacing = new DevExpress.XtraLayout.Utils.Padding(4, 4, 4, 4);
             layoutControlItem8.TextVisible = false;
             // 
             // layoutControlItem9
             // 
             layoutControlItem9.Control = btnNotes;
-            layoutControlItem9.Location = new System.Drawing.Point(806, 351);
-            layoutControlItem9.MinSize = new System.Drawing.Size(149, 56);
+            layoutControlItem9.Location = new System.Drawing.Point(690, 285);
+            layoutControlItem9.MinSize = new System.Drawing.Size(128, 45);
             layoutControlItem9.Name = "layoutControlItem9";
-            layoutControlItem9.Size = new System.Drawing.Size(269, 116);
+            layoutControlItem9.Size = new System.Drawing.Size(231, 95);
             layoutControlItem9.SizeConstraintsType = DevExpress.XtraLayout.SizeConstraintsType.Custom;
-            layoutControlItem9.Spacing = new DevExpress.XtraLayout.Utils.Padding(5, 5, 5, 5);
+            layoutControlItem9.Spacing = new DevExpress.XtraLayout.Utils.Padding(4, 4, 4, 4);
             layoutControlItem9.TextVisible = false;
             // 
             // layoutControlItem10
             // 
             layoutControlItem10.Control = btnReports;
-            layoutControlItem10.Location = new System.Drawing.Point(806, 467);
-            layoutControlItem10.MinSize = new System.Drawing.Size(182, 56);
+            layoutControlItem10.Location = new System.Drawing.Point(690, 380);
+            layoutControlItem10.MinSize = new System.Drawing.Size(156, 45);
             layoutControlItem10.Name = "layoutControlItem10";
-            layoutControlItem10.Size = new System.Drawing.Size(269, 118);
+            layoutControlItem10.Size = new System.Drawing.Size(231, 96);
             layoutControlItem10.SizeConstraintsType = DevExpress.XtraLayout.SizeConstraintsType.Custom;
-            layoutControlItem10.Spacing = new DevExpress.XtraLayout.Utils.Padding(5, 5, 5, 5);
+            layoutControlItem10.Spacing = new DevExpress.XtraLayout.Utils.Padding(4, 4, 4, 4);
             layoutControlItem10.TextVisible = false;
             // 
             // layoutControlItem11
             // 
             layoutControlItem11.Control = btnUsers;
-            layoutControlItem11.Location = new System.Drawing.Point(538, 467);
-            layoutControlItem11.MinSize = new System.Drawing.Size(182, 56);
+            layoutControlItem11.Location = new System.Drawing.Point(460, 380);
+            layoutControlItem11.MinSize = new System.Drawing.Size(156, 45);
             layoutControlItem11.Name = "layoutControlItem11";
-            layoutControlItem11.Size = new System.Drawing.Size(268, 118);
+            layoutControlItem11.Size = new System.Drawing.Size(230, 96);
             layoutControlItem11.SizeConstraintsType = DevExpress.XtraLayout.SizeConstraintsType.Custom;
-            layoutControlItem11.Spacing = new DevExpress.XtraLayout.Utils.Padding(5, 5, 5, 5);
+            layoutControlItem11.Spacing = new DevExpress.XtraLayout.Utils.Padding(4, 4, 4, 4);
             layoutControlItem11.TextVisible = false;
             // 
             // layoutControlItem12
             // 
             layoutControlItem12.Control = btnSettings;
-            layoutControlItem12.Location = new System.Drawing.Point(269, 467);
-            layoutControlItem12.MinSize = new System.Drawing.Size(182, 56);
+            layoutControlItem12.Location = new System.Drawing.Point(230, 380);
+            layoutControlItem12.MinSize = new System.Drawing.Size(156, 45);
             layoutControlItem12.Name = "layoutControlItem12";
-            layoutControlItem12.Size = new System.Drawing.Size(269, 118);
+            layoutControlItem12.Size = new System.Drawing.Size(230, 96);
             layoutControlItem12.SizeConstraintsType = DevExpress.XtraLayout.SizeConstraintsType.Custom;
-            layoutControlItem12.Spacing = new DevExpress.XtraLayout.Utils.Padding(5, 5, 5, 5);
+            layoutControlItem12.Spacing = new DevExpress.XtraLayout.Utils.Padding(4, 4, 4, 4);
             layoutControlItem12.TextVisible = false;
             // 
             // emptySpaceItem2
             // 
-            emptySpaceItem2.Location = new System.Drawing.Point(1075, 117);
+            emptySpaceItem2.Location = new System.Drawing.Point(921, 95);
             emptySpaceItem2.Name = "emptySpaceItem2";
-            emptySpaceItem2.Size = new System.Drawing.Size(269, 468);
+            emptySpaceItem2.Size = new System.Drawing.Size(230, 381);
             // 
             // emptySpaceItem3
             // 
-            emptySpaceItem3.Location = new System.Drawing.Point(0, 117);
+            emptySpaceItem3.Location = new System.Drawing.Point(0, 95);
             emptySpaceItem3.Name = "emptySpaceItem3";
-            emptySpaceItem3.Size = new System.Drawing.Size(269, 468);
+            emptySpaceItem3.Size = new System.Drawing.Size(230, 381);
             // 
             // emptySpaceItem4
             // 
-            emptySpaceItem4.Location = new System.Drawing.Point(0, 585);
-            emptySpaceItem4.MinSize = new System.Drawing.Size(104, 24);
+            emptySpaceItem4.Location = new System.Drawing.Point(0, 476);
+            emptySpaceItem4.MinSize = new System.Drawing.Size(89, 19);
             emptySpaceItem4.Name = "emptySpaceItem4";
-            emptySpaceItem4.Size = new System.Drawing.Size(1344, 117);
+            emptySpaceItem4.Size = new System.Drawing.Size(1151, 95);
             emptySpaceItem4.SizeConstraintsType = DevExpress.XtraLayout.SizeConstraintsType.Custom;
             // 
             // frmMain
             // 
-            AutoScaleDimensions = new System.Drawing.SizeF(7F, 16F);
+            AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            ClientSize = new System.Drawing.Size(1364, 722);
+            ClientSize = new System.Drawing.Size(1169, 587);
             Controls.Add(layoutControl1);
+            Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             Name = "frmMain";
             StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             Text = "الرئيسية";
