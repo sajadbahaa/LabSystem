@@ -16,11 +16,11 @@ namespace LAb.Controllers
             _OrderanalyseService = OrderanalyseService;
         }
 
-        [HttpGet("GetAll")]
-        public async Task<IActionResult> GetAll()
+        [HttpGet("GetAll{pageNumber}")]
+        public async Task<IActionResult> GetAll(int pageNumber)
         {
-            var Orders = await _OrderanalyseService.GetAllAsync();
-            return Orders.Count() > 0 ? Ok(Orders) : NotFound("No Orders found");
+            var Orders = await _OrderanalyseService.GetAllAsync(pageNumber);
+            return Orders.Any() ? Ok(Orders) : NotFound("No Orders found");
         }
 
         [HttpGet("GetById/{id}")]
@@ -35,9 +35,7 @@ namespace LAb.Controllers
 
         [HttpPost("AddOne")]
         public async Task<IActionResult> AddNewOne([FromBody] OrderAnalyzeDto dto)
-        
         {
-
             int? NewID = await _OrderanalyseService.AddAsync(dto);
 
             if (NewID == null)

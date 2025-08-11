@@ -11,6 +11,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LAB_DataAccess", "LAB_DataA
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LAB_Pl", "LAB_Pl\LAB_Pl.csproj", "{CD4F5F6A-9094-4D52-8422-89B635230C02}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LAB.ApiClient", "LAB.ApiClient\LAB.ApiClient.csproj", "{3D2050DE-ADFF-4F62-85D6-B8D324631192}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -33,6 +35,10 @@ Global
 		{CD4F5F6A-9094-4D52-8422-89B635230C02}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{CD4F5F6A-9094-4D52-8422-89B635230C02}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{CD4F5F6A-9094-4D52-8422-89B635230C02}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3D2050DE-ADFF-4F62-85D6-B8D324631192}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3D2050DE-ADFF-4F62-85D6-B8D324631192}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3D2050DE-ADFF-4F62-85D6-B8D324631192}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3D2050DE-ADFF-4F62-85D6-B8D324631192}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

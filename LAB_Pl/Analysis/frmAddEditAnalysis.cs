@@ -17,5 +17,7 @@ namespace LAB_Pl.Analysis
         {
             InitializeComponent();
         }
+
+
     }
 }

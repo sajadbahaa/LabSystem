@@ -18,24 +18,16 @@ namespace LAB_Buisness.Services
             _mapper = mapper;
         }
 
-        
-        public async Task<IEnumerable<FindOrderAnalyzeDto>> GetAllAsync()
+        public async Task<IEnumerable<FindOrderAnalyzeDto>> GetAllAsync(int pageNumber = 1)
         {
-            return await _unitOfWork.OrdersAnalacyces.GetAllAsQueryable(true)
-              .ProjectTo<FindOrderAnalyzeDto>(_mapper.ConfigurationProvider).ToListAsync();
-        }
+            const int pageSize = 20;
 
-        public async Task<List<OrderDetialsDtos>> GetAllOrdersDetials()
-        {
-            var orders = await _unitOfWork.OrdersAnalacyces
+            return await _unitOfWork.OrdersAnalacyces
                 .GetAllAsQueryable(true)
-                .Include(x => x.Patient)
-                    .ThenInclude(x => x.Person)
-                .Include(x => x.SubOrderAnalycesPatients)
-                    .ThenInclude(x => x.subOrdesrAnalycesResult)
+                .Skip((pageNumber - 1) * pageSize)
+                .Take(pageSize)
+                .ProjectTo<FindOrderAnalyzeDto>(_mapper.ConfigurationProvider)
                 .ToListAsync();
-
-            return _mapper.Map<List<OrderDetialsDtos>>(orders);
         }
 
         public async Task<FindOrderAnalyzeDto?> GetByIdAsync(int id)

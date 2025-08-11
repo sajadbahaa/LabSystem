@@ -99,8 +99,6 @@ namespace LAB_Buisness.Services
             return res;
         }
 
-
-
         private async Task<bool> _UpdateAnalyzePatientsIDs(List<int> IDs)
         {
             if (IDs == null || !IDs.Any())
