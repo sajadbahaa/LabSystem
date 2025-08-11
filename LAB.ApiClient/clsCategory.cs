@@ -157,4 +157,6 @@ public sealed class clsCategory
             return ApiResult<string>.Fail("Unexpected error", null, ex.Message);
         }
     }
+
+    public static void InvalidateCache() => _cache = null;
 }

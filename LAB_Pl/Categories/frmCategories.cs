@@ -1,26 +1,41 @@
-﻿using LAB.ApiClient;
+﻿using DevExpress.XtraEditors;
+using DevExpress.XtraGrid.Columns;
+using LAB.ApiClient;
+using LAB.ApiClient.Data;
+using LAB.ApiClient.Helper;
+using System;
+using System.ComponentModel;
+using System.Linq;
 using System.Threading.Tasks;
+using System.Windows.Controls;
+using System.Windows.Forms;
 
 namespace LAB_Pl.Categories;
 
 public partial class frmCategories : DevExpress.XtraEditors.XtraForm
 {
+    private BindingList<CategoriesDto> _categories;
+    private BindingSource _bs;
+
     public frmCategories()
     {
         InitializeComponent();
     }
     private async Task _LoadData()
     {
-        var data = await clsCategory.GetAllAsync();
-        if (!data.IsSuccess)
+        var res = await clsCategory.GetAllAsync(useCache: false);
+        if (!res.IsSuccess)
         {
-            System.Windows.MessageBox.Show(data.Error?.Message ?? "حدث خطأ أثناء تحميل البيانات");
+            MessageBox.Show($"حدث خطأ أثناء تحميل البيانات: {res.Error?.Message}", "خطأ", MessageBoxButtons.OK, MessageBoxIcon.Error);
             return;
         }
 
-        gridColumn1.FieldName = "categoryName";
-        gc.DataSource = data.Value;
+        _categories = new BindingList<CategoriesDto>(res.Value.ToList());
+        _bs = new BindingSource { DataSource = _categories };
 
+        gc.DataSource = _bs;
+
+        gridColumn1.FieldName = "categoryName";
     }
 
     private void frmCategories_LoadAsync(object sender, System.EventArgs e) => _ = _LoadData();
@@ -31,5 +46,58 @@ public partial class frmCategories : DevExpress.XtraEditors.XtraForm
         frm.ShowDialog();
 
         _ = _LoadData();
+    }
+
+    private async void repoDeletebtn_Click(object sender, System.EventArgs e)
+    {
+
+        var view = gv;
+        if (view == null) return;
+
+        int rowHandle = view.FocusedRowHandle;
+        if (rowHandle < 0) return;
+
+        CategoriesDto item = view.GetRow(rowHandle) as CategoriesDto;
+        if (item is null) return;
+
+        var confirm = MessageBox.Show(
+            $"هل تريد حذف '{item.categoryName}'؟",
+            "تأكيد الحذف",
+            MessageBoxButtons.YesNo,
+            MessageBoxIcon.Question);
+
+        if (confirm != DialogResult.Yes) return;
+
+        try
+        {
+             var res =  await clsCategory.DeleteAsync(item.categoryID);
+
+            if (!res.IsSuccess)
+            {
+                string extra = "";
+                if (res.Error?.StatusCode != null) extra += $" (HTTP {res.Error.StatusCode})";
+
+                MessageBox.Show($"فشل الحذف: {res.Error?.Message}{extra}", "خطأ",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            _categories.Remove(item);
+
+            clsCategory.InvalidateCache();
+        }
+        catch (TaskCanceledException)
+        {
+            MessageBox.Show("انتهت مهلة الطلب.", "Timeout", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show("فشل الحذف: " + ex.Message, "خطأ", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
+    }
+
+    private void repoEditbtn_Click(object sender, System.EventArgs e)
+    {
+
     }
 }
