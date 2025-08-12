@@ -28,16 +28,16 @@
         /// </summary>
         private void InitializeComponent()
         {
-            DevExpress.XtraEditors.Controls.EditorButtonImageOptions editorButtonImageOptions1 = new DevExpress.XtraEditors.Controls.EditorButtonImageOptions();
-            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject1 = new DevExpress.Utils.SerializableAppearanceObject();
-            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject2 = new DevExpress.Utils.SerializableAppearanceObject();
-            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject3 = new DevExpress.Utils.SerializableAppearanceObject();
-            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject4 = new DevExpress.Utils.SerializableAppearanceObject();
-            DevExpress.XtraEditors.Controls.EditorButtonImageOptions editorButtonImageOptions2 = new DevExpress.XtraEditors.Controls.EditorButtonImageOptions();
-            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject5 = new DevExpress.Utils.SerializableAppearanceObject();
-            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject6 = new DevExpress.Utils.SerializableAppearanceObject();
-            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject7 = new DevExpress.Utils.SerializableAppearanceObject();
-            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject8 = new DevExpress.Utils.SerializableAppearanceObject();
+            DevExpress.XtraEditors.Controls.EditorButtonImageOptions editorButtonImageOptions3 = new DevExpress.XtraEditors.Controls.EditorButtonImageOptions();
+            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject9 = new DevExpress.Utils.SerializableAppearanceObject();
+            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject10 = new DevExpress.Utils.SerializableAppearanceObject();
+            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject11 = new DevExpress.Utils.SerializableAppearanceObject();
+            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject12 = new DevExpress.Utils.SerializableAppearanceObject();
+            DevExpress.XtraEditors.Controls.EditorButtonImageOptions editorButtonImageOptions4 = new DevExpress.XtraEditors.Controls.EditorButtonImageOptions();
+            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject13 = new DevExpress.Utils.SerializableAppearanceObject();
+            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject14 = new DevExpress.Utils.SerializableAppearanceObject();
+            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject15 = new DevExpress.Utils.SerializableAppearanceObject();
+            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject16 = new DevExpress.Utils.SerializableAppearanceObject();
             layoutControl1 = new DevExpress.XtraLayout.LayoutControl();
             btnAddDevice = new DevExpress.XtraEditors.SimpleButton();
             gcDevices = new DevExpress.XtraGrid.GridControl();
@@ -69,10 +69,11 @@
             layoutControl1.Controls.Add(gcDevices);
             layoutControl1.Dock = System.Windows.Forms.DockStyle.Fill;
             layoutControl1.Location = new System.Drawing.Point(0, 0);
+            layoutControl1.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             layoutControl1.Name = "layoutControl1";
             layoutControl1.OptionsView.RightToLeftMirroringApplied = true;
             layoutControl1.Root = Root;
-            layoutControl1.Size = new System.Drawing.Size(1364, 722);
+            layoutControl1.Size = new System.Drawing.Size(1169, 587);
             layoutControl1.TabIndex = 0;
             layoutControl1.Text = "layoutControl1";
             // 
@@ -82,9 +83,10 @@
             btnAddDevice.ImageOptions.Location = DevExpress.XtraEditors.ImageLocation.MiddleCenter;
             btnAddDevice.ImageOptions.SvgImage = Properties.Resources.add_svgrepo_com;
             btnAddDevice.ImageOptions.SvgImageSize = new System.Drawing.Size(30, 30);
-            btnAddDevice.Location = new System.Drawing.Point(1308, 12);
+            btnAddDevice.Location = new System.Drawing.Point(1120, 12);
+            btnAddDevice.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             btnAddDevice.Name = "btnAddDevice";
-            btnAddDevice.Size = new System.Drawing.Size(44, 42);
+            btnAddDevice.Size = new System.Drawing.Size(37, 33);
             btnAddDevice.StyleController = layoutControl1;
             btnAddDevice.TabIndex = 0;
             btnAddDevice.Text = "simpleButton1";
@@ -92,11 +94,13 @@
             // 
             // gcDevices
             // 
-            gcDevices.Location = new System.Drawing.Point(12, 58);
+            gcDevices.EmbeddedNavigator.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            gcDevices.Location = new System.Drawing.Point(12, 49);
             gcDevices.MainView = gvDevices;
+            gcDevices.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             gcDevices.Name = "gcDevices";
             gcDevices.RepositoryItems.AddRange(new DevExpress.XtraEditors.Repository.RepositoryItem[] { repoEditbtn, repoDeletebtn });
-            gcDevices.Size = new System.Drawing.Size(1340, 652);
+            gcDevices.Size = new System.Drawing.Size(1145, 526);
             gcDevices.TabIndex = 2;
             gcDevices.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] { gvDevices });
             // 
@@ -248,38 +252,41 @@
             gvDevices.Appearance.ViewCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
             gvDevices.Appearance.ViewCaption.TextOptions.VAlignment = DevExpress.Utils.VertAlignment.Center;
             gvDevices.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] { gridColumn1, gridColumn2, gridColumn3 });
+            gvDevices.DetailHeight = 284;
             gvDevices.GridControl = gcDevices;
             gvDevices.Name = "gvDevices";
+            gvDevices.OptionsEditForm.PopupEditFormWidth = 686;
             gvDevices.OptionsView.ShowGroupPanel = false;
             // 
             // gridColumn1
             // 
             gridColumn1.Caption = "اسم الجهاز";
-            gridColumn1.MinWidth = 25;
+            gridColumn1.FieldName = "deviceName";
+            gridColumn1.MinWidth = 21;
             gridColumn1.Name = "gridColumn1";
             gridColumn1.OptionsColumn.AllowEdit = false;
             gridColumn1.Visible = true;
             gridColumn1.VisibleIndex = 0;
-            gridColumn1.Width = 94;
+            gridColumn1.Width = 81;
             // 
             // gridColumn2
             // 
             gridColumn2.Caption = "تعديل";
             gridColumn2.ColumnEdit = repoEditbtn;
-            gridColumn2.MaxWidth = 80;
-            gridColumn2.MinWidth = 80;
+            gridColumn2.MaxWidth = 69;
+            gridColumn2.MinWidth = 69;
             gridColumn2.Name = "gridColumn2";
             gridColumn2.Visible = true;
             gridColumn2.VisibleIndex = 1;
-            gridColumn2.Width = 80;
+            gridColumn2.Width = 69;
             // 
             // repoEditbtn
             // 
             repoEditbtn.AutoHeight = false;
-            editorButtonImageOptions1.AllowGlyphSkinning = DevExpress.Utils.DefaultBoolean.True;
-            editorButtonImageOptions1.SvgImage = Properties.Resources.edit_1479_svgrepo_com;
-            editorButtonImageOptions1.SvgImageSize = new System.Drawing.Size(20, 20);
-            repoEditbtn.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Glyph, "", -1, true, true, false, editorButtonImageOptions1, new DevExpress.Utils.KeyShortcut(System.Windows.Forms.Keys.None), serializableAppearanceObject1, serializableAppearanceObject2, serializableAppearanceObject3, serializableAppearanceObject4, "", null, null, DevExpress.Utils.ToolTipAnchor.Default) });
+            editorButtonImageOptions3.AllowGlyphSkinning = DevExpress.Utils.DefaultBoolean.True;
+            editorButtonImageOptions3.SvgImage = Properties.Resources.edit_1479_svgrepo_com;
+            editorButtonImageOptions3.SvgImageSize = new System.Drawing.Size(20, 20);
+            repoEditbtn.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Glyph, "", -1, true, true, false, editorButtonImageOptions3, new DevExpress.Utils.KeyShortcut(System.Windows.Forms.Keys.None), serializableAppearanceObject9, serializableAppearanceObject10, serializableAppearanceObject11, serializableAppearanceObject12, "", null, null, DevExpress.Utils.ToolTipAnchor.Default) });
             repoEditbtn.Name = "repoEditbtn";
             repoEditbtn.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.HideTextEditor;
             // 
@@ -287,20 +294,20 @@
             // 
             gridColumn3.Caption = "حذف";
             gridColumn3.ColumnEdit = repoDeletebtn;
-            gridColumn3.MaxWidth = 80;
-            gridColumn3.MinWidth = 80;
+            gridColumn3.MaxWidth = 69;
+            gridColumn3.MinWidth = 69;
             gridColumn3.Name = "gridColumn3";
             gridColumn3.Visible = true;
             gridColumn3.VisibleIndex = 2;
-            gridColumn3.Width = 80;
+            gridColumn3.Width = 69;
             // 
             // repoDeletebtn
             // 
             repoDeletebtn.AutoHeight = false;
-            editorButtonImageOptions2.AllowGlyphSkinning = DevExpress.Utils.DefaultBoolean.True;
-            editorButtonImageOptions2.SvgImage = Properties.Resources.delete_svgrepo_com;
-            editorButtonImageOptions2.SvgImageSize = new System.Drawing.Size(20, 20);
-            repoDeletebtn.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Glyph, "", -1, true, true, false, editorButtonImageOptions2, new DevExpress.Utils.KeyShortcut(System.Windows.Forms.Keys.None), serializableAppearanceObject5, serializableAppearanceObject6, serializableAppearanceObject7, serializableAppearanceObject8, "", null, null, DevExpress.Utils.ToolTipAnchor.Default) });
+            editorButtonImageOptions4.AllowGlyphSkinning = DevExpress.Utils.DefaultBoolean.True;
+            editorButtonImageOptions4.SvgImage = Properties.Resources.delete_svgrepo_com;
+            editorButtonImageOptions4.SvgImageSize = new System.Drawing.Size(20, 20);
+            repoDeletebtn.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Glyph, "", -1, true, true, false, editorButtonImageOptions4, new DevExpress.Utils.KeyShortcut(System.Windows.Forms.Keys.None), serializableAppearanceObject13, serializableAppearanceObject14, serializableAppearanceObject15, serializableAppearanceObject16, "", null, null, DevExpress.Utils.ToolTipAnchor.Default) });
             repoDeletebtn.Name = "repoDeletebtn";
             repoDeletebtn.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.HideTextEditor;
             // 
@@ -310,25 +317,25 @@
             Root.GroupBordersVisible = false;
             Root.Items.AddRange(new DevExpress.XtraLayout.BaseLayoutItem[] { layoutControlItem1, layoutControlItem2, emptySpaceItem1 });
             Root.Name = "Root";
-            Root.Size = new System.Drawing.Size(1364, 722);
+            Root.Size = new System.Drawing.Size(1169, 587);
             Root.TextVisible = false;
             // 
             // layoutControlItem1
             // 
             layoutControlItem1.Control = gcDevices;
-            layoutControlItem1.Location = new System.Drawing.Point(0, 46);
+            layoutControlItem1.Location = new System.Drawing.Point(0, 37);
             layoutControlItem1.Name = "layoutControlItem1";
-            layoutControlItem1.Size = new System.Drawing.Size(1344, 656);
+            layoutControlItem1.Size = new System.Drawing.Size(1149, 530);
             layoutControlItem1.TextVisible = false;
             // 
             // layoutControlItem2
             // 
             layoutControlItem2.Control = btnAddDevice;
-            layoutControlItem2.Location = new System.Drawing.Point(1296, 0);
-            layoutControlItem2.MaxSize = new System.Drawing.Size(48, 46);
-            layoutControlItem2.MinSize = new System.Drawing.Size(48, 46);
+            layoutControlItem2.Location = new System.Drawing.Point(1108, 0);
+            layoutControlItem2.MaxSize = new System.Drawing.Size(41, 37);
+            layoutControlItem2.MinSize = new System.Drawing.Size(41, 37);
             layoutControlItem2.Name = "layoutControlItem2";
-            layoutControlItem2.Size = new System.Drawing.Size(48, 46);
+            layoutControlItem2.Size = new System.Drawing.Size(41, 37);
             layoutControlItem2.SizeConstraintsType = DevExpress.XtraLayout.SizeConstraintsType.Custom;
             layoutControlItem2.TextVisible = false;
             // 
@@ -336,19 +343,21 @@
             // 
             emptySpaceItem1.Location = new System.Drawing.Point(0, 0);
             emptySpaceItem1.Name = "emptySpaceItem1";
-            emptySpaceItem1.Size = new System.Drawing.Size(1296, 46);
+            emptySpaceItem1.Size = new System.Drawing.Size(1108, 37);
             // 
             // frmDevces
             // 
-            AutoScaleDimensions = new System.Drawing.SizeF(7F, 16F);
+            AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            ClientSize = new System.Drawing.Size(1364, 722);
+            ClientSize = new System.Drawing.Size(1169, 587);
             Controls.Add(layoutControl1);
+            Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             Name = "frmDevces";
             RightToLeft = System.Windows.Forms.RightToLeft.Yes;
             StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             Text = "الاجهزة";
             WindowState = System.Windows.Forms.FormWindowState.Maximized;
+            Load += frmDevces_Load;
             ((System.ComponentModel.ISupportInitialize)layoutControl1).EndInit();
             layoutControl1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)gcDevices).EndInit();

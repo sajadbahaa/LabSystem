@@ -72,7 +72,7 @@
             layoutControl1.Name = "layoutControl1";
             layoutControl1.OptionsView.RightToLeftMirroringApplied = true;
             layoutControl1.Root = Root;
-            layoutControl1.Size = new System.Drawing.Size(1364, 740);
+            layoutControl1.Size = new System.Drawing.Size(1364, 742);
             layoutControl1.TabIndex = 0;
             layoutControl1.Text = "layoutControl1";
             // 
@@ -84,7 +84,7 @@
             gc.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             gc.Name = "gc";
             gc.RepositoryItems.AddRange(new DevExpress.XtraEditors.Repository.RepositoryItem[] { repoEditbtn, repoDeletebtn });
-            gc.Size = new System.Drawing.Size(1340, 678);
+            gc.Size = new System.Drawing.Size(1340, 680);
             gc.TabIndex = 2;
             gc.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] { gv });
             gc.Load += frmCategories_LoadAsync;
@@ -246,8 +246,10 @@
             // gridColumn1
             // 
             gridColumn1.Caption = "اسم التصنيف";
+            gridColumn1.FieldName = "categoryName";
             gridColumn1.MinWidth = 21;
             gridColumn1.Name = "gridColumn1";
+            gridColumn1.OptionsColumn.AllowEdit = false;
             gridColumn1.Visible = true;
             gridColumn1.VisibleIndex = 0;
             gridColumn1.Width = 95;
@@ -317,7 +319,7 @@
             Root.GroupBordersVisible = false;
             Root.Items.AddRange(new DevExpress.XtraLayout.BaseLayoutItem[] { layoutControlItem1, layoutControlItem2, emptySpaceItem2 });
             Root.Name = "Root";
-            Root.Size = new System.Drawing.Size(1364, 740);
+            Root.Size = new System.Drawing.Size(1364, 742);
             Root.TextVisible = false;
             // 
             // layoutControlItem1
@@ -336,7 +338,7 @@
             layoutControlItem2.Control = gc;
             layoutControlItem2.Location = new System.Drawing.Point(0, 38);
             layoutControlItem2.Name = "layoutControlItem2";
-            layoutControlItem2.Size = new System.Drawing.Size(1344, 682);
+            layoutControlItem2.Size = new System.Drawing.Size(1344, 684);
             layoutControlItem2.TextVisible = false;
             // 
             // emptySpaceItem2
@@ -349,7 +351,7 @@
             // 
             AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            ClientSize = new System.Drawing.Size(1364, 740);
+            ClientSize = new System.Drawing.Size(1364, 742);
             Controls.Add(layoutControl1);
             Name = "frmCategories";
             RightToLeft = System.Windows.Forms.RightToLeft.Yes;

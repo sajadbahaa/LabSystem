@@ -29,16 +29,16 @@
         private void InitializeComponent()
         {
             layoutControl1 = new DevExpress.XtraLayout.LayoutControl();
-            Root = new DevExpress.XtraLayout.LayoutControlGroup();
+            btnSave = new DevExpress.XtraEditors.SimpleButton();
             textEdit1 = new DevExpress.XtraEditors.TextEdit();
+            Root = new DevExpress.XtraLayout.LayoutControlGroup();
             layoutControlItem1 = new DevExpress.XtraLayout.LayoutControlItem();
             emptySpaceItem1 = new DevExpress.XtraLayout.EmptySpaceItem();
-            btnSave = new DevExpress.XtraEditors.SimpleButton();
             layoutControlItem2 = new DevExpress.XtraLayout.LayoutControlItem();
             ((System.ComponentModel.ISupportInitialize)layoutControl1).BeginInit();
             layoutControl1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)Root).BeginInit();
             ((System.ComponentModel.ISupportInitialize)textEdit1.Properties).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)Root).BeginInit();
             ((System.ComponentModel.ISupportInitialize)layoutControlItem1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)emptySpaceItem1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)layoutControlItem2).BeginInit();
@@ -57,6 +57,29 @@
             layoutControl1.TabIndex = 0;
             layoutControl1.Text = "layoutControl1";
             // 
+            // btnSave
+            // 
+            btnSave.Appearance.Font = new System.Drawing.Font("Cairo", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
+            btnSave.Appearance.Options.UseFont = true;
+            btnSave.Location = new System.Drawing.Point(17, 61);
+            btnSave.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            btnSave.Name = "btnSave";
+            btnSave.Size = new System.Drawing.Size(233, 31);
+            btnSave.StyleController = layoutControl1;
+            btnSave.TabIndex = 3;
+            btnSave.Text = "حفظ";
+            btnSave.Click += btnSave_Click;
+            // 
+            // textEdit1
+            // 
+            textEdit1.Location = new System.Drawing.Point(17, 17);
+            textEdit1.Name = "textEdit1";
+            textEdit1.Properties.Appearance.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
+            textEdit1.Properties.Appearance.Options.UseFont = true;
+            textEdit1.Size = new System.Drawing.Size(389, 28);
+            textEdit1.StyleController = layoutControl1;
+            textEdit1.TabIndex = 4;
+            // 
             // Root
             // 
             Root.AppearanceItemCaption.Font = new System.Drawing.Font("Cairo", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
@@ -72,16 +95,6 @@
             Root.Size = new System.Drawing.Size(515, 110);
             Root.TextVisible = false;
             // 
-            // textEdit1
-            // 
-            textEdit1.Location = new System.Drawing.Point(17, 17);
-            textEdit1.Name = "textEdit1";
-            textEdit1.Properties.Appearance.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
-            textEdit1.Properties.Appearance.Options.UseFont = true;
-            textEdit1.Size = new System.Drawing.Size(388, 28);
-            textEdit1.StyleController = layoutControl1;
-            textEdit1.TabIndex = 4;
-            // 
             // layoutControlItem1
             // 
             layoutControlItem1.Control = textEdit1;
@@ -96,18 +109,6 @@
             emptySpaceItem1.Location = new System.Drawing.Point(247, 44);
             emptySpaceItem1.Name = "emptySpaceItem1";
             emptySpaceItem1.Size = new System.Drawing.Size(248, 46);
-            // 
-            // btnSave
-            // 
-            btnSave.Appearance.Font = new System.Drawing.Font("Cairo", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
-            btnSave.Appearance.Options.UseFont = true;
-            btnSave.Location = new System.Drawing.Point(17, 61);
-            btnSave.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            btnSave.Name = "btnSave";
-            btnSave.Size = new System.Drawing.Size(233, 31);
-            btnSave.StyleController = layoutControl1;
-            btnSave.TabIndex = 3;
-            btnSave.Text = "حفظ";
             // 
             // layoutControlItem2
             // 
@@ -130,10 +131,11 @@
             RightToLeft = System.Windows.Forms.RightToLeft.Yes;
             StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             Text = "اضافة او تعديل صنف";
+            Load += frmAddEditCategory_Load;
             ((System.ComponentModel.ISupportInitialize)layoutControl1).EndInit();
             layoutControl1.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)Root).EndInit();
             ((System.ComponentModel.ISupportInitialize)textEdit1.Properties).EndInit();
+            ((System.ComponentModel.ISupportInitialize)Root).EndInit();
             ((System.ComponentModel.ISupportInitialize)layoutControlItem1).EndInit();
             ((System.ComponentModel.ISupportInitialize)emptySpaceItem1).EndInit();
             ((System.ComponentModel.ISupportInitialize)layoutControlItem2).EndInit();

@@ -1,13 +1,9 @@
-﻿using DevExpress.XtraEditors;
-using DevExpress.XtraGrid.Columns;
+﻿
 using LAB.ApiClient;
 using LAB.ApiClient.Data;
-using LAB.ApiClient.Helper;
 using System;
 using System.ComponentModel;
-using System.Linq;
 using System.Threading.Tasks;
-using System.Windows.Controls;
 using System.Windows.Forms;
 
 namespace LAB_Pl.Categories;
@@ -30,12 +26,10 @@ public partial class frmCategories : DevExpress.XtraEditors.XtraForm
             return;
         }
 
-        _categories = new BindingList<CategoriesDto>(res.Value.ToList());
+        _categories = new BindingList<CategoriesDto>([.. res.Value]);
         _bs = new BindingSource { DataSource = _categories };
 
         gc.DataSource = _bs;
-
-        gridColumn1.FieldName = "categoryName";
     }
 
     private void frmCategories_LoadAsync(object sender, System.EventArgs e) => _ = _LoadData();
@@ -44,8 +38,6 @@ public partial class frmCategories : DevExpress.XtraEditors.XtraForm
     {
         frmAddEditCategory frm = new();
         frm.ShowDialog();
-
-        _ = _LoadData();
     }
 
     private async void repoDeletebtn_Click(object sender, System.EventArgs e)
@@ -98,6 +90,18 @@ public partial class frmCategories : DevExpress.XtraEditors.XtraForm
 
     private void repoEditbtn_Click(object sender, System.EventArgs e)
     {
+        var view = gv;
+        int rowHandle = view.FocusedRowHandle;
+        if (rowHandle < 0) return;
 
+        var item = view.GetRow(rowHandle) as CategoriesDto;
+        if (item is null) return;
+
+        using var f = new frmAddEditCategory(item);
+        if (f.ShowDialog(this) == DialogResult.OK && f.SavedItem is not null)
+        {
+            int idx = _categories.IndexOf(item);
+            if (idx >= 0) _categories[idx] = f.SavedItem;
+        }
     }
 }
