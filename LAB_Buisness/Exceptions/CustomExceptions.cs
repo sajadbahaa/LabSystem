@@ -1,11 +1,39 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Microsoft.AspNetCore.Http;
 
 namespace LAB_Buisness.Exceptions
 {
+    public sealed class ApiEnvelope<T>
+    {
+        public bool Success { get; init; }
+        public int StatusCode { get; init; }
+        public string? Message { get; init; }
+        public T? Data { get; init; }
+        public string? Error { get; init; }
+        public Dictionary<string, string[]>? Errors { get; init; }
+        public string? Path { get; init; }
+       
+        public static ApiEnvelope<T> Ok(T? data, string? message = null, int statusCode = StatusCodes.Status200OK, HttpContext? ctx = null)
+            => new()
+            {
+                Success = true,
+                StatusCode = statusCode,
+                Message = message ?? "تمت العملية بنجاح.",
+                Data = data,
+                Path = ctx?.Request.Path,
+            };
+
+        public static ApiEnvelope<T> Fail(string message, int statusCode, string? error = null, Dictionary<string, string[]>? errors = null, HttpContext? ctx = null)
+            => new()
+            {
+                Success = false,
+                StatusCode = statusCode,
+                Message = message,
+                Error = error,
+                Errors = errors,
+                Path = ctx?.Request.Path,
+            };
+    }
+
     public static class CustomExceptions
     {
         public class NotFoundException : Exception

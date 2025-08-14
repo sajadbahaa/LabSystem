@@ -44,13 +44,12 @@ public partial class frmAddEditCategory : DevExpress.XtraEditors.XtraForm
             var res = await clsCategory.UpdateAsync(dtoToUpdate);
             if (!res.IsSuccess)
             {
-                MessageBox.Show(res.Error?.Message ?? "فشل التعديل");
+                MessageBox.Show(res.Message ?? "فشل التعديل");
                 return;
             }
 
             SavedItem = dtoToUpdate;
 
-            clsCategory.InvalidateCache();
             this.DialogResult = System.Windows.Forms.DialogResult.OK;
             this.Close();
         }
@@ -60,16 +59,15 @@ public partial class frmAddEditCategory : DevExpress.XtraEditors.XtraForm
             var res = await clsCategory.AddAsync(dto);
             if (!res.IsSuccess)
             {
-                MessageBox.Show(res.Error!.Message);
+                MessageBox.Show(res.Message);
                 return;
             }
 
-            SavedItem = new CategoriesDto(res.Value.Id ?? 0, name);
+            SavedItem = new CategoriesDto(res.Value ?? 0, name);
 
-            MessageBox.Show(res.Value.Message);
+            MessageBox.Show(res.Message ?? "تم الحفظ");
             DialogResult = System.Windows.Forms.DialogResult.OK;
             Close();
         }
     }
-
 }

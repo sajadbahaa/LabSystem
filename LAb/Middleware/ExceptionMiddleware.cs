@@ -1,4 +1,6 @@
-﻿using System.Net;
+﻿using LAB_Buisness.Exceptions;
+using Microsoft.EntityFrameworkCore;
+using System.Net;
 using System.Text.Json;
 using static LAB_Buisness.Exceptions.CustomExceptions;
 
@@ -15,44 +17,42 @@ public class ExceptionMiddleware
         _env = env;
     }
 
-    public async Task InvokeAsync(HttpContext context)
+    public async Task Invoke(HttpContext context)
     {
         try
         {
             await _next(context);
         }
+        catch (DbUpdateException ex)
+        {
+            _logger.LogError(ex, "DB error");
+            await WriteEnvelope(context,
+                ApiEnvelope<object>.Fail(
+                    message: "لا يمكن إتمام العملية: هناك قيود علاقات تمنع التعديل/الحذف.",
+                    statusCode: StatusCodes.Status409Conflict,
+                    error: nameof(DbUpdateException),
+                    ctx: context));
+        }
         catch (Exception ex)
         {
-            _logger.LogError(ex, "Unhandled exception for path {Path}", context.Request.Path);
+            _logger.LogError(ex, "Unhandled error");
+            var msg = (_env.IsDevelopment())
+                ? ex.Message
+                : "حدث خطأ غير متوقع. الرجاء المحاولة لاحقًا.";
 
-            context.Response.ContentType = "application/json";
-
-            int statusCode = ex switch
-            {
-                BadRequestException => (int)HttpStatusCode.BadRequest,
-                NotFoundException => (int)HttpStatusCode.NotFound,
-                UnauthorizedAccessException => (int)HttpStatusCode.Unauthorized,
-                ConflictException => (int)HttpStatusCode.Conflict,
-                ForbiddenException => (int)HttpStatusCode.Forbidden,
-                ExpectationFailedException => (int)HttpStatusCode.ExpectationFailed,
-                RequestTimeoutException => (int)HttpStatusCode.RequestTimeout,
-                InternalServerErrorException => (int)HttpStatusCode.InternalServerError,
-                _ => (int)HttpStatusCode.InternalServerError,
-            };
-            context.Response.StatusCode = statusCode;
-
-            var errorResponse = new LAB_Buisness.Exceptions.ErrorResponse
-            {
-                StatusCode = statusCode,
-                Message = (statusCode == 500 && !_env.IsDevelopment())
-                    ? "حدث خطأ غير متوقع. الرجاء المحاولة لاحقًا."
-                    : ex.Message,
-                Error = ex.GetType().Name,
-                Path = _env.IsDevelopment() ? context.Request.Path : null
-            };
-
-            var options = new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.CamelCase };
-            await context.Response.WriteAsync(JsonSerializer.Serialize(errorResponse, options));
+            await WriteEnvelope(context,
+                ApiEnvelope<object>.Fail(
+                    message: msg,
+                    statusCode: StatusCodes.Status500InternalServerError,
+                    error: ex.GetType().Name,
+                    ctx: context));
         }
+    }
+
+    private static async Task WriteEnvelope(HttpContext ctx, ApiEnvelope<object> envelope)
+    {
+        ctx.Response.ContentType = "application/json; charset=utf-8";
+        ctx.Response.StatusCode = envelope.StatusCode;
+        await ctx.Response.WriteAsJsonAsync(envelope);
     }
 }

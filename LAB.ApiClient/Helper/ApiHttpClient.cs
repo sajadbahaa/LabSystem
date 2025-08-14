@@ -17,7 +17,7 @@ public static class ApiHttpClient
     {
         var c = new HttpClient(_handler, disposeHandler: false)
         {
-            BaseAddress = new Uri("https://labsystemapi.runasp.net/api/"),
+            BaseAddress = new Uri("https://localhost:7059/api/"),
             Timeout = Timeout.InfiniteTimeSpan // نتحكم بالمهلة على مستوى الطلب
         };
         c.DefaultRequestHeaders.Accept.Clear();

@@ -19,10 +19,10 @@ public partial class frmCategories : DevExpress.XtraEditors.XtraForm
     }
     private async Task _LoadData()
     {
-        var res = await clsCategory.GetAllAsync(useCache: false);
+        var res = await clsCategory.GetAllAsync();
         if (!res.IsSuccess)
         {
-            MessageBox.Show($"حدث خطأ أثناء تحميل البيانات: {res.Error?.Message}", "خطأ", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            MessageBox.Show($"حدث خطأ أثناء تحميل البيانات: {res.Message}", "خطأ", MessageBoxButtons.OK, MessageBoxIcon.Error);
             return;
         }
 
@@ -38,11 +38,12 @@ public partial class frmCategories : DevExpress.XtraEditors.XtraForm
     {
         frmAddEditCategory frm = new();
         frm.ShowDialog();
+
+        _categories.Add(frm.SavedItem);
     }
 
     private async void repoDeletebtn_Click(object sender, System.EventArgs e)
     {
-
         var view = gv;
         if (view == null) return;
 
@@ -64,19 +65,24 @@ public partial class frmCategories : DevExpress.XtraEditors.XtraForm
         {
              var res =  await clsCategory.DeleteAsync(item.categoryID);
 
+            //if (!res.IsSuccess)
+            //{
+            //    string extra = "";
+            //    if (res.Error?.StatusCode != null) extra += $" (HTTP {res.Error.StatusCode})";
+
+            //    MessageBox.Show($"فشل الحذف: {res.Error?.Message}{extra}", "خطأ",
+            //        MessageBoxButtons.OK, MessageBoxIcon.Error);
+            //    return;
+            //}
             if (!res.IsSuccess)
             {
-                string extra = "";
-                if (res.Error?.StatusCode != null) extra += $" (HTTP {res.Error.StatusCode})";
-
-                MessageBox.Show($"فشل الحذف: {res.Error?.Message}{extra}", "خطأ",
-                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                var msg = res.Message ?? res.Error ?? "فشل الحذف.";
+                MessageBox.Show(msg, "خطأ", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
-
+            var ok = res.Message ?? res.Value ?? "تم الحذف بنجاح.";
+            MessageBox.Show(ok, "تم", MessageBoxButtons.OK, MessageBoxIcon.Information);
             _categories.Remove(item);
-
-            clsCategory.InvalidateCache();
         }
         catch (TaskCanceledException)
         {

@@ -33,10 +33,10 @@ namespace LAB_Buisness.Services
             return device.DeviceID;
         }
 
-        public async Task<bool> UpdateAsync(DeviesDto deviceDto, short id)
+        public async Task<bool> UpdateAsync(DeviesDto deviceDto)
         {
 
-            var device = await _unitOfWork.Devices.GetByIdAsync(id);
+            var device = await _unitOfWork.Devices.GetByIdAsync(deviceDto.DeviceID);
             if (device == null)
             {
                 return false;
@@ -49,6 +49,8 @@ namespace LAB_Buisness.Services
 
         public async Task<bool> DeleteAsync(short id)
         {
+            if (id <= 0)
+                return false;
             await _unitOfWork.Devices.DeleteAsync(id);
             return await _unitOfWork.CommitAsync()>0;
         }

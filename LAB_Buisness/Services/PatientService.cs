@@ -17,7 +17,7 @@ namespace LAB_Buisness.Services
             _mapper = mapper;
         }
 
-        public async Task<List<PatientDto>?>? GetAllAsync(byte pageNumber,byte pageView)
+        public async Task<List<PatientDto>?> GetAllAsync(byte pageNumber,byte pageView)
         {
         var list = await _unitOfWork.Patients.GetAllAsQueryable(true).
                 Skip((pageNumber-1 ) *pageView ).Take(pageView).Include(x=>x.Person)

@@ -89,88 +89,127 @@ public sealed class clsCategory
     }
 
     // Add:
-    public static async Task<ApiResult<OpMessage>> AddAsync(CategoriesDto dto, CancellationToken ct = default)
+    public static async Task<ApiResult<short?>> AddAsync(CategoriesDto dto, CancellationToken ct = default)
     {
+        //try
+        //{
+        //    var res = await ApiHttpClient.Client.PostAsJsonAsync("Categories/AddOne", dto, _json, ct).ConfigureAwait(false);
+
+        //    if (!res.IsSuccessStatusCode)
+        //    {
+        //        var err = await res.Content.ReadAsStringAsync(ct).ConfigureAwait(false);
+        //        return ApiResult<OpMessage>.Fail("فشل حفظ التصنيف", (int)res.StatusCode, err);
+        //    }
+
+        //    await using var stream = await res.Content.ReadAsStreamAsync(ct).ConfigureAwait(false);
+        //    short? id = null;
+
+        //    try
+        //    {
+        //        using var doc = await JsonDocument.ParseAsync(stream, cancellationToken: ct).ConfigureAwait(false);
+        //        var root = doc.RootElement;
+
+        //         if (root.TryGetProperty("categoryID", out var idEl2) && idEl2.TryGetInt16(out var id2))
+        //            id = id2;
+        //    }
+        //    catch
+        //    {
+        //       return ApiResult<OpMessage>.Fail("خطأ في تحليل البيانات", null, "فشل في قراءة الرسالة أو المعرف من الخادم");
+        //    }
+        //    InvalidateCache();
+        //    return ApiResult<OpMessage>.Success(new OpMessage("تم الحفظ", id));
+        //}
+        //catch (TaskCanceledException)
+        //{
+        //    return ApiResult<OpMessage>.Fail("انتهت مهلة الطلب", 408);
+        //}
+        //catch (Exception ex)
+        //{
+        //    return ApiResult<OpMessage>.Fail("خطأ غير متوقع", null, ex.Message);
+        //}
+
         try
         {
-            var res = await ApiHttpClient.Client.PostAsJsonAsync("Categories/AddOne", dto, _json, ct).ConfigureAwait(false);
+            var res = await ApiHttpClient.Client.PostAsJsonAsync("Categories/AddOne", dto, _json, ct)
+                                                .ConfigureAwait(false);
 
-            if (!res.IsSuccessStatusCode)
-            {
-                var err = await res.Content.ReadAsStringAsync(ct).ConfigureAwait(false);
-                return ApiResult<OpMessage>.Fail("فشل حفظ التصنيف", (int)res.StatusCode, err);
-            }
+            var parsed = await ApiClientHelpers.ReadEnvelopeAsync<short>(res, ct);
 
-            await using var stream = await res.Content.ReadAsStreamAsync(ct).ConfigureAwait(false);
-            string msg = "تم الحفظ";
-            short? id = null;
+            if (!parsed.IsSuccess)
+                return ApiResult<short?>.Fail(parsed.Message ?? "فشل حفظ الجهاز",
+                                              parsed.StatusCode, parsed.Error, parsed.Errors, parsed.Raw);
 
-            try
-            {
-                using var doc = await JsonDocument.ParseAsync(stream, cancellationToken: ct).ConfigureAwait(false);
-                var root = doc.RootElement;
-
-                if (root.TryGetProperty("message", out var m) && m.ValueKind == JsonValueKind.String)
-                    msg = m.GetString()!.Trim();
-
-                if (root.TryGetProperty("id", out var idEl) && idEl.TryGetInt16(out var id1))
-                    id = id1;
-                else if (root.TryGetProperty("CategoryID", out var idEl2) && idEl2.TryGetInt16(out var id2))
-                    id = id2; // دعم مفتاح مختلف إن API قديم
-            }
-            catch
-            {
-                // ماكو JSON؟ عادي… نخلي الرسالة الافتراضية
-            }
-
-            return ApiResult<OpMessage>.Success(new OpMessage(msg, id));
+            InvalidateCache();
+            return ApiResult<short?>.Success(parsed.Value, parsed.StatusCode, parsed.Message, parsed.Raw);
         }
         catch (TaskCanceledException)
         {
-            return ApiResult<OpMessage>.Fail("انتهت مهلة الطلب", 408);
+            return ApiResult<short?>.Fail("Request timed out", 408);
         }
         catch (Exception ex)
         {
-            return ApiResult<OpMessage>.Fail("خطأ غير متوقع", null, ex.Message);
+            return ApiResult<short?>.Fail("Unexpected error", null, ex.Message);
         }
     }
 
     // Update:
-    public static async Task<ApiResult<OpMessage>> UpdateAsync(CategoriesDto dto, CancellationToken ct = default)
+    public static async Task<ApiResult<string?>> UpdateAsync(CategoriesDto dto, CancellationToken ct = default)
     {
+        //try
+        //{
+        //    var res = await ApiHttpClient.Client.PutAsJsonAsync("Categories/Update", dto, _json, ct).ConfigureAwait(false);
+
+        //    if (res.StatusCode == HttpStatusCode.NoContent)
+        //        return ApiResult<OpMessage>.Success(new OpMessage("تم التعديل", null));
+
+        //    if (!res.IsSuccessStatusCode)
+        //    {
+        //        var err = await res.Content.ReadAsStringAsync(ct).ConfigureAwait(false);
+        //        return ApiResult<OpMessage>.Fail("فشل تعديل التصنيف", (int)res.StatusCode, err);
+        //    }
+
+        //    await using var stream = await res.Content.ReadAsStreamAsync(ct).ConfigureAwait(false);
+        //    string msg = "تم التعديل";
+
+        //    try
+        //    {
+        //        using var doc = await JsonDocument.ParseAsync(stream, cancellationToken: ct).ConfigureAwait(false);
+        //        if (doc.RootElement.TryGetProperty("message", out var m) && m.ValueKind == JsonValueKind.String)
+        //            msg = m.GetString()!.Trim();
+        //    }
+        //    catch {}
+        //    InvalidateCache();
+        //    return ApiResult<OpMessage>.Success(new OpMessage(msg, null));
+        //}
+        //catch (TaskCanceledException)
+        //{
+        //    return ApiResult<OpMessage>.Fail("انتهت مهلة الطلب", 408);
+        //}
+        //catch (Exception ex)
+        //{
+        //    return ApiResult<OpMessage>.Fail("خطأ غير متوقع", null, ex.Message);
+        //}
+
         try
         {
             var res = await ApiHttpClient.Client.PutAsJsonAsync("Categories/Update", dto, _json, ct).ConfigureAwait(false);
 
-            if (res.StatusCode == HttpStatusCode.NoContent)
-                return ApiResult<OpMessage>.Success(new OpMessage("تم التعديل", null));
+            var parsed = await ApiClientHelpers.ReadEnvelopeAsync<string>(res, ct);
 
-            if (!res.IsSuccessStatusCode)
-            {
-                var err = await res.Content.ReadAsStringAsync(ct).ConfigureAwait(false);
-                return ApiResult<OpMessage>.Fail("فشل تعديل التصنيف", (int)res.StatusCode, err);
-            }
+            if (!parsed.IsSuccess)
+                return ApiResult<string?>.Fail(parsed.Message ?? "فشل تحديث الجهاز", parsed.StatusCode, parsed.Error, parsed.Errors, parsed.Raw);
 
-            await using var stream = await res.Content.ReadAsStreamAsync(ct).ConfigureAwait(false);
-            string msg = "تم التعديل";
-
-            try
-            {
-                using var doc = await JsonDocument.ParseAsync(stream, cancellationToken: ct).ConfigureAwait(false);
-                if (doc.RootElement.TryGetProperty("message", out var m) && m.ValueKind == JsonValueKind.String)
-                    msg = m.GetString()!.Trim();
-            }
-            catch { /* تجاهل ونستخدم الافتراضي */ }
-
-            return ApiResult<OpMessage>.Success(new OpMessage(msg, null));
+            InvalidateCache();
+            var msg = parsed.Message ?? parsed.Value ?? "تم التعديل";
+            return ApiResult<string?>.Success(msg, parsed.StatusCode, parsed.Message, parsed.Raw);
         }
         catch (TaskCanceledException)
         {
-            return ApiResult<OpMessage>.Fail("انتهت مهلة الطلب", 408);
+            return ApiResult<string?>.Fail("Request timed out", 408);
         }
         catch (Exception ex)
         {
-            return ApiResult<OpMessage>.Fail("خطأ غير متوقع", null, ex.Message);
+            return ApiResult<string?>.Fail("Unexpected error", null, ex.Message);
         }
     }
 
@@ -187,6 +226,7 @@ public sealed class clsCategory
             }
 
             var msg = await res.Content.ReadAsStringAsync(ct);
+            InvalidateCache();
             return ApiResult<string>.Success(msg);
         }
         catch (TaskCanceledException)

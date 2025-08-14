@@ -1,4 +1,5 @@
 ﻿using LAB_Buisness.DTOs;
+using LAB_Buisness.Exceptions;
 using LAB_Buisness.Services;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -16,63 +17,60 @@ namespace LAb.Controllers
             _devicesService = devicesService;
         }
 
-        
         [HttpGet("GetAll")]
         public async Task<IActionResult> GetDevices()
         {
-            var devices = await _devicesService.GetAllAsync();
-            if (devices == null || !devices.Any())
-            {
-                return NotFound("Device not Found!");
-            }
-            return Ok(devices);
+            var items = await _devicesService.GetAllAsync();
+            return Ok(ApiEnvelope<IEnumerable<DeviesDto>>.Ok(items, "تم الجلب بنجاح.", ctx: HttpContext));
         }
 
         [HttpGet("GetById{id}")]
         public async Task<IActionResult> GetDeviceById(ushort id)
         {
-            var device = await _devicesService.GetByIdAsync(id);
-            if (device == null)
-            {
-                return NotFound("Device not Found!");
-            }
-            return Ok(device);
+            var item = await _devicesService.GetByIdAsync(id);
+            if (item is null)
+                return NotFound(ApiEnvelope<object>.Fail("العنصر غير موجود.", 404, error: "NotFound", ctx: HttpContext));
+
+            return Ok(ApiEnvelope<DeviesDto>.Ok(item, "تم الجلب بنجاح.", ctx: HttpContext));
         }
 
         [HttpPost("Add")]
         public async Task<IActionResult> AddDevice([FromBody] DeviesDto deviceDto)
         {
-            int? result = await _devicesService.AddAsync(deviceDto);
-            if (result > 0)
-            {
-                return Ok(new { id = result });
-            }
-            return BadRequest("Failed to add device.");
+            int? id = await _devicesService.AddAsync(deviceDto);
+            var data = new { id };
+            return StatusCode(StatusCodes.Status201Created,
+                ApiEnvelope<object>.Ok(data, "تمت الإضافة بنجاح.", StatusCodes.Status201Created, HttpContext));
         }
 
-        [HttpPut("Update/{id}")]
-        public async Task<IActionResult> UpdateDevice([FromBody] DeviesDto deviceDto, short id)
+        [HttpPut("Update")]
+        public async Task<IActionResult> UpdateDevice([FromBody] DeviesDto deviceDto)
         {
-            bool result = await _devicesService.UpdateAsync(deviceDto, id);
-            return !result ? NotFound("Failled Updated") : Ok("Device updated successfully.");
+            bool ok = await _devicesService.UpdateAsync(deviceDto);
+            if (!ok)
+                return NotFound(ApiEnvelope<object>.Fail("العنصر غير موجود.", 404, "NotFound", ctx: HttpContext));
+
+            return Ok(ApiEnvelope<object>.Ok(null, "تم التعديل بنجاح.", ctx: HttpContext));
         }
 
         [HttpDelete("Delete{id}")]
         public async Task<IActionResult> DeleteDevice(short id)
         {
             bool result = await _devicesService.DeleteAsync(id);
-            return !result ? NotFound("Device not delete.") : Ok("Device deleted successfully.");
+            if (!result)
+                return Conflict(ApiEnvelope<object>.Fail("لا يمكن الحذف لوجود سجلات مرتبطة.", 409, "HasReferences", ctx: HttpContext));
+
+            return Ok(ApiEnvelope<object>.Ok(null, "تم الحذف بنجاح.", ctx: HttpContext));
         }
 
         [HttpGet("GetByName{name}")]
         public async Task<IActionResult> GetDeviceByName(string name)
         {
-            var device = await _devicesService.GetByNameAsync(name);
-            if (device == null)
-            {
-                return NotFound("Device not Found!");
-            }
-            return Ok(device);
+            var item = await _devicesService.GetByNameAsync(name);
+            if (item is null)
+                return NotFound(ApiEnvelope<object>.Fail("العنصر غير موجود.", 404, error: "NotFound", ctx: HttpContext));
+
+            return Ok(ApiEnvelope<DeviesDto>.Ok(item, "تم الجلب بنجاح.", ctx: HttpContext));
         }
     }
 }
