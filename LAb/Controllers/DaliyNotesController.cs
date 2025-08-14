@@ -1,4 +1,5 @@
 ﻿using LAB_Buisness.DTOs;
+using LAB_Buisness.Exceptions;
 using LAB_Buisness.Services;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -16,22 +17,20 @@ namespace LAb.Controllers
             _daliyNoteService = daliyNoteService;
         }
 
-        [HttpGet("GetAll")]
-        public async Task<IActionResult> GetAll()
+        [HttpGet("GetAll{numpage}")]
+        public async Task<IActionResult> GetAll(short numpage)
         {
-            var result = await _daliyNoteService.GetAllAsync();
-            return Ok(result);
+            var result = await _daliyNoteService.GetAllAsync(numpage);
+           return Ok(ApiEnvelope<IEnumerable<DaliyNoteDto>>.Ok(result, "تم الجلب بنجاح.",ctx: HttpContext));
         }
 
         [HttpGet("GetById/{id}")]
         public async Task<IActionResult> GetById(int id)
         {
             var result = await _daliyNoteService.GetByIdAsync(id);
-            if (result == null)
-            {
-                return NotFound($"Daily note with ID {id} not found.");
-            }
-            return Ok(result);
+            return result == null
+                ? NotFound(ApiEnvelope<object>.Fail("العنصر غير موجود.", 404, error: "Not Found", ctx: HttpContext))
+                : Ok(ApiEnvelope<DaliyNoteDto>.Ok(result, "تم الجلب بنجاح.", ctx: HttpContext));
         }
 
         [HttpPost("Add")]
@@ -40,7 +39,9 @@ namespace LAb.Controllers
         public async Task<IActionResult> Add([FromBody] DaliyNoteDto dto)
         {
             int ?id = await _daliyNoteService.AddOneAsync(dto);
-            return id==null?BadRequest("Failled Adding"): Ok(new { DaliyNoteID = id });
+            return id.HasValue
+                ? Ok(ApiEnvelope<int>.Ok(id.Value, "تم الإضافة بنجاح.", ctx: HttpContext))
+                : BadRequest(ApiEnvelope<object>.Fail("فشل في إضافة الملاحظة اليومية.", 400, error: "Bad Request", ctx: HttpContext));
         }
 
         [HttpPut("Update")]
@@ -49,7 +50,9 @@ namespace LAb.Controllers
         public async Task<IActionResult> Update([FromBody] DaliyNoteDto dto)
         {
             bool isUpdated = await _daliyNoteService.UpdateAsync(dto);
-            return !isUpdated ? NotFound("Daily note not found"): Ok("Daily note updated successfully");
+            return isUpdated
+                ? Ok(ApiEnvelope<object>.Ok(null, "تم التحديث بنجاح.", ctx: HttpContext))
+                : BadRequest(ApiEnvelope<object>.Fail("فشل في تحديث الملاحظة اليومية.", 400, error: "Bad Request", ctx: HttpContext));
         }
 
         [HttpDelete("Delete/{id}")]
@@ -58,7 +61,9 @@ namespace LAb.Controllers
         public async Task<IActionResult> Delete(int id)
         {
             bool isDeleted = await _daliyNoteService.DeleteAsync(id);
-            return !isDeleted ? NotFound($"Daily note with ID {id} not found.") : Ok("Daily note deleted successfully");
+           return isDeleted
+                ? Ok(ApiEnvelope<object>.Ok(null, "تم الحذف بنجاح.", ctx: HttpContext))
+                : BadRequest(ApiEnvelope<object>.Fail("فشل في حذف الملاحظة اليومية.", 400, error: "Bad Request", ctx: HttpContext));
         }
     }
 }

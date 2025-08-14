@@ -1,4 +1,5 @@
 ﻿using LAB_Buisness.DTOs;
+using LAB_Buisness.Exceptions;
 using LAB_Buisness.Services;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -16,25 +17,29 @@ namespace LAb.Controllers
             _doctorsService = patientService;
         }
 
-        [HttpGet("GetAll")]
-        public async Task<IActionResult> GetAll()
+        [HttpGet("GetAll{numpage}")]
+        public async Task<IActionResult> GetAll(short numpage)
         {
-            var doctors = await _doctorsService.GetAllAsync();
-            return Ok(doctors);
+            var doctors = await _doctorsService.GetAllAsync(numpage);
+            return Ok(ApiEnvelope<IEnumerable<DoctorsDto>>.Ok(doctors,"تم الجلب بنجاح.",ctx: HttpContext));
         }
 
         [HttpGet("GetById/{Id}")]
         public async Task<IActionResult> GetById(int Id)
         {
             var doctor = await _doctorsService.GetByIdAsync(Id);
-            return doctor != null ? Ok(doctor) : NotFound("Doctor not Found!");
+            return doctor == null
+                ? NotFound(ApiEnvelope<object>.Fail("العنصر غير موجود.", 404, error: "Not Found", ctx: HttpContext))
+                : Ok(ApiEnvelope<DoctorsDto>.Ok(doctor, "تم الجلب بنجاح.", ctx: HttpContext));
         }
 
         [HttpPost("AddOne")]
         public async Task<IActionResult> AddNewOne([FromBody] DoctorsDto dto)
         {
             int addedDoctor = await _doctorsService.AddOneAsync(dto);
-            return Ok(new { DoctorID = addedDoctor });
+            return addedDoctor > 0
+                ? Ok(ApiEnvelope<int>.Ok(addedDoctor, "تم الاضافة بنجاح.", ctx: HttpContext))
+                : BadRequest(ApiEnvelope<object>.Fail("فشل في الاضافة", 400, error: "Bad Request", ctx: HttpContext));
         }
 
         [HttpPut("Update")]
@@ -42,7 +47,9 @@ namespace LAb.Controllers
         {
             bool isUpdated = await _doctorsService.UpdateAsync(dto);
 
-            return isUpdated ? Ok("Doctor updated successfully") : BadRequest("Failled Update");
+            return isUpdated
+                ? Ok(ApiEnvelope<bool>.Ok(isUpdated, "تم التحديث بنجاح.", ctx: HttpContext))
+                : BadRequest(ApiEnvelope<object>.Fail("فشل في التحديث", 400, error: "Bad Request", ctx: HttpContext));
         }
 
         [HttpDelete("Delete/{id}")]
@@ -50,7 +57,9 @@ namespace LAb.Controllers
         {
             bool isDeleted = await _doctorsService.DeleteAsync(id);
 
-            return isDeleted? Ok("Doctor deleted successfully"):BadRequest("Failled Delete");
+           return isDeleted
+                ? Ok(ApiEnvelope<bool>.Ok(isDeleted, "تم الحذف بنجاح.", ctx: HttpContext))
+                : NotFound(ApiEnvelope<object>.Fail("العنصر غير موجود.", 404, error: "Not Found", ctx: HttpContext));
         }
     }
 }

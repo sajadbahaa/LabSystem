@@ -9,9 +9,9 @@ namespace LAB_Buisness.Services;
 
 public class ActivityLogService(IMapper _mapper, IUnitOfWork _unitOfWork)
 {
-    public async Task<IEnumerable<ActivityLogsDto>> GetAllAsync()
+    public async Task<IEnumerable<ActivityLogsDto>> GetAllAsync(short NumPage = 1)
     {
-        return await _unitOfWork.ActivityLogs.GetAllAsQueryable(true)
+        return await _unitOfWork.ActivityLogs.GetAllAsQueryable(true).Skip((NumPage - 1) * 20).Take(20)
             .ProjectTo<ActivityLogsDto>(_mapper.ConfigurationProvider).ToListAsync();
     }
 

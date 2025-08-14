@@ -18,9 +18,11 @@ public class AnalycesPatientsService
         _mapper = mapper;
     }
 
-    public async Task<IEnumerable<AnalzePatientDtos>> GetAllAsync()
+    public async Task<IEnumerable<AnalzePatientDtos>> GetAllAsync(short Numpage = 1)
     {
-        return await _unitOfWork.AnalycesPatients.GetAllAsQueryable(true)
+        return await _unitOfWork.AnalycesPatients.GetAllAsQueryable(true).Skip((Numpage - 1) * 20)
+            .Take(20)
+            .OrderByDescending(x => x.AnylisePatientID)
           .ProjectTo<AnalzePatientDtos>(_mapper.ConfigurationProvider).ToListAsync();
     }
 

@@ -1,4 +1,5 @@
 ﻿using LAB_Buisness.DTOs;
+using LAB_Buisness.Exceptions;
 using LAB_Buisness.Services;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -20,7 +21,8 @@ namespace LAb.Controllers
         public async Task<IActionResult> GetAll()
         {
             var people = await _PersonService.GetAllAsync();
-            return Ok(people);
+            return Ok(ApiEnvelope<IEnumerable<PeopleDto>>
+                .Ok(people,"تم الجلب بنجاح",ctx: HttpContext));
         }
 
         [HttpGet("GetById/{Id}")]
@@ -28,14 +30,18 @@ namespace LAb.Controllers
         {
             var Person = await _PersonService.GetByIdAsync(Id);
 
-            return Person == null ? BadRequest("Person Not Found") : Ok(Person);
+            return Person != null 
+                ? Ok(ApiEnvelope<PeopleDto>.Ok(Person, "تم الجلب بنجاح", ctx: HttpContext)) 
+                : NotFound(ApiEnvelope<PeopleDto>.Fail("لم يتم الجلب", 404, "الشخص غير موجود", ctx: HttpContext));
         }
 
         [HttpPost("AddOne")]
         public async Task<IActionResult> AddNewOne([FromBody] PeopleDto dto)
         {
             int NewID = await _PersonService.AddOneAsync(dto);
-            return NewID >0 ? Ok(new { PersonID = NewID }) : BadRequest("Person data is null"); ;
+            return NewID > 0
+                ? Ok(ApiEnvelope<int>.Ok(NewID, "تم الاضافة بنجاح", ctx: HttpContext))
+                : BadRequest(ApiEnvelope<int>.Fail("فشلت الاضافة", 400, ctx: HttpContext));
         }
 
         [HttpPut("Update")]
@@ -43,14 +49,18 @@ namespace LAb.Controllers
         {
 
             bool isUpdated = await _PersonService.UpdateAsync(dto);
-            return isUpdated ? Ok("Person updated successfully") : BadRequest("Failled Update");
+            return isUpdated
+                ? Ok(ApiEnvelope<string>.Ok("تم التحديث بنجاح", ctx: HttpContext))
+                : BadRequest(ApiEnvelope<PeopleDto>.Fail("فشلت عملية التحديث", 400, ctx: HttpContext));
         }
         [HttpDelete("Delete/{id}")]
         public async Task<IActionResult> Delete(int id)
         {
             bool isDeleted = await _PersonService.DeleteAsync(id);
            
-            return isDeleted ? Ok("Person deleted successfully") : BadRequest("Failled Deleted");
+            return isDeleted
+                ? Ok(ApiEnvelope<string>.Ok("تم الحذف بنجاح", ctx: HttpContext))
+                : BadRequest(ApiEnvelope<string>.Fail("فشلت عملية الحذف", 400, ctx: HttpContext));
         }
     }
 }

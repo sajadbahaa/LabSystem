@@ -1,4 +1,5 @@
 ﻿using LAB_Buisness.DTOs;
+using LAB_Buisness.Exceptions;
 using LAB_Buisness.Services;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -20,17 +21,17 @@ namespace LAb.Controllers
         public async Task<IActionResult> GetAll(int pageNumber)
         {
             var Orders = await _OrderanalyseService.GetAllAsync(pageNumber);
-            return Orders.Any() ? Ok(Orders) : NotFound("No Orders found");
+            return Ok(ApiEnvelope<IEnumerable<FindOrderAnalyzeDto>>.Ok(Orders,"تم الجلب بنجاح.", ctx: HttpContext));
         }
 
         [HttpGet("GetById/{id}")]
         public async Task<IActionResult> GetById(int id)
         {
             var Orderanalyse = await _OrderanalyseService.GetByIdAsync(id);
-            if (Orderanalyse == null)
-                return BadRequest("OrderAnalayse Not Found!");
-
-            return Ok(Orderanalyse);
+            return Orderanalyse != null
+                ? Ok(ApiEnvelope<FindOrderAnalyzeDto>.Ok(Orderanalyse, "تم الجلب بنجاح."))
+                : NotFound(ApiEnvelope<FindOrderAnalyzeDto>
+                .Fail("OrderAnalyse not found", StatusCodes.Status404NotFound,"Not Found", ctx: HttpContext));
         }
 
         [HttpPost("AddOne")]
@@ -38,10 +39,10 @@ namespace LAb.Controllers
         {
             int? NewID = await _OrderanalyseService.AddAsync(dto);
 
-            if (NewID == null)
-                return BadRequest("Failed to add OrderAnalayse");
-
-            return Ok(new { OrderAnalyseID = NewID.Value });
+            return NewID.HasValue
+                ? Ok(ApiEnvelope<int>.Ok(NewID.Value, "تم الاضافة بنجاح."))
+                : BadRequest(ApiEnvelope<int>
+                .Fail("Failed to add OrderAnalyse", StatusCodes.Status400BadRequest, "Bad Request", ctx: HttpContext));
         }
 
         [HttpDelete("Delete/{id}")]
@@ -50,10 +51,9 @@ namespace LAb.Controllers
 
             bool isDeleted = await _OrderanalyseService.DeleteAsync(id);
 
-            if (!isDeleted)
-                return NotFound("OrderAnalayse not found");
-
-            return Ok("OrderAnalayse deleted successfully");
+           return isDeleted
+                ? Ok(ApiEnvelope<bool>.Ok(true, "تم الحذف بنجاح.", ctx: HttpContext))
+                : NotFound(ApiEnvelope<bool>.Fail("OrderAnalyse not found", StatusCodes.Status404NotFound, "Not Found", ctx: HttpContext));
         }
     }
 }

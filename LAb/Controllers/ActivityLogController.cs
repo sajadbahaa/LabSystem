@@ -1,4 +1,5 @@
 ﻿using LAB_Buisness.DTOs;
+using LAB_Buisness.Exceptions;
 using LAB_Buisness.Services;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -16,11 +17,12 @@ public class ActivityLogController : ControllerBase
         _activityLogService = activityLogService;
     }
 
-    [HttpGet("GetAll")]
-    public async Task<IActionResult> GetAll()
+    [HttpGet("GetAll{numpage}")]
+    public async Task<IActionResult> GetAll(short numpage)
     {
-        var logs = await _activityLogService.GetAllAsync();
-        return Ok(logs);
+        var logs = await _activityLogService.GetAllAsync(numpage);
+        return Ok(ApiEnvelope<IEnumerable<ActivityLogsDto>>
+            .Ok(logs, "تم الجلب بنجاح.", ctx: HttpContext));
     }
 
     [HttpGet("GetById/{id}")]
@@ -28,31 +30,34 @@ public class ActivityLogController : ControllerBase
     {
         var log = await _activityLogService.GetByIdAsync(id);
         if (log is null)
-        {
-            return NotFound("Action is not Found");
-        }
-        return Ok(log);
+            return NotFound(ApiEnvelope<object>.Fail("الحدث غير موجود.", 404, error: "NotFound", ctx: HttpContext));
+
+        return Ok(ApiEnvelope<ActivityLogsDto>.Ok(log, "تم الجلب بنجاح.", ctx: HttpContext));
     }
 
     [HttpPost("Add")]
     public async Task<IActionResult> Add([FromBody] ActivityLogsDto log)
     {
         int createdLog = await _activityLogService.AddAsync(log);
-        return createdLog > 0 ? Ok(createdLog) : BadRequest("Action Adding Found");
+        return Ok(ApiEnvelope<object>
+            .Ok(new { id = createdLog }, "تمت الإضافة بنجاح.", StatusCodes.Status201Created, HttpContext));
     }
 
     [HttpPut("Update")]
     public async Task<IActionResult> Update([FromBody] ActivityLogsDto log)
     {
         bool isUpdated = await _activityLogService.UpdateAsync(log);
-        return isUpdated ? Ok("Action Updated Successfully") : BadRequest("Action Updated Found");
+        return isUpdated ? Ok(ApiEnvelope<object>.Ok(null, "تم التعديل بنجاح.", ctx: HttpContext))
+            : NotFound(ApiEnvelope<object>.Fail("العنصر غير موجود.", 404, "Not Found", ctx: HttpContext));
     }
 
     [HttpDelete("Delete/{id}")]
     public async Task<IActionResult> Delete(int id)
     {
         bool isDeleted = await _activityLogService.DeleteAsync(id);
-        return isDeleted ? Ok("Action Deleted Successfully") : BadRequest("Action Deleting Found");
+       return isDeleted 
+            ? Ok(ApiEnvelope<object>.Ok(null, "تم الحذف بنجاح.", ctx: HttpContext)) 
+            : NotFound(ApiEnvelope<object>.Fail("العنصر غير موجود.", 404, "Not Found", ctx: HttpContext));
     }
 
     [HttpGet("GetByUserName/{userName}")]
@@ -60,20 +65,26 @@ public class ActivityLogController : ControllerBase
     {
         var logs = await _activityLogService.GetByUserNameAsync(userName);
 
-        return logs == null ? NotFound("No logs found for the specified user.") : Ok(logs);
+        return logs is null
+            ? NotFound(ApiEnvelope<object>.Fail("لا توجد سجلات لهذا المستخدم.", 404, error: "Not Found", ctx: HttpContext))
+            : Ok(ApiEnvelope<IEnumerable<ActivityLogsDto>>.Ok(logs, "تم الجلب بنجاح.", ctx: HttpContext));
     }
 
     [HttpGet("GetByDevies/{device}")]
     public async Task<IActionResult> GetByDevice(string device)
     {
         var logs = await _activityLogService.GetByDeviceAsync(device);
-        return logs is null ? NotFound("No logs found for the specified device.") : Ok(logs);
+        return logs is null
+            ? NotFound(ApiEnvelope<object>.Fail("لا توجد سجلات لهذا الجهاز.", 404, error: "Not Found", ctx: HttpContext))
+            : Ok(ApiEnvelope<IEnumerable<ActivityLogsDto>>.Ok(logs, "تم الجلب بنجاح.", ctx: HttpContext));
     }
 
     [HttpGet("GetByRangeDate")]
     public async Task<IActionResult> GetByRangeDate(DateTime startDate, DateTime endDate)
     {
         var logs = await _activityLogService.GetByDateRangeAsync(startDate, endDate);
-        return logs is null ? NotFound("No logs found for the specified date range.") : Ok(logs);
+        return logs is null
+            ? NotFound(ApiEnvelope<object>.Fail("لا توجد سجلات في هذا النطاق الزمني.", 404, error: "Not Found", ctx: HttpContext))
+            : Ok(ApiEnvelope<IEnumerable<ActivityLogsDto>>.Ok(logs, "تم الجلب بنجاح.", ctx: HttpContext));
     }
 }

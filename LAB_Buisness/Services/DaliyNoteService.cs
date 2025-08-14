@@ -16,10 +16,13 @@ namespace LAB_Buisness.Services
             _unitOfWork = unitOfWork;
             _mapper = mapper ;
         }
-        public async Task<IEnumerable<DaliyNoteDto>> GetAllAsync()
+        public async Task<IEnumerable<DaliyNoteDto>> GetAllAsync(short NumPage = 1)
         {
-            var qu = await _unitOfWork.DaliyNotes.GetAllAsync(true);
-            return _mapper.Map<IEnumerable<DaliyNoteDto>>(qu);
+            return await _unitOfWork.DaliyNotes.GetAllAsQueryable(true)
+                .Skip((NumPage - 1) * 20)
+                .Take(20)
+                .ProjectTo<DaliyNoteDto>(_mapper.ConfigurationProvider)
+                .ToListAsync();
         }
         public async Task<DaliyNoteDto?> GetByIdAsync(int id)
         {

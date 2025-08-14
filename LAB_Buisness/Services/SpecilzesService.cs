@@ -1,7 +1,9 @@
 ﻿using AutoMapper;
+using AutoMapper.QueryableExtensions;
 using LAB_Buisness.DTOs;
 using LAB_Buisness.Interfaces;
 using LAB_DataAccess.Entities;
+using Microsoft.EntityFrameworkCore;
 
 namespace LAB_Buisness.Services
 {
@@ -16,10 +18,14 @@ namespace LAB_Buisness.Services
             _mapper = mapper;
         }
 
-        public async Task<IEnumerable<SpeciliazeesDtos>> GetAllAsync()
+        public async Task<IEnumerable<SpeciliazeesDtos>> GetAllAsync(int NumPage = 1)
         {
-            var SpecilzesEntities = await _unitOfWork.Specilaze.GetAllAsync();
-            return _mapper.Map<IEnumerable<SpeciliazeesDtos>>(SpecilzesEntities);
+            const int PageSize = 20;
+            return await _unitOfWork.Specilaze.GetAllAsQueryable(true)
+                .Skip((NumPage - 1) * PageSize)
+                .Take(PageSize)
+                .ProjectTo<SpeciliazeesDtos>(_mapper.ConfigurationProvider)
+                .ToListAsync();
         }
 
         public async Task<SpeciliazeesDtos?> GetByIdAsync(short id)

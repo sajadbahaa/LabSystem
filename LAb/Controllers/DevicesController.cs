@@ -29,7 +29,7 @@ namespace LAb.Controllers
         {
             var item = await _devicesService.GetByIdAsync(id);
             if (item is null)
-                return NotFound(ApiEnvelope<object>.Fail("العنصر غير موجود.", 404, error: "NotFound", ctx: HttpContext));
+                return NotFound(ApiEnvelope<object>.Fail("العنصر غير موجود.", 404, error: "Not Found", ctx: HttpContext));
 
             return Ok(ApiEnvelope<DeviesDto>.Ok(item, "تم الجلب بنجاح.", ctx: HttpContext));
         }
@@ -48,7 +48,7 @@ namespace LAb.Controllers
         {
             bool ok = await _devicesService.UpdateAsync(deviceDto);
             if (!ok)
-                return NotFound(ApiEnvelope<object>.Fail("العنصر غير موجود.", 404, "NotFound", ctx: HttpContext));
+                return NotFound(ApiEnvelope<object>.Fail("العنصر غير موجود.", 404, "Not Found", ctx: HttpContext));
 
             return Ok(ApiEnvelope<object>.Ok(null, "تم التعديل بنجاح.", ctx: HttpContext));
         }
@@ -68,7 +68,7 @@ namespace LAb.Controllers
         {
             var item = await _devicesService.GetByNameAsync(name);
             if (item is null)
-                return NotFound(ApiEnvelope<object>.Fail("العنصر غير موجود.", 404, error: "NotFound", ctx: HttpContext));
+                return NotFound(ApiEnvelope<object>.Fail("العنصر غير موجود.", 404, error: "Not Found", ctx: HttpContext));
 
             return Ok(ApiEnvelope<DeviesDto>.Ok(item, "تم الجلب بنجاح.", ctx: HttpContext));
         }

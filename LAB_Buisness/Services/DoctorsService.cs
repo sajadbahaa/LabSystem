@@ -18,9 +18,12 @@ namespace LAB_Buisness.Services
             _mapper = mapper;
         }
 
-        public async Task<IEnumerable<DoctorsDto>> GetAllAsync()
+        public async Task<IEnumerable<DoctorsDto>> GetAllAsync(short NumPage = 1)
         {
-            return await _unitOfWork.Doctors.GetAllAsQueryable().Include(x=>x.Person)
+            return await _unitOfWork.Doctors.GetAllAsQueryable()
+                .Skip((NumPage - 1) * 20)
+                .Take(20)
+                .Include(x=>x.Person)
                 .ProjectTo<DoctorsDto>(_mapper.ConfigurationProvider)
                 .ToListAsync();
         }

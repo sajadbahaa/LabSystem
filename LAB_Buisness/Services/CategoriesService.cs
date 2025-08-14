@@ -1,7 +1,9 @@
 ﻿using AutoMapper;
+using AutoMapper.QueryableExtensions;
 using LAB_Buisness.DTOs;
 using LAB_Buisness.Interfaces;
 using LAB_DataAccess.Entities;
+using Microsoft.EntityFrameworkCore;
 
 namespace LAB_Buisness.Services;
 
@@ -16,10 +18,13 @@ public class CategoriesService
         _mapper = mapper ?? throw new ArgumentNullException(nameof(mapper));
     }
 
-    public async Task<IEnumerable<CategoriesDtos>> GetAllAsync()
+    public async Task<IEnumerable<CategoriesDtos>> GetAllAsync(short NumPage = 1)
     {
-        var CategoriesEntities = await _unitOfWork.Categories.GetAllAsync();
-        return _mapper.Map<IEnumerable<CategoriesDtos>>(CategoriesEntities);
+       return await _unitOfWork.Categories.GetAllAsQueryable(true)
+            .Skip((NumPage - 1) * 20)
+            .Take(20)
+            .ProjectTo<CategoriesDtos>(_mapper.ConfigurationProvider)
+            .ToListAsync();
     }
 
     public async Task<CategoriesDtos?> GetByIdAsync(short id)

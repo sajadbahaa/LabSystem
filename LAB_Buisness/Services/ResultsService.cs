@@ -1,4 +1,5 @@
 ﻿//using AutoMapper;
+//using AutoMapper.QueryableExtensions;
 //using LAB_Buisness.DTOs;
 //using LAB_Buisness.Interfaces;
 //using LAB_DataAccess.Entities;
@@ -18,11 +19,14 @@
 //            _mapper = mapper;
 //        }
 
-//        public async Task<IEnumerable<ResultsDto>> GetAllAsync()
+//        public async Task<IEnumerable<ResultsDto>> GetAllAsync(int NumPage)
 //        {
-//            var result = await _unitOfWork.Results.GetAllAsync(true);
+//            return await _unitOfWork.Results.GetAllAsQueryable(true)
+//                .Skip((NumPage - 1) * 20)
+//                .Take(20)
+//                .ProjectTo<ResultsDto>(_mapper.ConfigurationProvider)
+//                .ToListAsync();
 
-//            return _mapper.Map<IEnumerable<ResultsDto>>(result);
 //        }
 
 //        public async Task<ResultsDto?> GetByIdAsync(int id)
@@ -49,7 +53,7 @@
 //        {
 //            using var transaction = await _unitOfWork.BeginTransactionAsync();
 
-            
+
 //            int? ResultID = await _AddResultAndReturnIDAsync(dto.Result);
 //            if (ResultID==null)
 //            {
@@ -121,9 +125,9 @@
 
 //    //    private async Task<bool> _UpdateAnalyzePatientsIDs(int id)
 //    //    {
-            
+
 //    //        // تحويل القائمة إلى سلسلة مفصولة بفواصل لاستخدامها في SQL
-            
+
 //    //        // تجهيز الاستعلام
 //    //        var sql = $@"
 //    //    UPDATE AnalycesPatients
@@ -251,7 +255,7 @@
 //                await transaction.RollbackAsync();
 //                return false;
 //            }
-            
+
 //            await _unitOfWork.SubOrdesrAnalycesResults
 //                .DeleteAsync(SubOrderResultID);
 
@@ -274,7 +278,7 @@
 //            }
 //            await transaction.CommitAsync();
 //            return true;
-        
+
 //        }
 
 //        //public async Task<bool> UpdateAsync(ResultsDto dto)

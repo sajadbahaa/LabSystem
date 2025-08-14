@@ -1,4 +1,5 @@
 ﻿using LAB_Buisness.DTOs;
+using LAB_Buisness.Exceptions;
 using LAB_Buisness.Services;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -20,22 +21,26 @@ namespace LAb.Controllers
         public async Task<IActionResult> GetAll()
         {
             var categories = await _categoriesService.GetAllAsync();
-            return Ok(categories);
+            return Ok(ApiEnvelope<IEnumerable<CategoriesDtos>>
+                .Ok(categories, "تم الجلب بنجاح", ctx: HttpContext));
         }
 
         [HttpGet("GetById/{id}")]
         public async Task<IActionResult> GetById(short id)
         {
             var categor = await _categoriesService.GetByIdAsync(id);
-            return categor == null ? BadRequest("Category Not Found!") : Ok(categor);
+            return categor is null
+                ? NotFound(ApiEnvelope<CategoriesDtos>.Fail("Category not found.", StatusCodes.Status404NotFound, ctx: HttpContext))
+                : Ok(ApiEnvelope<CategoriesDtos>.Ok(categor, "تم الجلب بنجاح.", ctx: HttpContext));
         }
 
         [HttpPost("AddOne")]
         public async Task<IActionResult> AddNewOne([FromBody] CategoriesDtos dto)
         {
             short ? addedCategory = await _categoriesService.AddAsync(dto);
-            return addedCategory == null ?  BadRequest("Failled Add Category "):
-                Ok(new { CategoryID = addedCategory });
+           return addedCategory is null
+                ? BadRequest(ApiEnvelope<short?>.Fail("Failed to add category.", StatusCodes.Status400BadRequest, ctx: HttpContext))
+                : Ok(ApiEnvelope<short?>.Ok(addedCategory, "تم الاضافة بنجاح.", ctx: HttpContext));
         }
 
         [HttpPut("Update")]
@@ -43,16 +48,18 @@ namespace LAb.Controllers
         {
             bool isUpdated = await _categoriesService.UpdateAsync(dto);
 
-            return !isUpdated ? NotFound("Failled Update Category") :
-                Ok("Category updated successfully");
+            return !isUpdated
+                ? BadRequest(ApiEnvelope<bool>.Fail("Failed to update category.", StatusCodes.Status400BadRequest, ctx: HttpContext))
+                : Ok(ApiEnvelope<bool>.Ok(isUpdated, "تم التحديث بنجاح.", ctx: HttpContext));
         }
 
         [HttpDelete("Delete/{id}")]
         public async Task<IActionResult> Delete(short id)
         {
             bool isDeleted = await _categoriesService.DeleteAsync(id);
-            return !isDeleted ? NotFound("Category not found"):
-                Ok("Category deleted successfully");
+           return !isDeleted
+                ? BadRequest(ApiEnvelope<bool>.Fail("Failed to delete category.", StatusCodes.Status400BadRequest, ctx: HttpContext))
+                : Ok(ApiEnvelope<bool>.Ok(isDeleted, "تم الحذف بنجاح.", ctx: HttpContext));
         }
     }
 }

@@ -19,11 +19,11 @@ namespace LAB_Buisness.Services
 
         public async Task<List<PatientDto>?> GetAllAsync(byte pageNumber,byte pageView)
         {
-        var list = await _unitOfWork.Patients.GetAllAsQueryable(true).
-                Skip((pageNumber-1 ) *pageView ).Take(pageView).Include(x=>x.Person)
-                .ProjectTo<PatientDto>(_mapper.ConfigurationProvider)
-                .ToListAsync();
-            return list.Count==0?null:list;
+            var list = await _unitOfWork.Patients.GetAllAsQueryable(true).
+                    Skip((pageNumber-1 ) *pageView ).Take(pageView).Include(x=>x.Person)
+                    .ProjectTo<PatientDto>(_mapper.ConfigurationProvider)
+                    .ToListAsync();
+                return list.Count==0?null:list;
         }
 
         public async Task<PatientDto?> GetByIdAsync(int id)

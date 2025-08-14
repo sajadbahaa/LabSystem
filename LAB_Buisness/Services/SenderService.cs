@@ -1,7 +1,9 @@
 ﻿using AutoMapper;
+using AutoMapper.QueryableExtensions;
 using LAB_Buisness.DTOs;
 using LAB_Buisness.Interfaces;
 using LAB_DataAccess.Entities;
+using Microsoft.EntityFrameworkCore;
 
 namespace LAB_Buisness.Services
 {
@@ -16,10 +18,13 @@ namespace LAB_Buisness.Services
             _mapper = mapper;
         }
 
-        public async Task<IEnumerable<SendersDto>> GetAllAsync()
+        public async Task<IEnumerable<SendersDto>> GetAllAsync(int NumPage = 1)
         {
-            var senders = await _unitOfWork.Senders.GetAllAsync(true);
-            return _mapper.Map<IEnumerable<SendersDto>>(senders);
+            return await _unitOfWork.Senders.GetAllAsQueryable(asNoTracking: true)
+                .Skip((NumPage - 1) * 20)
+                .Take(20)
+                .ProjectTo<SendersDto>(_mapper.ConfigurationProvider)
+                .ToListAsync();
         }
         public async Task<SendersDto?> GetByNameAsync(string name)
         {

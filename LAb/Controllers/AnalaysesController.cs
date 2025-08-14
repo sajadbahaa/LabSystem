@@ -1,6 +1,8 @@
 ﻿using LAB_Buisness.DTOs;
+using LAB_Buisness.Exceptions;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Serilog;
 
 namespace LAb.Controllers
 {
@@ -16,20 +18,20 @@ namespace LAb.Controllers
         }
 
         [HttpGet("GetAll")]
-        public async Task<IActionResult> GetAll()
+        public async Task<IActionResult> GetAll(short numpage)
         {
-            var doctors = await _analyseService.GetAllAsync();
-            return doctors.Count() > 0 ? Ok(doctors) : NotFound("No analyses found");
+            var doctors = await _analyseService.GetAllAsync(numpage);
+            return Ok(ApiEnvelope<IEnumerable<AnalycesDto>>
+            .Ok(doctors, "تم الجلب بنجاح.", ctx: HttpContext));
         }
 
         [HttpGet("GetById/{id}")]
         public async Task<IActionResult> GetById(int id)
         {
             var analyse = await _analyseService.GetByIdAsync(id);
-            if (analyse == null)
-                return BadRequest("Analayse Not Found!");
-
-            return Ok(analyse);
+            return analyse is null
+                ? NotFound(ApiEnvelope<object>.Fail("Analayse not found.", 404, error: "Not Found", ctx: HttpContext))
+                : Ok(ApiEnvelope<AnalycesDto>.Ok(analyse, "تم الجلب بنجاح.", ctx: HttpContext));
         }
 
         [HttpPost("AddOne")]
@@ -37,10 +39,9 @@ namespace LAb.Controllers
         {
             int? NewID = await _analyseService.AddAsync(dto);
 
-            if (NewID == null)
-                return BadRequest("Failed to add Analayse / Aanlyse Name Repeated");
-
-            return Ok(new { AnalyseID = NewID });
+           return NewID.HasValue
+                ? Ok(ApiEnvelope<object>.Ok(new { id = NewID.Value }, "تمت الإضافة بنجاح.", StatusCodes.Status201Created, HttpContext))
+                : BadRequest(ApiEnvelope<object>.Fail("Failed to add analyse.", 400, error: "Bad Request", ctx: HttpContext));
         }
 
         [HttpPut("Update")]
@@ -48,10 +49,9 @@ namespace LAb.Controllers
         {
             bool isUpdated = await _analyseService.UpdateAsync(dto);
 
-            if (!isUpdated)
-                return NotFound("Failled Update Analyse ");
-
-            return Ok("Analyse updated successfully");
+            return isUpdated
+                ? Ok(ApiEnvelope<object>.Ok(null, "تم التعديل بنجاح.", ctx: HttpContext))
+                : NotFound(ApiEnvelope<object>.Fail("Analayse not found.", 404, "Not Found", ctx: HttpContext));
         }
 
         [HttpDelete("Delete/{id}")]
@@ -59,44 +59,45 @@ namespace LAb.Controllers
         {
             bool isDeleted = await _analyseService.DeleteAsync(id);
 
-            if (!isDeleted)
-                return NotFound("Analayse not found");
-
-            return Ok("Analayse deleted successfully");
+            return isDeleted
+                ? Ok(ApiEnvelope<object>.Ok(null, "تم الحذف بنجاح.", ctx: HttpContext))
+                : NotFound(ApiEnvelope<object>.Fail("Analayse not found.", 404, "Not Found", ctx: HttpContext));
         }
 
         [HttpGet("GetByName/{name}")]
         public async Task<IActionResult> GetByName(string name)
         {
             var analyse = await _analyseService.FindByNameAsync(name);
-            if (analyse == null)
-                return NotFound("Analayse not found");
-            return Ok(analyse);
+            return analyse is null
+                ? NotFound(ApiEnvelope<object>.Fail("Analayse not found.", 404, error: "Not Found", ctx: HttpContext))
+                : Ok(ApiEnvelope<AnalycesDto>.Ok(analyse, "تم الجلب بنجاح.", ctx: HttpContext));
         }
 
         [HttpGet("GetByCategory/{categoryId}")]
         public async Task<IActionResult> GetByCategoryId(short categoryId)
         {
             var analyses = await _analyseService.GetByCategoryAsync(categoryId);
-            if (analyses is null || !analyses.Any())
-                return NotFound("No analyses found for this device");
-            return Ok(analyses);
+           return analyses is null
+                ? NotFound(ApiEnvelope<object>.Fail("No analyses found for this category.", 404, error: "Not Found", ctx: HttpContext))
+                : Ok(ApiEnvelope<IEnumerable<AnalycesDto>>.Ok(analyses, "تم الجلب بنجاح.", ctx: HttpContext));
         }
 
         [HttpGet("Exist/{name}")]
         public async Task<IActionResult> Exist(string name)
         {
             bool exists = await _analyseService.ExistAsync(name);
-            return Ok(exists);
+            return exists
+                ? Ok(ApiEnvelope<object>.Ok(null, "Analayse exists.", ctx: HttpContext))
+                : NotFound(ApiEnvelope<object>.Fail("Analayse does not exist.", 404, error: "Not Found", ctx: HttpContext));
         }
 
         [HttpGet("GetByDeviceId/{deviceId}")]
         public async Task<IActionResult> GetByDeviceId(short deviceId)
         {
             var analyses = await _analyseService.GetByDeviceAsync(deviceId);
-            if (analyses is null || !analyses.Any())
-                return NotFound("No analyses found for this device");
-            return Ok(analyses);
+           return analyses is null
+                ? NotFound(ApiEnvelope<object>.Fail("No analyses found for this device.", 404, error: "Not Found", ctx: HttpContext))
+                : Ok(ApiEnvelope<IEnumerable<AnalycesDto>>.Ok(analyses, "تم الجلب بنجاح.", ctx: HttpContext));
         }
     }
 }
