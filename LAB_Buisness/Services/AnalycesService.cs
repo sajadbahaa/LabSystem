@@ -15,11 +15,11 @@ public class AnalycesService
         _mapper = mapper;
     }
 
-    public async Task<IEnumerable<AnalycesDto>> GetAllAsync(short NumPage = 1)
+    public async Task<IEnumerable<AnalycesQuery>> GetAllAsync(short NumPage = 1)
     {
         return await _unitOfWork.Analyces
         .GetAllAsQueryable(true).Skip((NumPage - 1) * 20).Take(20)
-        .ProjectTo<AnalycesDto>(_mapper.ConfigurationProvider)
+        .ProjectTo<AnalycesQuery>(_mapper.ConfigurationProvider)
         .ToListAsync();
     }
 

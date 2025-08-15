@@ -12,6 +12,19 @@ namespace LAB_Buisness.Mappers
         {
             CreateMap<Devices, DeviesDto>().ReverseMap();
 
+            CreateMap<Analyces, AnalycesQuery>()
+            .ForMember(dest => dest.CategoryName,
+                       opt => opt.MapFrom(src => src.Categories != null ? src.Categories.CategoryName : null))
+            .ForMember(dest => dest.DeviceID,
+                       opt => opt.MapFrom(src => src.DeviceAndAnalysisRelations != null
+                           ? src.DeviceAndAnalysisRelations.Select(d => d.DeviceID).ToList()
+                           : new List<short>()))
+            .ForMember(dest => dest.DeviceName,
+                       opt => opt.MapFrom(src => src.DeviceAndAnalysisRelations != null
+                           ? string.Join(", ", src.DeviceAndAnalysisRelations
+                               .Select(d => d.Device != null ? d.Device.DeviceName : string.Empty))
+                           : null));
+
             CreateMap<ActivityLogsDto, ActivityLogs>().ReverseMap();
 
             CreateMap<Analyces, AnalycesDto>()

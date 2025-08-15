@@ -21,7 +21,7 @@ namespace LAb.Controllers
         public async Task<IActionResult> GetAll(short numpage)
         {
             var doctors = await _analyseService.GetAllAsync(numpage);
-            return Ok(ApiEnvelope<IEnumerable<AnalycesDto>>
+            return Ok(ApiEnvelope<IEnumerable<AnalycesQuery>>
             .Ok(doctors, "تم الجلب بنجاح.", ctx: HttpContext));
         }
 
