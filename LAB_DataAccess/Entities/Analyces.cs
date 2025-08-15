@@ -16,7 +16,6 @@
         public string? UserID { get; set; }
         public ApplicationUser? User { get; set; }
         public ICollection<DeviceAndAnalysisRelations>? DeviceAndAnalysisRelations { get; set; }
-        public SubOrderAnalycesPatients? SubOrderAnalycesPatient { get; set; }
         public AnalycesPatients? AnalycesPatients { get; set; }
     }
 }

@@ -34,46 +34,69 @@ public class AnalycesService
 
     public async Task<int?> AddAsync(AnalycesDto dto)
     {
-        var existingAnalyze = await _unitOfWork.Analyces
-            .GetAllAsQueryable(true)
-            .FirstOrDefaultAsync(a => a.AnylysisName == dto.AnylysisName);
+        await using var transaction = await _unitOfWork.BeginTransactionAsync();
 
-        if (existingAnalyze != null)
+        try
         {
-            foreach (var deviceId in dto.DeviceID)
-            {
-                var existsRelation = await _unitOfWork.DeviceAndAnalysisRelations
-                    .GetAllAsQueryable(true)
-                    .AnyAsync(r => r.DeviceID == deviceId && r.AnalysisID == existingAnalyze.AnalyssisID);
+            var existingAnalyze = await _unitOfWork.Analyces
+                .GetAllAsQueryable(asNoTracking: true)
+                .FirstOrDefaultAsync(a => a.AnylysisName!.ToLower()! == dto.AnylysisName!.ToLower());
 
-                if (!existsRelation)
-                {
-                    await _unitOfWork.DeviceAndAnalysisRelations.AddAsync(new DeviceAndAnalysisRelations
+            int analysisId;
+
+            if (existingAnalyze != null)
+            {
+                analysisId = existingAnalyze.AnalyssisID;
+
+                var existingDeviceIds = await _unitOfWork.DeviceAndAnalysisRelations
+                    .GetAllAsQueryable(asNoTracking: true)
+                    .Where(r => r.AnalysisID == analysisId)
+                    .Select(r => r.DeviceID)
+                    .ToListAsync();
+
+                var newDeviceRelations = dto.DeviceID
+                    .Except(existingDeviceIds)
+                    .Select(deviceId => new DeviceAndAnalysisRelations
                     {
                         DeviceID = deviceId,
-                        AnalysisID = existingAnalyze.AnalyssisID
-                    });
-                }
+                        AnalysisID = analysisId
+                    })
+                    .ToList();
+
+                if (newDeviceRelations.Any())
+                    await _unitOfWork.DeviceAndAnalysisRelations.AddRangeAsync(newDeviceRelations);
             }
-            await _unitOfWork.CommitAsync();
-            return existingAnalyze.AnalyssisID;
-        }
-
-        var analyze = _mapper.Map<Analyces>(dto);
-        await _unitOfWork.Analyces.AddAsync(analyze);
-        await _unitOfWork.CommitAsync();
-
-        foreach (var deviceId in dto.DeviceID)
-        {
-            await _unitOfWork.DeviceAndAnalysisRelations.AddAsync(new DeviceAndAnalysisRelations
+            else
             {
-                DeviceID = deviceId,
-                AnalysisID = analyze.AnalyssisID
-            });
-        }
-        await _unitOfWork.CommitAsync();
+                // إضافة تحليل جديد
+                var analyze = _mapper.Map<Analyces>(dto);
+                await _unitOfWork.Analyces.AddAsync(analyze);
+                await _unitOfWork.CommitAsync();
 
-        return analyze.AnalyssisID;
+                analysisId = analyze.AnalyssisID;
+
+                var newDeviceRelations = dto.DeviceID
+                    .Select(deviceId => new DeviceAndAnalysisRelations
+                    {
+                        DeviceID = deviceId,
+                        AnalysisID = analysisId
+                    })
+                    .ToList();
+
+                if (newDeviceRelations.Any())
+                    await _unitOfWork.DeviceAndAnalysisRelations.AddRangeAsync(newDeviceRelations);
+            }
+
+            await _unitOfWork.CommitAsync();
+            await transaction.CommitAsync();
+
+            return analysisId;
+        }
+        catch
+        {
+            await transaction.RollbackAsync();
+            return null;
+        }
     }
 
     public async Task<bool> UpdateAsync(AnalycesDto dto)

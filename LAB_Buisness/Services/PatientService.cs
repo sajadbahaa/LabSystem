@@ -88,5 +88,14 @@ namespace LAB_Buisness.Services
         {
             return await _unitOfWork.Patients.CountAsync();
         }
+
+        public async Task<PatientDto?> GetByNameAsync(string name)
+        {
+            return await _unitOfWork.Patients
+              .GetAllAsQueryable(true).Include(x => x.Person)
+              .Where(x => x.Person.Name == name)
+              .ProjectTo<PatientDto>(_mapper.ConfigurationProvider)
+              .SingleOrDefaultAsync();
+        }
     }
 }

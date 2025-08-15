@@ -78,6 +78,9 @@ namespace LAB_Buisness.Mappers
             CreateMap<DoctorsDto, Doctors>()
                 .ForMember(dest => dest.Person, opt => opt.MapFrom(src => src));
 
+            CreateMap<Doctors, FindDoctorDto>()
+                .ForMember(dest => dest.SpecialzeName, opt => opt.MapFrom(src => src.speciliaze.Name));
+
             // Daily Notes :
             CreateMap<DailyNotes, DaliyNoteDto>().ReverseMap();
 

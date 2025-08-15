@@ -18,22 +18,22 @@ namespace LAB_Buisness.Services
             _mapper = mapper;
         }
 
-        public async Task<IEnumerable<DoctorsDto>> GetAllAsync(short NumPage = 1)
+        public async Task<IEnumerable<FindDoctorDto>> GetAllAsync(short NumPage = 1)
         {
             return await _unitOfWork.Doctors.GetAllAsQueryable()
                 .Skip((NumPage - 1) * 20)
                 .Take(20)
                 .Include(x=>x.Person)
-                .ProjectTo<DoctorsDto>(_mapper.ConfigurationProvider)
+                .ProjectTo<FindDoctorDto>(_mapper.ConfigurationProvider)
                 .ToListAsync();
         }
 
-        public async Task<DoctorsDto?> GetByIdAsync(int Id)
+        public async Task<FindDoctorDto?> GetByIdAsync(int Id)
         {
             return await _unitOfWork.Doctors.GetAllAsQueryable(true)
                 .Include(x=>x.Person)
                 .Where(x => x.DoctorID == Id)
-                     .ProjectTo<DoctorsDto>(_mapper.ConfigurationProvider)
+                     .ProjectTo<FindDoctorDto>(_mapper.ConfigurationProvider)
                      .FirstOrDefaultAsync();
         }
 

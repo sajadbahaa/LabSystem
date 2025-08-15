@@ -18,11 +18,11 @@ namespace LAb.Controllers
         }
 
         [HttpGet("GetAll")]
-        public async Task<IActionResult> GetAll(byte pageNumber,byte pageView)
+        public async Task<IActionResult> GetAll(byte pageNumber, byte pageView)
         {
-            var patinet = await _patientService.GetAllAsync(pageNumber,pageView);
+            var patinet = await _patientService.GetAllAsync(pageNumber, pageView);
 
-            return Ok(ApiEnvelope<IEnumerable<PatientDto>>.Ok(patinet,"تم بنجاح",ctx: HttpContext));
+            return Ok(ApiEnvelope<IEnumerable<PatientDto>>.Ok(patinet, "تم بنجاح", ctx: HttpContext));
         }
 
         [HttpGet("GetById/{Id}")]
@@ -59,7 +59,7 @@ namespace LAb.Controllers
             bool isDeleted = await _patientService.DeleteAsync(id);
             return isDeleted
                 ? Ok(ApiEnvelope<string>.Ok("تم الحذف بنجاح", ctx: HttpContext))
-                : NotFound(ApiEnvelope<string>.Fail("لم يتم الحذف",404,"Patient not found or could not be deleted", ctx: HttpContext));
+                : NotFound(ApiEnvelope<string>.Fail("لم يتم الحذف", 404, "Patient not found or could not be deleted", ctx: HttpContext));
         }
 
         [HttpGet("GetCount")]
@@ -67,6 +67,13 @@ namespace LAb.Controllers
         {
             int count = await _patientService.GetCountAsync();
             return Ok(ApiEnvelope<int>.Ok(count, "تم بنجاح", ctx: HttpContext));
+        }
+
+        [HttpGet("GetAllByName{name}")]
+        public async Task<IActionResult> GetAllByName(string name)
+        {
+            var patients = await _patientService.GetByNameAsync(name);
+            return Ok(ApiEnvelope<PatientDto>.Ok(patients, "تم بنجاح", ctx: HttpContext));
         }
     }
 }

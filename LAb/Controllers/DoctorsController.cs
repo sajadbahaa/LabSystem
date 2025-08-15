@@ -21,7 +21,7 @@ namespace LAb.Controllers
         public async Task<IActionResult> GetAll(short numpage)
         {
             var doctors = await _doctorsService.GetAllAsync(numpage);
-            return Ok(ApiEnvelope<IEnumerable<DoctorsDto>>.Ok(doctors,"تم الجلب بنجاح.",ctx: HttpContext));
+            return Ok(ApiEnvelope<IEnumerable<FindDoctorDto>>.Ok(doctors,"تم الجلب بنجاح.",ctx: HttpContext));
         }
 
         [HttpGet("GetById/{Id}")]
@@ -30,7 +30,7 @@ namespace LAb.Controllers
             var doctor = await _doctorsService.GetByIdAsync(Id);
             return doctor == null
                 ? NotFound(ApiEnvelope<object>.Fail("العنصر غير موجود.", 404, error: "Not Found", ctx: HttpContext))
-                : Ok(ApiEnvelope<DoctorsDto>.Ok(doctor, "تم الجلب بنجاح.", ctx: HttpContext));
+                : Ok(ApiEnvelope<FindDoctorDto>.Ok(doctor, "تم الجلب بنجاح.", ctx: HttpContext));
         }
 
         [HttpPost("AddOne")]
