@@ -3,6 +3,9 @@ using LAB_Buisness.Auth.Model;
 using LAB_Buisness.DTOs;
 using LAB_Buisness.DTOs.Auth;
 using LAB_DataAccess.Entities;
+using Microsoft.EntityFrameworkCore.ChangeTracking;
+using System.Reflection;
+using System.Runtime.Serialization;
 
 namespace LAB_Buisness.Mappers
 {
@@ -66,7 +69,6 @@ namespace LAB_Buisness.Mappers
 
             // Entity → DTO
             CreateMap<Patients, PatientDto>()
-                .ForMember(dest => dest.SenderName, opt => opt.MapFrom(src => src.Senders != null ? src.Senders.SenderName : null))
                 .ForMember(dest => dest.Name, opt => opt.MapFrom(src => src.Person.Name))
                 .ForMember(dest => dest.Age, opt => opt.MapFrom(src => src.Person.Age))
                 .ForMember(dest => dest.gender, opt => opt.MapFrom(src => src.Person.gender))
@@ -78,10 +80,8 @@ namespace LAB_Buisness.Mappers
             CreateMap<Senders, PatientDto>();
             // من DTO → Entity
             CreateMap<PatientDto, Patients>()
-                .ForMember(dest => dest.Person, opt => opt.MapFrom(src => src))
-                .ForMember(dest => dest.SenderID, opt => opt.Ignore())
-                .ForMember(dest => dest.Senders, opt => opt.Ignore());
-
+                .ForMember(dest => dest.Person, opt => opt.MapFrom(src => src));
+            
             CreateMap<PatientDto, People>();
 
 
@@ -109,13 +109,31 @@ namespace LAB_Buisness.Mappers
                 .ForMember(x=>x.DeviceID,opt=>opt.Ignore());
 
 
-             CreateMap<OrderAnalyzeDto, Orders>()
-            .ForMember(x => x.Patient, opt => opt.Ignore())
-            .ForMember(x => x.Doctor, opt => opt.Ignore())
-            .ForMember(x => x.User, opt => opt.Ignore())
-            .ForMember(x => x.Appointments, opt => opt.Ignore())
-            .ForMember(x => x.SubOrderAnalycesPatients, opt => opt.Ignore())
-            ;
+            CreateMap<OrderAnalyzeDto, Orders>()
+           .ForMember(x => x.Patient, opt => opt.Ignore())
+           .ForMember(x => x.Doctor, opt => opt.Ignore())
+           .ForMember(x => x.User, opt => opt.Ignore())
+           .ForMember(x => x.Appointments, opt => opt.Ignore())
+           .ForMember(x => x.SubOrderAnalycesPatients, opt => opt.Ignore())
+           .ForMember(x => x.Senders, opt => opt.Ignore())
+           ;
+
+
+            CreateMap<OrderAnalyzeDto, Orders>()
+           .ForMember(x => x.Patient, opt => opt.Ignore())
+           .ForMember(x => x.Doctor, opt => opt.Ignore())
+           .ForMember(x => x.User, opt => opt.Ignore())
+           .ForMember(x => x.Appointments, opt => opt.Ignore())
+           .ForMember(x => x.SubOrderAnalycesPatients, opt => opt.Ignore())
+           .ForMember(x => x.Senders, opt => opt.Ignore())
+           ;
+
+
+            CreateMap<FindOrderAnalyzeDto, Senders>()
+            .ForMember(x => x.SenderName, opt => opt.MapFrom(x => x.SenderName))
+            .ForMember(x => x.SenderID, opt => opt.Ignore());
+            
+
 
             CreateMap<SubOrderAnalayzePatientDtos , SubOrderAnalycesPatients>()
                 .ForMember(x => x.Order, opt => opt.Ignore())
@@ -142,6 +160,17 @@ namespace LAB_Buisness.Mappers
             .ForMember(x => x.User, opt => opt.Ignore())
             .ForMember(x => x.Appointments, opt => opt.Ignore())
             .ForMember(x => x.SubOrderAnalycesPatients, opt => opt.Ignore());
+
+            CreateMap<Orders, FindOrderAnalyzeDto>()
+                .ForMember(x => x.SenderName, opt => opt.MapFrom(x => x.Senders != null ? x.Senders.SenderName : null))
+            .ForMember(x => x.SenderID, opt => opt.MapFrom(x => x.SenderID))
+            .ForMember(x => x.OrderID, opt => opt.MapFrom(x => x.OrderID))
+            .ForMember(x => x.OrderStatus, opt => opt.MapFrom(x => x.OrderStatus))
+            .ForMember(x => x.note, opt => opt.MapFrom(x => x.note))
+            .ForMember(x => x.PatientID, opt => opt.MapFrom(x => x.PatientID))
+            .ForMember(x => x.DoctorID, opt => opt.MapFrom(x => x.DoctorID))
+            .ForMember(x => x.UserID, opt => opt.MapFrom(x => x.UserID)).
+            ForMember(x => x.CreateAt, opt => opt.MapFrom(x => x.CreateAt));
 
         }
     }
