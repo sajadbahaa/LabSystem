@@ -6,6 +6,6 @@ namespace LAB_DataAccess.Entities
         public int SenderID { get; set; }
         public string SenderName { get; set; } = string.Empty;
 
-        public virtual Patients? Patients { get; set; }
+        public ICollection<Patients> Patients { get; set; } = [];
     }
 }

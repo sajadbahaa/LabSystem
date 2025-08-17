@@ -46,16 +46,32 @@ namespace LAB_Buisness.Services
 
             if (!string.IsNullOrEmpty(dto.SenderName))
             {
-                var sender = new Senders
-                {
-                    SenderName = dto.SenderName
-                };
+                var existingSender = await _unitOfWork
+                    .Senders
+                    .FindAsync(s => s.SenderName == dto.SenderName);
 
-                patient.Senders = sender;
+                if (existingSender != null)
+                {
+                    patient.SenderID = existingSender.SenderID;
+                }
+                else
+                {
+                    // غير موجودة: نضيف جهة جديدة
+                    var newSender = new Senders
+                    {
+                        SenderName = dto.SenderName
+                    };
+                    patient.Senders = newSender;
+                }
+            }
+            else
+            {
+                patient.SenderID = null;
             }
 
             await _unitOfWork.Patients.AddAsync(patient);
             var result = await _unitOfWork.CommitAsync();
+
             return result > 0 ? patient.PatientID : -1;
         }
 
