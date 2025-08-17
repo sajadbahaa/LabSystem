@@ -44,6 +44,16 @@ namespace LAb.Controllers
                 : BadRequest(ApiEnvelope<int>
                 .Fail("Failed to add OrderAnalyse", StatusCodes.Status400BadRequest, "Bad Request", ctx: HttpContext));
         }
+        [HttpPut("UpdateOne")]
+        public async Task<IActionResult> UpdateOrderInfo([FromBody] FindOrderAnalyzeDto dto)
+        {
+            bool NewID = await _OrderanalyseService.UpdateOrderInfoAsync(dto);
+
+            return NewID
+                ? Ok(ApiEnvelope<string>.Ok("تم تحديث الطلب بنجاح."))
+                : BadRequest(ApiEnvelope<int>
+                .Fail("Failed to add OrderAnalyse", StatusCodes.Status400BadRequest, "Bad Request", ctx: HttpContext));
+        }
 
         [HttpDelete("Delete/{id}")]
         public async Task<IActionResult> Delete(int id)
