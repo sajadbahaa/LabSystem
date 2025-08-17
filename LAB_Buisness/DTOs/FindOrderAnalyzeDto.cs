@@ -10,4 +10,6 @@ public  class FindOrderAnalyzeDto
     public string? note { get; set; }
     public byte OrderStatus { get; set; }
     public string ? UserID { get; set; }
+    public int ?SenderID { get; set; }
+    public string? SenderName { get; set;}
 }
