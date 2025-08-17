@@ -12,34 +12,21 @@ namespace LAB_DataAccess.Configurations
 
             builder.HasKey(k => k.DoctorID);
 
-            //builder.Property(x => x.SpecialzeID).IsRequired();
-
-
             builder.HasOne(x => x.Person).
                 WithOne(x => x.Doctor)
                 .HasForeignKey<Doctors>(x => x.PersonID)
                 .OnDelete(DeleteBehavior.Cascade);
 
-
-            builder.HasOne(x => x.speciliaze)
+            builder.HasOne(x => x.Speciliaze)
                 .WithMany(x => x.Doctors)
                 .HasForeignKey(x => x.SpecialzeID);
 
-
-
-            builder.HasOne(d => d.Senders)
-                   .WithMany(s => s.Doctors)
-                   .HasForeignKey(d => d.SenderID)
-                   .IsRequired(false);
-
-            builder.HasMany(d => d.ordersAnalacyces)
+            builder.HasMany(d => d.OrdersAnalacyces)
                    .WithOne(o => o.Doctor)
                    .HasForeignKey(o => o.DoctorID)
                    .IsRequired(false);
 
             builder.ToTable("Doctors");
         }
-
-
     }
 }

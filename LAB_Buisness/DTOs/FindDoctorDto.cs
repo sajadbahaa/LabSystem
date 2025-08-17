@@ -1,6 +1,4 @@
-﻿
-namespace LAB_Buisness.DTOs;
-
+﻿namespace LAB_Buisness.DTOs;
 
 public class FindDoctorDto
 {

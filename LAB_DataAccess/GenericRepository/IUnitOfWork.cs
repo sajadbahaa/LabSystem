@@ -23,7 +23,7 @@ namespace LAB_Buisness.Interfaces
         IGenericRepository<Orders, int> OrdersAnalacyces { get; }
         IGenericRepository<Patients, int> Patients { get; }
         IGenericRepository<Results, int> Results { get; }
-        IGenericRepository<Senders, short> Senders { get; }
+        IGenericRepository<Senders, int> Senders { get; }
         IGenericRepository<SubOrderAnalycesPatients, int> SubOrderAnalycesPatients { get; }
         IGenericRepository<SubOrdesrAnalycesResults, int> SubOrdesrAnalycesResults { get; }
         IGenericRepository<Speciliazees, short> Specilaze { get;  }

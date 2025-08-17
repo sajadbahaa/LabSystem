@@ -2,8 +2,11 @@
 using AutoMapper.QueryableExtensions;
 using LAB_Buisness.DTOs;
 using LAB_Buisness.Interfaces;
+using LAB_DataAccess.Data;
 using LAB_DataAccess.Entities;
+using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
+using System.Data;
 
 namespace LAB_Buisness.Services
 {
@@ -17,13 +20,15 @@ namespace LAB_Buisness.Services
             _mapper = mapper;
         }
 
-        public async Task<List<PatientDto>?> GetAllAsync(byte pageNumber,byte pageView)
+        public async ValueTask<List<PatientDto>?> GetAllAsync(byte pageNumber, byte pageView)
         {
-            var list = await _unitOfWork.Patients.GetAllAsQueryable(true).
-                    Skip((pageNumber-1 ) *pageView ).Take(pageView).Include(x=>x.Person)
-                    .ProjectTo<PatientDto>(_mapper.ConfigurationProvider)
-                    .ToListAsync();
-                return list.Count==0?null:list;
+           // _mapper.ConfigurationProvider.AssertConfigurationIsValid();
+
+            return await _unitOfWork.Patients.GetAllAsQueryable(true)
+                 .ProjectTo<PatientDto>(_mapper.ConfigurationProvider)
+                         .Skip((pageNumber - 1) * pageView)
+                         .Take(pageView)
+                         .ToListAsync();
         }
 
         public async Task<PatientDto?> GetByIdAsync(int id)
@@ -38,16 +43,23 @@ namespace LAB_Buisness.Services
         public async Task<int> AddOneAsync(PatientDto dto)
         {
             var patient = _mapper.Map<Patients>(dto);
-            // إضافة المريض
-            await _unitOfWork.Patients.AddAsync(patient);
-            // حفظ التغييرات
-            var result = await _unitOfWork.CommitAsync();
-            if (result > 0)
+
+            if (!string.IsNullOrEmpty(dto.SenderName))
             {
-                return patient.PatientID;
+                var sender = new Senders
+                {
+                    SenderName = dto.SenderName
+                };
+
+                patient.Senders = sender;
             }
-            return 0;
+
+            await _unitOfWork.Patients.AddAsync(patient);
+            var result = await _unitOfWork.CommitAsync();
+            return result > 0 ? patient.PatientID : -1;
         }
+
+
         public async Task<bool> UpdateAsync(PatientDto dto)
         {
             var existingPatient = await _unitOfWork.Patients

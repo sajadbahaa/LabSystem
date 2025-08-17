@@ -21,14 +21,9 @@ namespace LAB_Buisness.Validators
               .Must(id => !id.HasValue || id > 0)
               .WithMessage("معرف الاختصاص يجب أن يكون أكبر من صفر إذا تم إدخاله.");
 
-            RuleFor(x => x.SenderID)
-                 .Must(id => !id.HasValue || id > 0)
-              .WithMessage("معرف الجهة المرسلة يجب أن يكون أكبر من صفر إذا تم إدخاله.");
-
             RuleFor(x => x.UserId)
               .NotEmpty().WithMessage("معرف المستخدم مطلوب.")
               .MaximumLength(300).WithMessage("معرف المستخدم لا يجب أن يتجاوز 300 حرفاً.");
         }
     }
-
 }

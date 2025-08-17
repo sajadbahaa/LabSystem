@@ -10,5 +10,4 @@ public class AnalycesDto
     public decimal Price { get; set; }
     public short Duration { get; set; }
     public string UserID { get; set; } = string.Empty;
-    public List<short> DeviceID { get; set; } = [];
 }

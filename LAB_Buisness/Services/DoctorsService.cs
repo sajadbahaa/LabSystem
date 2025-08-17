@@ -9,7 +9,6 @@ namespace LAB_Buisness.Services
 {
     public class DoctorsService
     {
-
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
         public DoctorsService(IUnitOfWork unitOfWork, IMapper mapper)
@@ -23,7 +22,7 @@ namespace LAB_Buisness.Services
             return await _unitOfWork.Doctors.GetAllAsQueryable()
                 .Skip((NumPage - 1) * 20)
                 .Take(20)
-                .Include(x=>x.Person)
+                .Select(x=>x.Person)
                 .ProjectTo<FindDoctorDto>(_mapper.ConfigurationProvider)
                 .ToListAsync();
         }
@@ -31,8 +30,8 @@ namespace LAB_Buisness.Services
         public async Task<FindDoctorDto?> GetByIdAsync(int Id)
         {
             return await _unitOfWork.Doctors.GetAllAsQueryable(true)
-                .Include(x=>x.Person)
-                .Where(x => x.DoctorID == Id)
+                .Select(x=>x.Person)
+                .Where(x => x.Doctor.DoctorID == Id)
                      .ProjectTo<FindDoctorDto>(_mapper.ConfigurationProvider)
                      .FirstOrDefaultAsync();
         }

@@ -18,7 +18,7 @@ namespace LAb.Controllers
         }
 
         [HttpGet("GetAll")]
-        public async Task<IActionResult> GetAll(byte pageNumber, byte pageView)
+        public async ValueTask<IActionResult> GetAll(byte pageNumber, byte pageView)
         {
             var patinet = await _patientService.GetAllAsync(pageNumber, pageView);
 

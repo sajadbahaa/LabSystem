@@ -14,19 +14,14 @@ public  class OrderAnalysesConfigurations : IEntityTypeConfiguration<Orders>
                .WithMany(r => r.OrdersAnalacyces)
                .HasForeignKey(s => s.PatientID);
 
-       
-
         builder.HasOne(o => o.Doctor)
-                 .WithMany(d => d.ordersAnalacyces)
+                 .WithMany(d => d.OrdersAnalacyces)
                  .HasForeignKey(o => o.DoctorID);
-
 
         builder.HasOne(u => u.User)
             .WithMany(o => o.Orders)
             .HasForeignKey(x => x.UserID);
 
         builder.ToTable("Orders");
-    
     }
-
 }

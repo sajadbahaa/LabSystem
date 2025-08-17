@@ -30,11 +30,6 @@ namespace LAB_Buisness.Validators
 
             RuleFor(x => x.UserID)
                 .NotEmpty().WithMessage("معرف المستخدم مطلوب.");
-
-            RuleFor(x => x.DeviceID)
-                .NotNull().WithMessage("يجب اختيار جهاز.")
-                .Must(deviceIds => deviceIds != null && deviceIds.Count > 0 && deviceIds.All(id => id > 0))
-                .WithMessage("يجب اختيار جهاز واحد على الأقل ويجب أن يكون معرف الجهاز أكبر من صفر.");
         }
     }
 }

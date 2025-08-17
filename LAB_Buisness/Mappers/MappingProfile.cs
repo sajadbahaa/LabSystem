@@ -10,30 +10,15 @@ namespace LAB_Buisness.Mappers
     {
         public MappingProfile()
         {
-            CreateMap<Devices, DeviesDto>().ReverseMap();
+            CreateMap<DeviceAndAnalysisDto, DeviceAndAnalysisRelations>().ReverseMap();
 
             CreateMap<Analyces, AnalycesQuery>()
             .ForMember(dest => dest.CategoryName,
-                       opt => opt.MapFrom(src => src.Categories != null ? src.Categories.CategoryName : null))
-            .ForMember(dest => dest.DeviceID,
-                       opt => opt.MapFrom(src => src.DeviceAndAnalysisRelations != null
-                           ? src.DeviceAndAnalysisRelations.Select(d => d.DeviceID).ToList()
-                           : new List<short>()))
-            .ForMember(dest => dest.DeviceName,
-                       opt => opt.MapFrom(src => src.DeviceAndAnalysisRelations != null
-                           ? string.Join(", ", src.DeviceAndAnalysisRelations
-                               .Select(d => d.Device != null ? d.Device.DeviceName : string.Empty))
-                           : null));
+                       opt => opt.MapFrom(src => src.Categories != null ? src.Categories.CategoryName : null));
+
+            CreateMap<Analyces, AnalycesDto>().ReverseMap();
 
             CreateMap<ActivityLogsDto, ActivityLogs>().ReverseMap();
-
-            CreateMap<Analyces, AnalycesDto>()
-             .ForMember(dest => dest.DeviceID, opt
-                      => opt.MapFrom(src => src.DeviceAndAnalysisRelations.Select(d => d.DeviceID).ToList()));
-
-            CreateMap<AnalycesDto, Analyces>()
-                .ForMember(dest => dest.AnalyssisID, opt => opt.Ignore())
-                .ForMember(dest => dest.DeviceAndAnalysisRelations, opt => opt.Ignore());
 
             CreateMap<ApplicationUser, UserDto>()
              .ForMember(dest => dest.Roles, opt => opt.Ignore())
@@ -74,13 +59,25 @@ namespace LAB_Buisness.Mappers
 
             CreateMap<PeopleDto, People>().ReverseMap();
 
+            // Entity → DTO
             CreateMap<Patients, PatientDto>()
-           .IncludeMembers(p => p.Person);
+                .ForMember(dest => dest.SenderName, opt => opt.MapFrom(src => src.Senders != null ? src.Senders.SenderName : null))
+                .ForMember(dest => dest.Name, opt => opt.MapFrom(src => src.Person.Name))
+                .ForMember(dest => dest.Age, opt => opt.MapFrom(src => src.Person.Age))
+                .ForMember(dest => dest.gender, opt => opt.MapFrom(src => src.Person.gender))
+                .ForMember(dest => dest.Phone, opt => opt.MapFrom(src => src.Person.Phone));
 
-            CreateMap<People, PatientDto>().ReverseMap();
 
+            CreateMap<People, PatientDto>();
+            CreateMap<PatientDto , Senders>();
+            CreateMap<Senders, PatientDto>();
+            // من DTO → Entity
             CreateMap<PatientDto, Patients>()
-                .ForMember(dest => dest.Person, opt => opt.MapFrom(src => src));
+                .ForMember(dest => dest.Person, opt => opt.MapFrom(src => src))
+                .ForMember(dest => dest.SenderID, opt => opt.Ignore())
+                .ForMember(dest => dest.Senders, opt => opt.Ignore());
+
+            CreateMap<PatientDto, People>();
 
 
             CreateMap<Doctors, DoctorsDto>()
@@ -92,7 +89,7 @@ namespace LAB_Buisness.Mappers
                 .ForMember(dest => dest.Person, opt => opt.MapFrom(src => src));
 
             CreateMap<Doctors, FindDoctorDto>()
-                .ForMember(dest => dest.SpecialzeName, opt => opt.MapFrom(src => src.speciliaze.Name));
+                .ForMember(dest => dest.SpecialzeName, opt => opt.MapFrom(src => src.Speciliaze.Name));
 
             // Daily Notes :
             CreateMap<DailyNotes, DaliyNoteDto>().ReverseMap();

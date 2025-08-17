@@ -130,28 +130,29 @@ namespace LAB_Buisness.Services
             return await _unitOfWork.CommitAsync() > 0;
         }
 
-        public async Task<bool> DeleteAsync(int id)
+        public async ValueTask<bool> DeleteAsync(int id)
         {
             using var transaction = await _unitOfWork.BeginTransactionAsync();
 
             try
             {
+#pragma warning disable CS8620 // Argument cannot be used for parameter due to differences in the nullability of reference types.
                 var order = await _unitOfWork.OrdersAnalacyces.GetAllAsQueryable(true)
                .Include(x => x.SubOrderAnalycesPatients)
                .ThenInclude(x => x.AnalycesPatients)
                .FirstOrDefaultAsync(i => i.OrderID == id);
+#pragma warning restore CS8620 // Argument cannot be used for parameter due to differences in the nullability of reference types.
 
                 if (order != null && order.OrderStatus == 1)
                 {
 
-                    var subOrderIDs = order.SubOrderAnalycesPatients
+                    var subOrderIDs = order.SubOrderAnalycesPatients!
                                    .Select(x => x.SubOrderAnalycePatientID)
                                    .ToList();
 
-                    var patientAnalyzeIds = order.SubOrderAnalycesPatients
+                    var patientAnalyzeIds = order.SubOrderAnalycesPatients!
                                           .Select(x => x.PatientAnaliseID)
                                           .ToList();
-
 
                     if (!await DeleteSubOrders(subOrderIDs))
                     {
@@ -191,6 +192,5 @@ namespace LAB_Buisness.Services
                 return false;
             }
         }
-
     }
 }

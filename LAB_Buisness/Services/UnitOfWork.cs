@@ -22,7 +22,7 @@ namespace LAB_Buisness.Repository
         private IGenericRepository<Orders, int>? _ordersAnalacyces;
         private IGenericRepository<Patients, int>? _patients;
         private IGenericRepository<Results, int>? _results;
-        private IGenericRepository<Senders, short>? _senders;
+        private IGenericRepository<Senders, int>? _senders;
         private IGenericRepository<SubOrderAnalycesPatients, int>? _subOrderAnalycesPatients;
         private IGenericRepository<SubOrdesrAnalycesResults, int>? _subOrdesrAnalycesResults;
         private IGenericRepository<People, int>? _People;
@@ -66,8 +66,8 @@ namespace LAB_Buisness.Repository
         public IGenericRepository<Results, int> Results =>
             _results ??= new GenericRepository<Results, int>(_context);
 
-        public IGenericRepository<Senders, short> Senders =>
-            _senders ??= new GenericRepository<Senders, short>(_context);
+        public IGenericRepository<Senders, int> Senders =>
+            _senders ??= new GenericRepository<Senders, int>(_context);
 
         public IGenericRepository<SubOrderAnalycesPatients, int> SubOrderAnalycesPatients =>
             _subOrderAnalycesPatients ??= new GenericRepository<SubOrderAnalycesPatients, int>(_context);

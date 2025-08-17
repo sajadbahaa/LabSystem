@@ -30,7 +30,7 @@ namespace LAB_Buisness.Services
             services.AddScoped<OrderAnalycesService>();
             services.AddScoped<AnalycesPatientsService>();
             services.AddScoped<ActivityLogService>();
-
+            services.AddScoped<DeviceAndAnalysisService>();
 
             // تسجيل AutoMapper - تسجيل كل الـ Profiles في الـ Assemblies المحملة
             services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());

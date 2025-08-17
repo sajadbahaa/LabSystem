@@ -34,76 +34,16 @@ public class AnalycesService
 
     public async Task<int?> AddAsync(AnalycesDto dto)
     {
-        await using var transaction = await _unitOfWork.BeginTransactionAsync();
-
-        try
-        {
-            var existingAnalyze = await _unitOfWork.Analyces
-                .GetAllAsQueryable(asNoTracking: true)
-                .FirstOrDefaultAsync(a => a.AnylysisName!.ToLower()! == dto.AnylysisName!.ToLower());
-
-            int analysisId;
-
-            if (existingAnalyze != null)
-            {
-                analysisId = existingAnalyze.AnalyssisID;
-
-                var existingDeviceIds = await _unitOfWork.DeviceAndAnalysisRelations
-                    .GetAllAsQueryable(asNoTracking: true)
-                    .Where(r => r.AnalysisID == analysisId)
-                    .Select(r => r.DeviceID)
-                    .ToListAsync();
-
-                var newDeviceRelations = dto.DeviceID
-                    .Except(existingDeviceIds)
-                    .Select(deviceId => new DeviceAndAnalysisRelations
-                    {
-                        DeviceID = deviceId,
-                        AnalysisID = analysisId
-                    })
-                    .ToList();
-
-                if (newDeviceRelations.Any())
-                    await _unitOfWork.DeviceAndAnalysisRelations.AddRangeAsync(newDeviceRelations);
-            }
-            else
-            {
-                // إضافة تحليل جديد
-                var analyze = _mapper.Map<Analyces>(dto);
-                await _unitOfWork.Analyces.AddAsync(analyze);
-                await _unitOfWork.CommitAsync();
-
-                analysisId = analyze.AnalyssisID;
-
-                var newDeviceRelations = dto.DeviceID
-                    .Select(deviceId => new DeviceAndAnalysisRelations
-                    {
-                        DeviceID = deviceId,
-                        AnalysisID = analysisId
-                    })
-                    .ToList();
-
-                if (newDeviceRelations.Any())
-                    await _unitOfWork.DeviceAndAnalysisRelations.AddRangeAsync(newDeviceRelations);
-            }
-
-            await _unitOfWork.CommitAsync();
-            await transaction.CommitAsync();
-
-            return analysisId;
-        }
-        catch
-        {
-            await transaction.RollbackAsync();
-            return null;
-        }
+        var analyce = _mapper.Map<Analyces>(dto);
+        await _unitOfWork.Analyces.AddAsync(analyce);
+        var result = await _unitOfWork.CommitAsync();
+        return result;
     }
 
     public async Task<bool> UpdateAsync(AnalycesDto dto)
     {
         var existing = await _unitOfWork.Analyces
             .GetAllAsQueryable(true)
-            .Include(a => a.DeviceAndAnalysisRelations)
             .FirstOrDefaultAsync(a => a.AnalyssisID == dto.AnalyssisID);
 
         if (existing == null)
@@ -112,21 +52,6 @@ public class AnalycesService
         _mapper.Map(dto, existing);
         await _unitOfWork.Analyces.UpdateAsync(existing);
 
-        var oldRelations = existing.DeviceAndAnalysisRelations?.ToList() ?? [];
-        foreach (var rel in oldRelations)
-            await _unitOfWork.DeviceAndAnalysisRelations.DeleteAsync(rel.ID);
-
-        await _unitOfWork.CommitAsync();
-
-        foreach (var deviceId in dto.DeviceID)
-        {
-            await _unitOfWork.DeviceAndAnalysisRelations.AddAsync(new DeviceAndAnalysisRelations
-            {
-                DeviceID = deviceId,
-                AnalysisID = dto.AnalyssisID
-            });
-        }
-
         return await _unitOfWork.CommitAsync() > 0;
     }
 
@@ -134,20 +59,17 @@ public class AnalycesService
     {
         var analyze = await _unitOfWork.Analyces
             .GetAllAsQueryable(true)
-            .Include(a => a.DeviceAndAnalysisRelations)
             .FirstOrDefaultAsync(a => a.AnalyssisID == id);
 
         if (analyze == null)
             return false;
 
-        // حذف العلاقات في الجدول الوسيط
         var relations = (analyze.DeviceAndAnalysisRelations!.ToList());
         foreach (var rel in relations)
         {
             await _unitOfWork.DeviceAndAnalysisRelations.DeleteAsync(rel.ID);
         }
 
-        // حذف التحليل نفسه
         await _unitOfWork.Analyces.DeleteAsync(id);
 
         return await _unitOfWork.CommitAsync() > 0;
