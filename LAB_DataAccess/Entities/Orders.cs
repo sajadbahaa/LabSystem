@@ -20,6 +20,8 @@
         public Appointments? Appointments { get; set; }
 
         public byte OrderStatus { get; set; }
+        public int? SenderID { get; set; }
+        public Senders? Senders { get; set; }
 
         public ICollection<SubOrderAnalycesPatients>? SubOrderAnalycesPatients { get; set; }
     }

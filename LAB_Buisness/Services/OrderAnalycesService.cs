@@ -23,7 +23,7 @@ namespace LAB_Buisness.Services
             const int pageSize = 20;
 
             return await _unitOfWork.OrdersAnalacyces
-                .GetAllAsQueryable(true)
+                .GetAllAsQueryable(true).Include(x => x.Senders)
                 .Skip((pageNumber - 1) * pageSize)
                 .Take(pageSize)
                 .ProjectTo<FindOrderAnalyzeDto>(_mapper.ConfigurationProvider)
@@ -43,10 +43,17 @@ namespace LAB_Buisness.Services
             using var transaction = await _unitOfWork.BeginTransactionAsync();
             try
             {
+                int ?senderID =null ;
+                if (!string.IsNullOrEmpty(dto.SenderName))
+                {
+                    var sender = await _unitOfWork.Senders.GetAllAsQueryable(false).Where(x => x.SenderName == dto.SenderName).FirstOrDefaultAsync();
+                    if (sender != null)
+                        senderID = sender.SenderID;
+
+                }
                 int? OrderID = null;
-
                 var entity = _mapper.Map<Orders>(dto);
-
+                entity.SenderID  = senderID.HasValue?senderID.Value:null ;
                 await _unitOfWork.OrdersAnalacyces.AddAsync(entity);
                 if (await _unitOfWork.CommitAsync() == 0)
                 {
@@ -72,6 +79,39 @@ namespace LAB_Buisness.Services
                 return null;
             }
 
+        }
+        public async Task<bool> UpdateOrderInfoAsync(FindOrderAnalyzeDto dto)
+        {
+            using var transaction = await _unitOfWork.BeginTransactionAsync();
+
+            int? senderID = null;
+            if (!string.IsNullOrEmpty(dto.SenderName))
+            {
+                var sender = await _unitOfWork.Senders.GetAllAsQueryable(false).Where(x => x.SenderName == dto.SenderName).FirstOrDefaultAsync();
+                if (sender != null)
+                    senderID = sender.SenderID;
+                else 
+                {
+                    sender = _mapper.Map<Senders>(dto);
+                    await _unitOfWork.Senders.AddAsync(sender);
+                    if (await _unitOfWork.CommitAsync()>0)
+                    {
+                        senderID = sender.SenderID;
+                    }
+
+                }
+            }
+            var entity = _mapper.Map<Orders>(dto);
+            entity.SenderID = senderID.HasValue ? senderID.Value : null;
+            await _unitOfWork.OrdersAnalacyces.UpdateAsync(entity);
+            
+            if (await _unitOfWork.CommitAsync() == 0)
+            {
+                await transaction.RollbackAsync();
+                return false;
+            }
+            await transaction.CommitAsync();
+            return true;
         }
         private async Task<List<int>?> _AddAnalyzePatientAsync(List<AnalzePatientDtos> dto)
         {

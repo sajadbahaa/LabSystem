@@ -11,6 +11,5 @@ public class PatientDto
     public string PatientCode { get; set; } = null!;
     public DateTime CreatedAt { get; set; }
     public string? Notes { get; set; }
-    public string? SenderName { get; set; }
     public string? UserId { get; set; }
 }

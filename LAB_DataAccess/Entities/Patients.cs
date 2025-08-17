@@ -8,9 +8,6 @@
         public DateTime CreatedAt { get; set; }
         public string? Notes { get; set; }
 
-        public int? SenderID { get; set; }
-        public Senders? Senders { get; set; }
-
         public string ? UserId { get; set; }
         public ApplicationUser? User { get; set; }
 

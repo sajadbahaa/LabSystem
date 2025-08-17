@@ -26,12 +26,7 @@ namespace LAB_DataAccess.Configurations
                    .HasForeignKey<Patients>(x => x.PersonID)
                    .IsRequired();
 
-            // Patient ↔ Sender (Many-to-One)
-            builder.HasOne(p => p.Senders)
-                   .WithMany(s => s.Patients) 
-                   .HasForeignKey(p => p.SenderID)
-                   .IsRequired(false); // Nullable
-
+            
             // علاقة One-to-Many مع Orders
             builder.HasMany(d => d.OrdersAnalacyces)
                    .WithOne(o => o.Patient)
