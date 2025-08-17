@@ -1,6 +1,7 @@
 ﻿using LAB_Buisness.DTOs;
 using LAB_Buisness.Exceptions;
 using LAB_Buisness.Services;
+using LAB_DataAccess.Entities;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
@@ -21,7 +22,7 @@ namespace LAb.Controllers
         {
             var appointments = await _appointmentService.GetAllAsync(numpage);
 
-            return Ok(ApiEnvelope<IEnumerable<AppointmentDto>>
+            return Ok(ApiEnvelope<IEnumerable<FindAppointmentsDto>>
                 .Ok(appointments, " تم الجلب بنجاح",ctx: HttpContext));
         }
 
@@ -30,8 +31,8 @@ namespace LAb.Controllers
         {
             var appointment = await _appointmentService.GetByIdAsync(id);
             return appointment is null
-                ? NotFound(ApiEnvelope<AppointmentDto>.Fail("Appointment not found.", StatusCodes.Status404NotFound, ctx: HttpContext))
-                : Ok(ApiEnvelope<AppointmentDto>.Ok(appointment, "Appointment retrieved successfully.", ctx: HttpContext));
+                ? NotFound(ApiEnvelope<FindAppointmentsDto>.Fail("Appointment not found.", StatusCodes.Status404NotFound, ctx: HttpContext))
+                : Ok(ApiEnvelope<FindAppointmentsDto>.Ok(appointment, "Appointment retrieved successfully.", ctx: HttpContext));
         }
 
         [HttpPost("Add")]

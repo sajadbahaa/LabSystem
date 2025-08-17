@@ -38,7 +38,12 @@ namespace LAB_Buisness.Mappers
             CreateMap<Speciliazees, SpeciliazeesDtos>().ReverseMap()
                 .ForMember(x => x.SpeciliazeID, opt => opt.Ignore());
 
+            // Appointments
             CreateMap<AppointmentDto, Appointments>().ReverseMap();
+
+            CreateMap<Appointments, FindAppointmentsDto>()
+                .ForMember(dest => dest.PatientName,
+        opt => opt.MapFrom(src => src.Order.Patient!.Person.Name));
 
             CreateMap<ApplicationUser, AuthModel>()
 

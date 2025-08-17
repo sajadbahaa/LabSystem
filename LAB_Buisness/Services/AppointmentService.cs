@@ -18,19 +18,19 @@ namespace LAB_Buisness.Services
             _mapper = mapper;
         }
 
-        public async Task<IEnumerable<AppointmentDto>> GetAllAsync(short NumPage =1)
+        public async Task<IEnumerable<FindAppointmentsDto>> GetAllAsync(short NumPage =1)
         {
             var query = _unitOfWork.Appointments.GetAllAsQueryable(true).Skip((NumPage - 1) * 20)
                 .Take(20);
-            return await query.ProjectTo<AppointmentDto>(_mapper.ConfigurationProvider)
+            return await query.ProjectTo<FindAppointmentsDto>(_mapper.ConfigurationProvider)
                         .ToListAsync();
         }
 
-        public async Task<AppointmentDto?> GetByIdAsync(int id)
+        public async Task<FindAppointmentsDto?> GetByIdAsync(int id)
         {
             var appointment = _unitOfWork.Appointments.GetAllAsQueryable(true);
             return await appointment.Where(x => x.AppoitmentID == id)
-                .ProjectTo<AppointmentDto>(_mapper.ConfigurationProvider)
+                .ProjectTo<FindAppointmentsDto>(_mapper.ConfigurationProvider)
                 .FirstOrDefaultAsync();
         }
 

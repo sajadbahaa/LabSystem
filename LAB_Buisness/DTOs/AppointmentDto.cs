@@ -8,8 +8,4 @@ public class AppointmentDto
     public DateTime StartTime { get; set; }
     public DateTime EndTime { get; set; }
     public string? Note { get; set; }
-
-    //// معلومات من Order
-    //public string? PatientName { get; set; }
-    //public string? AnalysisName { get; set; }
 }
