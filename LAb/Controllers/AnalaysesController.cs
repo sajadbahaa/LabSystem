@@ -90,14 +90,5 @@ namespace LAb.Controllers
                 ? Ok(ApiEnvelope<object>.Ok(null, "Analayse exists.", ctx: HttpContext))
                 : NotFound(ApiEnvelope<object>.Fail("Analayse does not exist.", 404, error: "Not Found", ctx: HttpContext));
         }
-
-        [HttpGet("GetByDeviceId/{deviceId}")]
-        public async Task<IActionResult> GetByDeviceId(short deviceId)
-        {
-            var analyses = await _analyseService.GetByDeviceAsync(deviceId);
-           return analyses is null
-                ? NotFound(ApiEnvelope<object>.Fail("No analyses found for this device.", 404, error: "Not Found", ctx: HttpContext))
-                : Ok(ApiEnvelope<IEnumerable<AnalycesDto>>.Ok(analyses, "تم الجلب بنجاح.", ctx: HttpContext));
-        }
     }
 }

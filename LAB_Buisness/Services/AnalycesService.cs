@@ -64,12 +64,6 @@ public class AnalycesService
         if (analyze == null)
             return false;
 
-        var relations = (analyze.DeviceAndAnalysisRelations!.ToList());
-        foreach (var rel in relations)
-        {
-            await _unitOfWork.DeviceAndAnalysisRelations.DeleteAsync(rel.ID);
-        }
-
         await _unitOfWork.Analyces.DeleteAsync(id);
 
         return await _unitOfWork.CommitAsync() > 0;
@@ -106,15 +100,4 @@ public class AnalycesService
         return result.Select(a => _mapper.Map<AnalycesDto>(a));
     }
 
-    public async Task<IEnumerable<AnalycesDto>> GetByDeviceAsync(short deviceId)
-    {
-        var result = await _unitOfWork.Analyces
-            .GetAllAsQueryable(true)
-            .Include(a => a.DeviceAndAnalysisRelations)
-            .Where(a => a.DeviceAndAnalysisRelations
-            != null && a.DeviceAndAnalysisRelations.Any(d => d.DeviceID == deviceId))
-            .ToListAsync();
-
-        return result.Select(a => _mapper.Map<AnalycesDto>(a));
-    }
 }
