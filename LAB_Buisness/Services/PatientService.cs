@@ -75,7 +75,6 @@ namespace LAB_Buisness.Services
             return result > 0 ? patient.PatientID : -1;
         }
 
-
         public async Task<bool> UpdateAsync(PatientDto dto)
         {
             var existingPatient = await _unitOfWork.Patients
