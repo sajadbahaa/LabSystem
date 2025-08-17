@@ -44,30 +44,7 @@ namespace LAB_Buisness.Services
         {
             var patient = _mapper.Map<Patients>(dto);
 
-            if (!string.IsNullOrEmpty(dto.SenderName))
-            {
-                var existingSender = await _unitOfWork
-                    .Senders
-                    .FindAsync(s => s.SenderName == dto.SenderName);
-
-                if (existingSender != null)
-                {
-                    patient.SenderID = existingSender.SenderID;
-                }
-                else
-                {
-                    // غير موجودة: نضيف جهة جديدة
-                    var newSender = new Senders
-                    {
-                        SenderName = dto.SenderName
-                    };
-                    patient.Senders = newSender;
-                }
-            }
-            else
-            {
-                patient.SenderID = null;
-            }
+            
 
             await _unitOfWork.Patients.AddAsync(patient);
             var result = await _unitOfWork.CommitAsync();
