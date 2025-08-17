@@ -22,6 +22,12 @@ public  class OrderAnalysesConfigurations : IEntityTypeConfiguration<Orders>
             .WithMany(o => o.Orders)
             .HasForeignKey(x => x.UserID);
 
+        builder.HasOne(x => x.Senders)
+            .WithOne(o => o.Orders)
+            .HasForeignKey<Orders>(x => x.SenderID).
+            IsRequired(false);
+
+
         builder.ToTable("Orders");
     }
 }
