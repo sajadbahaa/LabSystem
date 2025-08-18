@@ -15,7 +15,5 @@ namespace LAB_Buisness.DTOs.Auth
         [JsonIgnore]
         public string? RefreshToken { get; set; }
         public DateTime RefreshTokenExpiresOn { get; set; }
-
-
     }
 }

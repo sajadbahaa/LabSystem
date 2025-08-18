@@ -31,7 +31,7 @@ namespace LAb.Controllers
             var categor = await _categoriesService.GetByIdAsync(id);
             return categor is null
                 ? NotFound(ApiEnvelope<CategoriesDtos>.Fail("Category not found.", StatusCodes.Status404NotFound, ctx: HttpContext))
-                : Ok(ApiEnvelope<CategoriesDtos>.Ok(categor, "تم الجلب بنجاح.", ctx: HttpContext));
+                : Ok(ApiEnvelope<CategoriesDtos>.Ok(categor, "تم بنجاح.", ctx: HttpContext));
         }
 
         [HttpPost("AddOne")]

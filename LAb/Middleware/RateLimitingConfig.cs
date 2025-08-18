@@ -17,7 +17,7 @@ namespace LAb.Middleware
                                       ?? "anonymous",
                         factory: _ => new FixedWindowRateLimiterOptions
                         {
-                            PermitLimit = 3,
+                            PermitLimit = 5,
                             Window = TimeSpan.FromSeconds(10),
                             QueueProcessingOrder = QueueProcessingOrder.OldestFirst,
                             QueueLimit = 0

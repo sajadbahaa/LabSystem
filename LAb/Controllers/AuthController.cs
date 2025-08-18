@@ -1,5 +1,7 @@
 ﻿using LAB_Buisness.Auth.Model;
+using LAB_Buisness.DTOs;
 using LAB_Buisness.DTOs.Auth;
+using LAB_Buisness.Exceptions;
 using LAB_Buisness.Interfaces;
 using LAB_Buisness.Services;
 using Microsoft.AspNetCore.Http;
@@ -32,11 +34,11 @@ namespace LAb.Controllers
         public async Task<IActionResult> Login([FromBody] TokenRequestModel model)
         {
             var result = await _authRepository.LoginAsync(model);
-            if (!result.IsAuthenticated)
-            {
-                return Unauthorized(result.Message);
-            }
-            return Ok(new { result.UserName, result.UserId, result.Roles, result.Token, result.RefreshTokenExpiresOn});
+            return !result.IsAuthenticated
+
+             ? Unauthorized(ApiEnvelope<object>.Fail(result.Message, 401, ctx: HttpContext))
+
+             : Ok(ApiEnvelope<AuthModel>.Ok(result, result.Message,ctx:HttpContext));
         }
 
         [HttpPost("addRole")]
@@ -54,7 +56,7 @@ namespace LAb.Controllers
         public async Task<IActionResult> GetAllUsers()
         {
             var users = await _authRepository.GetAllUsersAsync();
-            return Ok(users);
+            return Ok(ApiEnvelope<IEnumerable<UserDto>>.Ok(users,"تم بنجاح" , ctx: HttpContext));
         }
 
         [HttpGet("GetBy{username}")]
@@ -64,9 +66,9 @@ namespace LAb.Controllers
                 return BadRequest("username is required.");
 
             var user = await _authRepository.GetUserDetailsAsync(username);
-            if (user == null)
-                return BadRequest("User not found");
-            return Ok(user);
+            return user is null ?
+                NotFound(ApiEnvelope<UserDto>.Fail(" user not found",404,ctx:HttpContext))
+                : Ok(ApiEnvelope<UserDto>.Ok(user,"تم بنجاح",ctx: HttpContext));
         }
 
         [HttpDelete("Delete{username}")]
@@ -75,9 +77,9 @@ namespace LAb.Controllers
             if (string.IsNullOrEmpty(username))
                 return BadRequest("username is required.");
             var result = await _authRepository.DeleteUserAsync(username);
-            if (!result.Success)
-                return BadRequest(result.Message);
-            return Ok(result.Message);
+            return !result.Success
+                ? BadRequest(result.Message)
+            : Ok(result.Message);
         }
 
         [HttpPost("changePassword")]
@@ -106,9 +108,9 @@ namespace LAb.Controllers
                 return BadRequest("UserId is required.");
 
             var result = await _authRepository.LockUserAsync(userId);
-            if (!result.Success)
-                return BadRequest(result.Message);
-            return Ok(result.Message);
+            return !result.Success
+                ? BadRequest(ApiEnvelope<OperationResult>.Fail(result.Message, 404, ctx: HttpContext))
+            : Ok(ApiEnvelope<OperationResult>.Ok(result, ctx: HttpContext));
         }
 
         // فك قفل مستخدم
@@ -119,9 +121,9 @@ namespace LAb.Controllers
                 return BadRequest("UserId is required.");
 
             var result = await _authRepository.UnlockUserAsync(userId);
-            if (!result.Success)
-                return BadRequest(result.Message);
-            return Ok(result.Message);
+           return  !result.Success
+                ? BadRequest(ApiEnvelope<OperationResult>.Fail(result.Message,404,ctx: HttpContext))
+            : Ok(ApiEnvelope<OperationResult>.Ok(result,ctx:HttpContext));
         }
 
         [HttpPost("removeRole")]
