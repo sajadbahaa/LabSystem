@@ -203,5 +203,10 @@ namespace LAB_DataAccess.GenericRepository
             _dbSet.RemoveRange(entities);
             return Task.CompletedTask;
         }
+
+        public async Task<int> ExecuteSqlRawAsync(string sql, params object[] parameters)
+        {
+            return await _context.Database.ExecuteSqlRawAsync(sql, parameters);
+        }
     }
 }

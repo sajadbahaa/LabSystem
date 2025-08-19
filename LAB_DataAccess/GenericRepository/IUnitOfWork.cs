@@ -1,5 +1,6 @@
 ﻿using LAB_DataAccess.Entities;
 using LAB_DataAccess.GenericRepository;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage;
 
 namespace LAB_Buisness.Interfaces
@@ -32,5 +33,7 @@ namespace LAB_Buisness.Interfaces
         /// Save all changes as a single transaction.
         /// </summary>
         Task<int> CommitAsync();
+        Task<int> ExecuteSqlRawAsync(string sql, params object[] parameters);
+        
     }
 }

@@ -77,5 +77,7 @@ namespace LAB_DataAccess.GenericRepository
         Task<int> CountAsync(Expression<Func<TEntity, bool>>? predicate = null);
         IQueryable<TEntity> GetAllAsQueryable(bool asNoTracking = false);
         Task<TEntity?> FirstOrDefaultAsync(Expression<Func<TEntity, bool>> predicate);
+        Task<int> ExecuteSqlRawAsync(string sql, params object[] parameters);
+
     }
 }
