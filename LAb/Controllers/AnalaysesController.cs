@@ -40,8 +40,8 @@ namespace LAb.Controllers
             int? NewID = await _analyseService.AddAsync(dto);
 
            return NewID.HasValue
-                ? Ok(ApiEnvelope<object>.Ok(new { id = NewID.Value }, "تمت الإضافة بنجاح.", StatusCodes.Status201Created, HttpContext))
-                : BadRequest(ApiEnvelope<object>.Fail("Failed to add analyse.", 400, error: "Bad Request", ctx: HttpContext));
+                ? Ok(ApiEnvelope<int?>.Ok( NewID.Value , "تمت الإضافة بنجاح.", StatusCodes.Status201Created, HttpContext))
+                : BadRequest(ApiEnvelope<int>.Fail("Failed to add analyse.", 400, error: "Bad Request", ctx: HttpContext));
         }
 
         [HttpPut("Update")]

@@ -20,10 +20,8 @@ namespace LAB_Buisness.Services
             _mapper = mapper;
         }
 
-        public async ValueTask<List<PatientDto>?> GetAllAsync(byte pageNumber, byte pageView)
+        public async ValueTask<IEnumerable<PatientDto>?> GetAllAsync(byte pageNumber, byte pageView)
         {
-           // _mapper.ConfigurationProvider.AssertConfigurationIsValid();
-
             return await _unitOfWork.Patients.GetAllAsQueryable(true)
                  .ProjectTo<PatientDto>(_mapper.ConfigurationProvider)
                          .Skip((pageNumber - 1) * pageView)
@@ -43,9 +41,6 @@ namespace LAB_Buisness.Services
         public async Task<int> AddOneAsync(PatientDto dto)
         {
             var patient = _mapper.Map<Patients>(dto);
-
-            
-
             await _unitOfWork.Patients.AddAsync(patient);
             var result = await _unitOfWork.CommitAsync();
 
@@ -73,9 +68,9 @@ namespace LAB_Buisness.Services
             var existingPatient = await _unitOfWork.Patients
                 .GetByIdAsync(id);
             if (existingPatient == null) return false;
-            // حذف المريض
+
             await _unitOfWork.Patients.DeleteAsync(existingPatient.PatientID);
-            // حذف الشخص المرتبط بالمريض
+
             if (existingPatient.PersonID > 0)
             {
                 var person = await _unitOfWork.People.GetByIdAsync(existingPatient.PersonID);
