@@ -2,6 +2,7 @@
 using LAB_DataAccess.Data;
 using LAB_DataAccess.Entities;
 using LAB_DataAccess.GenericRepository;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage;
 
 namespace LAB_Buisness.Repository
@@ -105,6 +106,11 @@ namespace LAB_Buisness.Repository
         public async Task<IDbContextTransaction> BeginTransactionAsync()
         {
             return await _context.Database.BeginTransactionAsync();
+        }
+
+        public async Task<int> ExecuteSqlRawAsync(string sql, params object[] parameters)
+        {
+            return await _context.Database.ExecuteSqlRawAsync(sql, parameters);
         }
     }
 }

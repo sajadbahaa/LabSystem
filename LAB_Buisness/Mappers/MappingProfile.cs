@@ -103,7 +103,9 @@ namespace LAB_Buisness.Mappers
                 ForMember(x=>x.SubOrdesrAnalycesResult,opt=>opt.Ignore())
                 .ForMember(x => x.ResultID, opt => opt.Ignore());
 
-            CreateMap<Results, ResultsDto>().ReverseMap();
+            CreateMap<Results, ResultsDto>().ReverseMap()
+                ;
+
 
             CreateMap<Devices, DeviesDto>().ReverseMap()
                 .ForMember(x=>x.DeviceID,opt=>opt.Ignore());

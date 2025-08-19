@@ -18,7 +18,7 @@ namespace LAB_Buisness.Services
             services.AddScoped<PatientService>();
             services.AddScoped<DoctorsService>();
             services.AddScoped<AnalycesService>();
-            //services.AddScoped<ResultsService>();
+            services.AddScoped<ResultsService>();
             services.AddScoped<PeopleService>();
             services.AddScoped<SenderService>();
             services.AddScoped<CategoriesService>();
