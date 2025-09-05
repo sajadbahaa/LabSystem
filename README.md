@@ -1,4 +1,4 @@
-# LabAPI
-شباب الطيبين ضفت ملف .gitignore هذا يتجاهل الملفات المؤقته في النظام ..
-يولد ملاحظة مهمة خلي الرفع يصير من داخل الفيجول اسهل واضبط وتعرف وين اشتغلت وشنو تغير عندك خاطر ترفع فقط اللي عدلت عليه او اللي ضفته بعدها رسالة الشغل اللسويته ورفع 
-وثاني شي اول ماتفتح النظام وتريد تشتغل كل بداية شغل الك سوي بول pull  قبل كلشي حتة تجلب كل شغل بالمستودع خاطر مايصير تضارب عندك
+Lab System : 
+Team project for patient orders, analysis collection, and results management.
+- Built using ASP.NET, EF Core, C#
+- Implemented JWT authentication, user roles, and middleware
